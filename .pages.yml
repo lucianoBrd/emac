@@ -47,8 +47,10 @@ content:
         - title
         - number
         - published
-      sort: number
-      order: desc
+      sort: [number]
+      default:
+        sort: number
+        order: desc
     fields:
       - name: title
         label: Nom de la promotion
