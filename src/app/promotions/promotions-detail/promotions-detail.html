@@ -1,9 +1,15 @@
 <app-nav headerClass="loding-header nav-abs custom-scroll nav-lg"></app-nav>
 @if (currentPromotion(); as promotion) {
-<app-header [header]="promotion.header"></app-header>
+<app-header
+  [header]="promotion.header"
+  [logoAlt]="'Insigne – ' + promotion.title"
+></app-header>
 <app-info [info]="promotion.info"></app-info>
 @if (promotion.about) {
-<app-about [about]="promotion.about"></app-about>
+<app-about
+  [about]="promotion.about"
+  [imageAlt]="'Insigne – ' + promotion.title"
+></app-about>
 } @if (promotion.gallery) {
 <promotion-detail-gallery
   [gallery]="promotion.gallery"
@@ -14,7 +20,17 @@
 <app-song [song]="promotion.song"></app-song>
 } @if (promotion.album) {
 <app-music-album [album]="promotion.album"></app-music-album>
-} @if (promotion.footer) {
+}
+<nav class="container text-center py-4" aria-label="Promotions de l’EMAC">
+  <p class="mb-2">
+    Promotion n°{{promotion.number}} · {{promotion.startDate |
+    date:'y'}}–{{promotion.endDate | date:'y'}}
+  </p>
+  <a routerLink="/promotions" class="btn btn-default"
+    >Toutes les promotions de l’EMAC</a
+  >
+</nav>
+@if (promotion.footer) {
 <app-footer [footer]="promotion.footer"></app-footer>
 } }
 <app-copyright copyrightClass="dark position-relative"></app-copyright>

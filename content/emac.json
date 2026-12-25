@@ -1,7 +1,7 @@
 {
   "header": {
     "logo": "/assets/images/logo/emac.svg",
-    "background": "/assets/images/emac/header.jpg",
+    "background": "/assets/images/emac/header.webp",
     "text": ["École militaire", "des aspirants", "de Coëtquidan"]
   },
   "info": {
@@ -16,7 +16,7 @@
     "headText": "« L’Audace de Servir »",
     "smallText": "Devise",
     "background": "/assets/images/emac/bg2.jpg",
-    "image": "/assets/images/emac/emac.jpg",
+    "image": "/assets/images/emac/emac.webp",
     "description": [
       "Le corps des officiers de réserve est officiellement créé en 1875, par la loi du 13 mars. Il subit des pertes colossales pendant la Première Guerre mondiale, à hauteur de 27 000 officiers de réserve, Morts pour la France. À partir de 1919, l’instruction des officiers de réserve se fait aux Écoles de Saint-Cyr et à Saint-Maixent l’École grâce au Bataillon EOR (Élèves-Officiers de Réserve).",
       "Pour son action durant la Grande Guerre, le Bataillon EOR est officiellement rattaché à l’École spéciale militaire (ESM) de Saint-Cyr en 1931, et prend le nom de 3e Bataillon de l’ESM de Saint-Cyr. Pour marquer cette intégration à la vie de l’école, un EOR est présent dans la garde au drapeau l’année suivante.",
@@ -107,12 +107,12 @@
       {
         "title": "La remise des calots de tradition",
         "description": "À la fin de la guerre d’Algérie, le calot est la coiffe règlementaire des unités terrestres françaises. Celui-ci est par la suite remplacé par le béret. Le calot reste cependant un symbole fort de cohésion, porté dans de nombreux régiments. Ce couvre-chef, à la couleur bleu horizon de l’école, est porté par les élèves-officiers lors des évènements de tradition et de vie de promotion. La cérémonie de remise des calots est l’occasion d’échanges entre promotions, les élèves-officiers se voyant remettre leur calot par la génération précédente.",
-        "image": "/assets/images/emac/calot.jpg"
+        "image": "/assets/images/emac/calot.webp"
       },
       {
         "title": "La remise des « Alphas »",
         "description": "L’Alpha est le premier galon que reçoivent les élèves officiers. Hautement symbolique, cette remise marque la fin de la période d’incorporation des recrues, dans les premières semaines. Cette cérémonie marque ainsi l’entrée des élèves au sein de l’Académie militaire. La cérémonie est précédée d’une marche durant laquelle les instructeurs présentent les hauts lieux de tradition du camp de Coëtquidan. Cette marche est l’occasion pour les futurs officiers de réfléchir au sens de leur engagement.",
-        "image": "/assets/images/emac/alpha.jpg"
+        "image": "/assets/images/emac/alpha.webp"
       },
       {
         "title": "L’adoubement",
@@ -122,7 +122,7 @@
       {
         "title": "La présentation au Drapeau",
         "description": "Depuis la création de l’École militaire des aspirants de Coëtquidan, les officiers sous-contrat disposent d’un drapeau qui leur est propre et dont ils ont la garde partagée avec leurs cadres. Cette cérémonie est un rite marquant dans la vie de tout soldat. La présentation au Drapeau est d’abord la présentation d’un héritage, qu’il faut préserver et entretenir. Il s’agit également d’un lien fort entre les membres d’une même unité, qui se rassemblent autour de ses couleurs. La prise d’armes est précédée d’une veillée au Drapeau au Musée de l’Officier, où toute la promotion se relaie en section pour honorer les couleurs de la Nation ainsi que ses ainés.",
-        "image": "/assets/images/emac/drapeau.jpg"
+        "image": "/assets/images/emac/drapeau.webp"
       },
       {
         "title": "La remise des képis",
@@ -132,7 +132,7 @@
       {
         "title": "Le baptême de promotion",
         "description": "La cérémonie majeure de l’EMAC est, comme pour les autres écoles, le baptême de promotion. Depuis la monarchie de Juillet, il est de coutume de donner un parrain aux promotions des écoles d’officiers de l’armée de Terre. Ce parrain est choisi pour ses qualités d’officier, de soldat et d’homme, qui ont valeur d’exemple pour la nouvelle promotion. Les promotions précédentes ont ainsi choisi pour parrains : Maurice Genevoix, Général Morel, Général Bellec, Lieutenant Michard, Chef d’escadrons Chomel de Jarnieu.",
-        "image": "/assets/images/emac/bapteme.jpg"
+        "image": "/assets/images/emac/bapteme.webp"
       }
     ]
   },
@@ -162,6 +162,6 @@
     ]
   },
   "title": "École militaire des aspirants de Coëtquidan",
-  "description": "L'École militaire des aspirants de Coëtquidan (EMAC), anciennement 4e bataillon de l'École spéciale militaire de Saint-Cyr (E.S.M. 4), est l'une des trois écoles de formation des officiers français de l'Armée de terre. Elle fait partie de l'Académie militaire de Saint-Cyr Coëtquidan, implantée dans le camp militaire de même nom situé sur le territoire de la commune de Guer, dans le département du Morbihan, en région Bretagne.",
+  "description": "Découvrez l’École militaire des aspirants de Coëtquidan (EMAC) à Guer, ses promotions, son histoire, ses traditions et son chant.",
   "keywords": "emac,École militaire des aspirants de Coëtquidan,amscc,officiers sous contrat"
 }

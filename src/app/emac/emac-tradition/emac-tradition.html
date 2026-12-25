@@ -17,14 +17,25 @@
       <div class="col-md-3 col-sm-6 speker-container">
         <div class="text-center">
           <div class="team-img">
-            <img [src]="t.image" alt="{{t.title}}" class="img-fluid" />
+            <img
+              loading="lazy"
+              decoding="async"
+              [src]="t.image"
+              alt="{{t.title}}"
+              class="img-fluid"
+            />
             <div class="overlay"></div>
             <div class="social">
               <ul>
                 <li>
-                  <a (click)="openVerticallyCentered(content)">
+                  <button
+                    type="button"
+                    class="border-0 p-0 bg-transparent text-white"
+                    [attr.aria-label]="t.title"
+                    (click)="openVerticallyCentered(content)"
+                  >
                     <i class="fa fa-info center-content" aria-hidden="true"></i>
-                  </a>
+                  </button>
                 </li>
               </ul>
             </div>

@@ -59,7 +59,9 @@
               [routerLink]="['/promotions/'+promotion.id]"
               class="btn btn-default back-white"
             >
-              {{wordings.general.learn_more}}
+              {{wordings.general.learn_more}}<span class="visually-hidden">
+                sur {{promotion.title}}</span
+              >
             </a>
           </div>
         </div>

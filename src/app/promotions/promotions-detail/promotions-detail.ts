@@ -1,6 +1,7 @@
+import { DatePipe } from "@angular/common";
 import { Component, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, RouterLink } from "@angular/router";
 
 import { map } from "rxjs";
 
@@ -20,6 +21,8 @@ import { PromotionService } from "../../shared/service/promotion.service";
 @Component({
   selector: "promotions-detail",
   imports: [
+    DatePipe,
+    RouterLink,
     Nav,
     Header,
     Info,

@@ -58,6 +58,15 @@ test("adding a JSON file discovers the new promotion and generates component def
   assert.equal(result[1].info.description[0], data.description[0]);
 });
 
+test("SEO descriptions are optional and separate from the page text", (t) => {
+  const { data, write, load } = fixture(t);
+  assert.equal(load()[0].seoDescription, null);
+  write({ ...data, seoDescription: "  Le chant de la promotion.  " });
+  const [record] = load();
+  assert.equal(record.seoDescription, "Le chant de la promotion.");
+  assert.deepEqual(record.info.description, data.description);
+});
+
 test("drafts and empty optional sections never produce published routes", (t) => {
   const { data, write, load } = fixture(t);
   write({
@@ -308,6 +317,7 @@ test("site index keeps card and SEO data without loading audio or gallery items"
     assert.deepEqual(index.promotions[i], {
       id,
       title,
+      seoDescription: record.seoDescription,
       number,
       logo,
       startDate,

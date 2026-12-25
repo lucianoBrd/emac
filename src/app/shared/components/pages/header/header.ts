@@ -12,4 +12,6 @@ import { Header as HeaderInterface } from "../../../models/shared/header.interfa
 export class Header {
   @Input()
   public header: HeaderInterface;
+  @Input()
+  public logoAlt = "Insigne de l’École militaire des aspirants de Coëtquidan";
 }

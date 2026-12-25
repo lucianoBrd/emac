@@ -1,4 +1,4 @@
-import { DatePipe } from "@angular/common";
+import { DatePipe, NgTemplateOutlet } from "@angular/common";
 import { Component } from "@angular/core";
 import { RouterLink } from "@angular/router";
 
@@ -12,7 +12,7 @@ import {
 
 @Component({
   selector: "emac-promotion",
-  imports: [CarouselModule, DatePipe, RouterLink],
+  imports: [CarouselModule, DatePipe, NgTemplateOutlet, RouterLink],
   templateUrl: "./emac-promotion.html",
   styleUrls: ["./emac-promotion.scss"],
 })

@@ -73,6 +73,7 @@ export function loadPromotions({
     records.push({
       id,
       title: data.title,
+      seoDescription: data.seoDescription?.trim() || null,
       number: data.number,
       logo: data.logo,
       startDate: data.startDate,

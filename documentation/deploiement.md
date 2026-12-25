@@ -43,6 +43,27 @@ avec slash final et ses métadonnées de partage. Les pages d'erreur portent `no
 GitHub Pages sert `404.html` avec un statut HTTP 404 pour les chemins inexistants.
 Le déploiement utilise `--no-notfound` pour conserver cette page personnalisée.
 
+## Vérifier le référencement
+
+Dans Pages CMS, utiliser **Description de la page (SEO)** sur la fiche EMAC
+ou sur une promotion. Décrire ce que le visiteur trouvera sur la page, sans
+balises HTML. La galerie conserve sa propre description. Les descriptions
+alimentent aussi les aperçus de partage et les données structurées JSON-LD.
+
+Après `npm run build`, lancer `npm run test:seo`. Le contrôle parcourt les
+URL du sitemap et vérifie notamment les titres, les descriptions, les liens
+canoniques et les données structurées. L'accueil présente l'école comme
+`EducationalOrganization`. Les autres pages incluent un fil d'Ariane
+`BreadcrumbList` dont chaque étape renvoie à une URL du sitemap.
+
+Après publication, ouvrir [Search Console](https://search.google.com/search-console/)
+avec un compte ayant accès à la propriété `st-cyr-emac.org`. Vérifier la
+lecture du [sitemap](https://st-cyr-emac.org/sitemap.xml), puis inspecter
+l'accueil et les fiches modifiées pour connaître leur état d'indexation et
+l'URL canonique retenue par Google. Consulter les signaux Web essentiels sur
+mobile lorsque suffisamment de données de visiteurs sont disponibles.
+Une simulation Lighthouse locale ne mesure pas l'expérience des visiteurs.
+
 `npm run generate-mpa` reste disponible pour régénérer les fichiers SEO après
 une compilation ; cette commande ne copie plus l'accueil sur les autres pages.
 Pour changer de domaine, mettre à jour `SITE_URL` dans `meta.service.ts` et

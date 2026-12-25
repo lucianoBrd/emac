@@ -15,5 +15,7 @@ import { About as AboutInterface } from "../../../models/shared/about.interface"
 export class About {
   @Input()
   public about: AboutInterface;
+  @Input()
+  public imageAlt = "École militaire des aspirants de Coëtquidan";
   public wordings = ConfigDB.wordings.general;
 }

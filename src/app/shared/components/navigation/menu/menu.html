@@ -1,18 +1,30 @@
-<a
-  class="overlay-sidebar-header"
+<button
+  type="button"
+  aria-label="Fermer le menu"
+  class="overlay-sidebar-header border-0 p-0"
   [class.overlay-sidebar-header-open]="openSide"
   (click)="closeOverlay()"
-></a>
+></button>
 <div class="responsive-btn">
-  <a (click)="toggleSidebar()">
+  <button
+    type="button"
+    aria-label="Ouvrir le menu"
+    class="border-0 p-0 bg-transparent"
+    [attr.aria-expanded]="openSide"
+    (click)="toggleSidebar()"
+  >
     <i class="fa fa-bars text-white" aria-hidden="true"></i>
-  </a>
+  </button>
 </div>
 <div class="navbar m-l-auto" id="togglebtn" [class.openSidebar]="openSide">
   <div class="responsive-btn">
-    <a (click)="toggleSidebar()">
+    <button
+      type="button"
+      class="border-0 p-0 bg-transparent w-100"
+      (click)="toggleSidebar()"
+    >
       <h5>{{wordings.back}}</h5>
-    </a>
+    </button>
   </div>
   <ul class="main-menu">
     <!-- 1st Level Menu -->
@@ -20,13 +32,14 @@
     <li [class]="menuItem.megaMenu ? 'mega-menu' : ''">
       <!-- Sub -->
       @if(menuItem.type === 'sub'){
-      <a
-        href="javascript:void(0)"
+      <button
+        type="button"
+        [attr.aria-expanded]="isActive(menuItem.title!)"
         class="dropdown"
         (click)="setActive(menuItem.title!)"
       >
         {{menuItem.title}}
-      </a>
+      </button>
       }
       <!-- Link -->
       @if(menuItem.type === 'link'){
@@ -63,11 +76,14 @@
               [class]="menuItem.megaMenuType === 'small' ? 'col-lg-4' : menuItem.megaMenuType === 'medium' ? 'col-lg-3' : menuItem.megaMenuType ==='large'? 'col' :'' "
             >
               <div class="menu-container">
-                <a
+                <button
+                  type="button"
+                  [attr.aria-expanded]="ischildActive(childrenItem.title!)"
                   class="menu-head"
                   (click)="setChildActive(childrenItem.title!)"
-                  >{{childrenItem.title}}</a
                 >
+                  {{childrenItem.title}}
+                </button>
                 <ul
                   [class.menu-icon]="!!childrenItem.icon"
                   [class.openSubChildMenu]="ischildActive(childrenItem.title!)"

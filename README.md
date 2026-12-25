@@ -44,7 +44,9 @@ Voir le [guide officiel de connexion](https://pagescms.org/docs/quick-start/).
    `capitaine-exemple.json` : minuscules, chiffres et tirets uniquement.
    Ce nom détermine l'URL `/promotions/capitaine-exemple/`.
 3. Renseigner le nom, le numéro unique, les dates et l'insigne. Les dates sont
-   enregistrées sous la forme `YYYY-MM-DD`.
+   enregistrées sous la forme `YYYY-MM-DD`. Le champ **Description de la page
+   (SEO)** permet de résumer la fiche en une ou deux phrases. S'il est vide,
+   le site utilise le nom de la promotion, ses années et le nom de l'école.
 4. Ajouter les paragraphes avec l'éditeur de texte mis en forme. Compléter au
    besoin les sections facultatives : bannière, insigne, chant, album, galerie,
    réseaux sociaux et décorations.

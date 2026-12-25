@@ -18,9 +18,19 @@ export function siteIndex(emac, promotions) {
       infoTitle: info.title,
     },
     promotions: promotions.map(
-      ({ id, title, number, logo, startDate, endDate, gallery }) => ({
+      ({
         id,
         title,
+        seoDescription,
+        number,
+        logo,
+        startDate,
+        endDate,
+        gallery,
+      }) => ({
+        id,
+        title,
+        seoDescription,
         number,
         logo,
         startDate,

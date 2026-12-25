@@ -7006,7 +7006,11 @@ header {
         position: relative;
         display: inline-block;
         text-align: center;
-        a {
+        button {
+          background: transparent;
+        }
+        a,
+        button {
           margin: 0;
           border: 0;
           line-height: 1;
@@ -7019,7 +7023,8 @@ header {
           font-weight: 500;
           letter-spacing: 0;
         }
-        > a {
+        > a,
+        > button {
           color: white;
           &.ecommerce {
             color: $secondary;

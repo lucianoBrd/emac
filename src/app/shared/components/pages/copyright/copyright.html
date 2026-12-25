@@ -7,7 +7,12 @@
           <ul>
             @for (s of social.social; track $index) {
             <li>
-              <a href="{{s.link}}" target="_blank" class="center-content">
+              <a
+                [attr.aria-label]="s.title"
+                href="{{s.link}}"
+                target="_blank"
+                class="center-content"
+              >
                 <i
                   class="fa fa-{{s.icon}}"
                   aria-hidden="true"
@@ -20,6 +25,7 @@
               <a
                 target="_blank"
                 class="center-content"
+                [attr.aria-label]="wordings.general.contribute"
                 href="https://github.com/lucianoBrd/emac/"
               >
                 <i
@@ -35,11 +41,13 @@
               >
             </li>
             <li>
-              <a
-                class="center-content"
+              <button
+                type="button"
+                class="center-content text-white border-0 p-0 bg-transparent"
                 (click)="openVerticallyCentered(content)"
-                >{{wordings.privacy_policy.title}}</a
               >
+                {{wordings.privacy_policy.title}}
+              </button>
             </li>
 
             <ng-template #content let-modal>

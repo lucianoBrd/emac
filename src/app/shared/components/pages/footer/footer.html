@@ -42,8 +42,13 @@
     </div>
   </div>
   @if (footer.logo) {
-  <img [src]="footer.logo" alt="logo" class="set-abs top-0 plane2" />
-  <img [src]="footer.logo" alt="logo" class="set-abs bottom-0 plane" />
+  <img [src]="footer.logo" alt="" loading="lazy" class="set-abs top-0 plane2" />
+  <img
+    [src]="footer.logo"
+    alt=""
+    loading="lazy"
+    class="set-abs bottom-0 plane"
+  />
   }
 </footer>
 <!--contact section end-->

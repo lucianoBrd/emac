@@ -88,7 +88,8 @@ export class MetaService {
       description = gallery
         ? promotion.galleryDescription ||
           `Photographies et souvenirs de la promotion ${promotion.title} de l'EMAC.`
-        : `Découvrez la promotion ${promotion.title} (${promotion.startDate.getFullYear()}–${promotion.endDate.getFullYear()}) de l'École militaire des aspirants de Coëtquidan : histoire, traditions et souvenirs.`;
+        : promotion.seoDescription ||
+          `${promotion.title} (${promotion.startDate.getFullYear()}–${promotion.endDate.getFullYear()}) · École militaire des aspirants de Coëtquidan (EMAC).`;
       image = promotion.logo;
     } else if (path === "/maintenance") {
       title = ConfigDB.wordings.maintenance.title;
@@ -96,6 +97,21 @@ export class MetaService {
     }
     this.setTitle(title);
     this.setDescription(description);
+    this.document.getElementById("emac-schema")?.remove();
+    if (indexable) {
+      const crumbs = [{ name: "Accueil", item: SITE_URL + "/" }];
+      if (path !== "/") {
+        crumbs.push({ name: "Promotions", item: SITE_URL + "/promotions/" });
+      }
+      if (promotion) {
+        crumbs.push({
+          name: this.plainText(promotion.title),
+          item: `${SITE_URL}/promotions/${promotion.id}/`,
+        });
+        if (gallery) crumbs.push({ name: "Galerie", item: canonicalUrl });
+      }
+      this.setStructuredData(canonicalUrl, crumbs, gallery);
+    }
     this.metaService.updateTag({ property: "og:type", content: "website" });
     this.metaService.updateTag({ property: "og:site_name", content: "EMAC" });
     this.metaService.updateTag({ property: "og:locale", content: "fr_FR" });
@@ -112,5 +128,51 @@ export class MetaService {
       name: "twitter:image",
       content: new URL(image, SITE_URL).href,
     });
+  }
+
+  private setStructuredData(
+    url: string,
+    crumbs: { name: string; item: string }[],
+    gallery: boolean,
+  ): void {
+    const home = SITE_URL + "/";
+    const page = {
+      "@type": gallery
+        ? "ImageGallery"
+        : url === home + "promotions/"
+          ? "CollectionPage"
+          : "WebPage",
+      url,
+      name: this.titleService.getTitle(),
+      description: this.metaService.getTag('name="description"')?.content,
+      inLanguage: "fr-FR",
+      ...(url === home
+        ? {
+            about: {
+              "@type": "EducationalOrganization",
+              name: this.plainText(school.title),
+              alternateName: "EMAC",
+              logo: new URL(school.logo, home).href,
+            },
+          }
+        : {
+            breadcrumb: {
+              "@type": "BreadcrumbList",
+              itemListElement: crumbs.map((crumb, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                ...crumb,
+              })),
+            },
+          }),
+    };
+    const script = this.document.createElement("script");
+    script.id = "emac-schema";
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      ...page,
+    }).replaceAll("<", "\\u003c");
+    this.document.head.appendChild(script);
   }
 }

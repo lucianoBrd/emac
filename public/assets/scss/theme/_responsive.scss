@@ -1138,7 +1138,8 @@
         padding: 15px 0;
         li {
           display: block;
-          a {
+          a,
+          button {
             width: 100%;
             text-align: left;
             color: $primary;
@@ -1152,6 +1153,7 @@
             a {
               color: #656565 !important;
               font-weight: 400 !important;
+              white-space: normal;
             }
           }
         }

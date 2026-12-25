@@ -1,10 +1,11 @@
 {
   "title": "Colonel BOURGOIN",
+  "seoDescription": "Promotion Colonel Bourgoin de l’EMAC (2025–2026). Découvrez le parcours de Pierre-Louis Bourgoin, l’insigne, le chant et la galerie de la promotion.",
   "published": true,
   "number": 6,
   "startDate": "2025-02-01",
   "endDate": "2026-02-01",
-  "logo": "/assets/images/promotion/col-bourgoin.png",
+  "logo": "/assets/images/promotion/col-bourgoin.webp",
   "description": [
     "Le colonel Pierre-Louis Bourgoin naît le 4 décembre 1907 à Cherchell, en Algérie. À sa sortie de l’École normale d’instituteurs d’Alger, il demande à être muté en Afrique noire pour pouvoir s’adonner à son activité favorite : la chasse aux grands fauves. Il effectue alors son service militaire au 3e régiment de tirailleurs algériens en tant que sous-lieutenant de réserve, en 1929. Rien, sinon son tempérament hors du commun, ne le prédispose alors aux honneurs qu’il recevra plus tard.",
     "À l’été 1940, lieutenant de réserve, il prend part au ralliement de l’Oubangui-Chari à la France Libre. Incorporé au bataillon de marche n°2 du commandant de Roux, il y commande le Groupe franc. Condamné à mort par le régime de Vichy pour faits de résistance, il est promu capitaine dans la foulée.",
@@ -24,7 +25,7 @@
   "about": {
     "title": "L’insigne de promotion",
     "background": "/assets/images/promotion/col-bourgoin/bg2.jpg",
-    "image": "/assets/images/promotion/col-bourgoin.png",
+    "image": "/assets/images/promotion/col-bourgoin.webp",
     "description": [
       "Bouclier à la lisière d’or parti d’hermine et de sable broché d’une épée haute d’argent à la lame chargée du grade et du nom en lettres capitales de sable aussi « COL BOURGOIN », accompagnée à dextre d’une Croix de Lorraine de sable mouvant de la lame et à senestre d’une partie de l’écusson aux armes du « Special Air Service » (SAS) ; sur le tout banderole d’azur surlignée de gueules chargée de la devise en anglais des SAS « WHO DARES WINS » (qui ose gagne) en lettres capitales d’or, en pointe brochant la garde d’or plaque de Grand-croix de la Légion d’honneur.",
       "<i class=\"fa fa-angle-double-right font-secondary\"></i> L’écu reprend la forme traditionnelle des insignes de promotion de l’EMAC.",
@@ -110,7 +111,7 @@
     "music": {
       "name": "Chant promotion",
       "subName": "Colonel Bourgoin",
-      "image": "/assets/images/promotion/col-bourgoin.png",
+      "image": "/assets/images/promotion/col-bourgoin.webp",
       "titles": [
         {
           "name": "Chant de la promotion Colonel Bourgoin",

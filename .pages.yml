@@ -166,6 +166,10 @@ content:
         label: Nom de la promotion
         type: string
         required: true
+      - name: seoDescription
+        label: Description de la page (SEO)
+        type: text
+        description: Résumez la fiche en une ou deux phrases sans balises HTML. Laissez vide pour utiliser le nom et les dates de la promotion.
       - name: published
         label: Publier sur le site
         type: boolean

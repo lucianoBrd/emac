@@ -26,6 +26,28 @@ for (const url of urls) {
   );
   const title = head.match(/<title>(.*?)<\/title>/)?.[1];
   const description = head.match(/name="description" content="(.*?)"/)?.[1];
+  const schemas = [
+    ...head.matchAll(
+      /<script [^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs,
+    ),
+  ];
+  assert.equal(schemas.length, 1, url);
+  const page = JSON.parse(schemas[0][1]);
+  assert.equal(page["@context"], "https://schema.org", url);
+  assert.equal(page.url, url);
+  assert(page.name && page.description, url);
+  if (path === "/") {
+    assert.equal(page.about["@type"], "EducationalOrganization");
+    assert(!html.includes("NaNpx"), "Invalid prerendered carousel widths");
+  } else {
+    const crumbs = page.breadcrumb.itemListElement;
+    assert.equal(page.breadcrumb["@type"], "BreadcrumbList");
+    assert.equal(crumbs.at(-1).item, url);
+    for (const [i, crumb] of crumbs.entries()) {
+      assert.equal(crumb.position, i + 1);
+      assert(crumb.name && urls.includes(crumb.item), url);
+    }
+  }
   assert(title && !titles.has(title), `Missing or duplicate title: ${url}`);
   assert(
     description && !descriptions.has(description),
@@ -49,6 +71,7 @@ for (const url of urls) {
 const error = readFileSync(join(output, "404.html"), "utf8");
 assert(error.includes('name="robots" content="noindex, follow"'));
 assert(!error.includes('rel="canonical"'));
+assert(!error.includes('id="emac-schema"'));
 assert(!sitemap.includes("/404/"));
 assert(!sitemap.includes("/maintenance/"));
 assert(!error.includes('http-equiv="refresh"'));
