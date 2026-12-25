@@ -10,7 +10,7 @@ import {
   existsSync,
 } from "node:fs";
 import { join, resolve, sep } from "node:path";
-import { parse } from "yaml";
+import { loadCmsConfig } from "./cms-config.mjs";
 import { loadPromotions } from "./generate-promotions.mjs";
 
 function fixture(t) {
@@ -71,7 +71,7 @@ test("drafts and empty optional sections never produce published routes", (t) =>
 });
 
 test("optional CMS sections do not require their empty scalar fields", () => {
-  const config = parse(readFileSync(".pages.yml", "utf8"));
+  const config = loadCmsConfig();
   function check(fields, parent) {
     for (const field of fields) {
       if (field.type !== "object") continue;
@@ -153,6 +153,18 @@ test("populated optional sections still require their model fields", (t) => {
   assert.equal(load()[0].song.music, undefined);
 });
 
+test("invalid audio player slugs are rejected even on drafts", (t) => {
+  const { data, write, load } = fixture(t);
+  const album = { name: "Album", image: data.logo, slug: "bad slug" };
+  for (const section of [
+    { album },
+    { song: { name: "Chant", music: album } },
+  ]) {
+    write({ ...data, number: 2, published: false, ...section }, "draft");
+    assert.throws(load, /invalid audio player slug/);
+  }
+});
+
 test("duplicate numbers, invalid or reversed dates and missing required fields fail publication", (t) => {
   const { data, write, load } = fixture(t);
   for (const invalid of [
@@ -218,7 +230,7 @@ test("real published content and editor configuration load together", () => {
   assert.equal(bourgoin.album.titles.length, 19);
   assert.equal(bourgoin.gallery.gallery.length, 8);
   assert.equal(bourgoin.song.verse.length, 6);
-  const config = parse(readFileSync(".pages.yml", "utf8"));
+  const config = loadCmsConfig();
   assert.equal(config.content[0].operations.rename, false);
   assert.equal(config.content[0].filename.field, "create");
   assert.equal(
@@ -233,7 +245,7 @@ test("a name already beginning with Promotion is not prefixed twice", (t) => {
 });
 
 test("CMS media paths map from public URLs to existing repository files", () => {
-  const config = parse(readFileSync(".pages.yml", "utf8"));
+  const config = loadCmsConfig();
   let checked = 0;
   function checkFields(data, fields, location) {
     for (const field of fields) {

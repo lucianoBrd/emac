@@ -27,6 +27,116 @@ media:
       - image
       - video
     rename: safe
+
+components:
+  richText:
+    type: rich-text
+    options:
+      format: html
+      media: false
+      switcher: false
+  verses:
+    label: Couplets et refrain
+    type: object
+    fields:
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: description
+        label: Vers
+        type: string
+        list: true
+    list: true
+  audio:
+    type: object
+    fields:
+      - name: name
+        label: Nom
+        type: string
+      - name: subName
+        label: Sous-titre
+        type: string
+      - name: image
+        label: Pochette
+        type: image
+        options:
+          media: images
+      - name: slug
+        label: Identifiant du lecteur (facultatif)
+        type: string
+        description: Laisser vide pour le générer automatiquement.
+      - name: titles
+        label: Morceaux
+        type: object
+        fields:
+          - name: name
+            label: Titre
+            type: string
+            required: true
+          - name: file
+            label: Fichier audio (facultatif)
+            type: file
+            options:
+              media: audio
+        list: true
+      - name: platforms
+        label: Plateformes d’écoute
+        type: object
+        fields:
+          - name: title
+            label: Nom
+            type: string
+            required: true
+          - name: link
+            label: Lien
+            type: string
+            required: true
+            pattern: ^https://
+          - name: icon
+            label: Icône
+            type: select
+            options:
+              values:
+                - deezer
+                - apple-music
+                - spotify
+                - youtube-music
+                - soundcloud
+                - qobuz
+                - tidal
+                - amazon-music
+                - disk
+            required: true
+        list: true
+  social:
+    label: Réseaux sociaux
+    type: object
+    fields:
+      - name: background
+        label: Fond
+        type: image
+        options:
+          media: images
+      - name: social
+        label: Liens
+        type: object
+        fields:
+          - name: title
+            label: Nom
+            type: string
+            required: true
+          - name: link
+            label: Lien
+            type: string
+            required: true
+            pattern: ^https://
+          - name: icon
+            label: Icône (ex. instagram)
+            type: string
+            required: true
+        list: true
+
 content:
   - name: promotions
     label: Promotions
@@ -86,12 +196,8 @@ content:
           media: images
         required: true
       - name: description
+        component: richText
         label: "Présentation : paragraphes"
-        type: rich-text
-        options:
-          format: html
-          media: false
-          switcher: false
         list: true
       - name: header
         label: Bannière
@@ -131,12 +237,8 @@ content:
             label: Sous-titre
             type: string
           - name: description
+            component: richText
             label: Paragraphes
-            type: rich-text
-            options:
-              format: html
-              media: false
-              switcher: false
             list: true
       - name: song
         label: Chant de promotion
@@ -150,151 +252,18 @@ content:
             label: Titre de la section
             type: string
           - name: description
+            component: richText
             label: Introduction
-            type: rich-text
-            options:
-              format: html
-              media: false
-              switcher: false
           - name: verse
-            label: Couplets et refrain
-            type: object
-            fields:
-              - name: title
-                label: Titre
-                type: string
-                required: true
-              - name: description
-                label: Vers
-                type: string
-                list: true
-            list: true
+            component: verses
           - name: music
+            component: audio
             label: Enregistrement du chant
-            type: object
             description: "Facultatif : laisser vide en l'absence d'enregistrement. Sinon, renseigner son nom et sa pochette."
-            fields:
-              - name: name
-                label: Nom
-                type: string
-              - name: subName
-                label: Sous-titre
-                type: string
-              - name: image
-                label: Pochette
-                type: image
-                options:
-                  media: images
-              - name: slug
-                label: Identifiant du lecteur (facultatif)
-                type: string
-                description: Laisser vide pour le générer automatiquement.
-              - name: titles
-                label: Morceaux
-                type: object
-                fields:
-                  - name: name
-                    label: Titre
-                    type: string
-                    required: true
-                  - name: file
-                    label: Fichier audio (facultatif)
-                    type: file
-                    options:
-                      media: audio
-                list: true
-              - name: platforms
-                label: Plateformes d’écoute
-                type: object
-                fields:
-                  - name: title
-                    label: Nom
-                    type: string
-                    required: true
-                  - name: link
-                    label: Lien
-                    type: string
-                    required: true
-                    pattern: ^https://
-                  - name: icon
-                    label: Icône
-                    type: select
-                    options:
-                      values:
-                        - deezer
-                        - apple-music
-                        - spotify
-                        - youtube-music
-                        - soundcloud
-                        - qobuz
-                        - tidal
-                        - amazon-music
-                        - disk
-                    required: true
-                list: true
       - name: album
+        component: audio
         label: Album musical
-        type: object
         description: "Facultatif : laisser la section vide, ou renseigner au moins son nom et sa pochette."
-        fields:
-          - name: name
-            label: Nom
-            type: string
-          - name: subName
-            label: Sous-titre
-            type: string
-          - name: image
-            label: Pochette
-            type: image
-            options:
-              media: images
-          - name: slug
-            label: Identifiant du lecteur (facultatif)
-            type: string
-            description: Laisser vide pour le générer automatiquement.
-          - name: titles
-            label: Morceaux
-            type: object
-            fields:
-              - name: name
-                label: Titre
-                type: string
-                required: true
-              - name: file
-                label: Fichier audio (facultatif)
-                type: file
-                options:
-                  media: audio
-            list: true
-          - name: platforms
-            label: Plateformes d’écoute
-            type: object
-            fields:
-              - name: title
-                label: Nom
-                type: string
-                required: true
-              - name: link
-                label: Lien
-                type: string
-                required: true
-                pattern: ^https://
-              - name: icon
-                label: Icône
-                type: select
-                options:
-                  values:
-                    - deezer
-                    - apple-music
-                    - spotify
-                    - youtube-music
-                    - soundcloud
-                    - qobuz
-                    - tidal
-                    - amazon-music
-                    - disk
-                required: true
-            list: true
       - name: gallery
         label: Galerie
         type: object
@@ -344,32 +313,7 @@ content:
                 type: string
             list: true
       - name: social
-        label: Réseaux sociaux
-        type: object
-        fields:
-          - name: background
-            label: Fond
-            type: image
-            options:
-              media: images
-          - name: social
-            label: Liens
-            type: object
-            fields:
-              - name: title
-                label: Nom
-                type: string
-                required: true
-              - name: link
-                label: Lien
-                type: string
-                required: true
-                pattern: ^https://
-              - name: icon
-                label: Icône (ex. instagram)
-                type: string
-                required: true
-            list: true
+        component: social
       - name: footer
         label: Décorations et pied de page
         type: object
@@ -439,20 +383,12 @@ content:
         type: object
         fields:
           - name: title
+            component: richText
             label: Titre de présentation
-            type: rich-text
-            options:
-              format: html
-              media: false
-              switcher: false
             required: true
           - name: description
+            component: richText
             label: Paragraphes
-            type: rich-text
-            options:
-              format: html
-              media: false
-              switcher: false
             list: true
         required: true
       - name: about
@@ -460,12 +396,8 @@ content:
         type: object
         fields:
           - name: title
+            component: richText
             label: Titre de la section
-            type: rich-text
-            options:
-              format: html
-              media: false
-              switcher: false
             required: true
           - name: image
             label: Image
@@ -485,12 +417,8 @@ content:
             label: Sous-titre
             type: string
           - name: description
+            component: richText
             label: Paragraphes
-            type: rich-text
-            options:
-              format: html
-              media: false
-              switcher: false
             list: true
         required: true
       - name: song
@@ -502,95 +430,17 @@ content:
             type: string
             required: true
           - name: title
+            component: richText
             label: Titre de la section
-            type: rich-text
-            options:
-              format: html
-              media: false
-              switcher: false
             required: true
           - name: description
+            component: richText
             label: Introduction
-            type: rich-text
-            options:
-              format: html
-              media: false
-              switcher: false
           - name: verse
-            label: Couplets et refrain
-            type: object
-            fields:
-              - name: title
-                label: Titre
-                type: string
-                required: true
-              - name: description
-                label: Vers
-                type: string
-                list: true
-            list: true
+            component: verses
           - name: music
+            component: audio
             label: Enregistrement du chant
-            type: object
-            fields:
-              - name: name
-                label: Nom
-                type: string
-              - name: subName
-                label: Sous-titre
-                type: string
-              - name: image
-                label: Pochette
-                type: image
-                options:
-                  media: images
-              - name: slug
-                label: Identifiant du lecteur (facultatif)
-                type: string
-                description: Laisser vide pour le générer automatiquement.
-              - name: titles
-                label: Morceaux
-                type: object
-                fields:
-                  - name: name
-                    label: Titre
-                    type: string
-                    required: true
-                  - name: file
-                    label: Fichier audio (facultatif)
-                    type: file
-                    options:
-                      media: audio
-                list: true
-              - name: platforms
-                label: Plateformes d’écoute
-                type: object
-                fields:
-                  - name: title
-                    label: Nom
-                    type: string
-                    required: true
-                  - name: link
-                    label: Lien
-                    type: string
-                    required: true
-                    pattern: ^https://
-                  - name: icon
-                    label: Icône
-                    type: select
-                    options:
-                      values:
-                        - deezer
-                        - apple-music
-                        - spotify
-                        - youtube-music
-                        - soundcloud
-                        - qobuz
-                        - tidal
-                        - amazon-music
-                        - disk
-                    required: true
-                list: true
             description: "Facultatif : laisser vide en absence d’enregistrement. Sinon, renseigner son nom et sa pochette."
         required: true
       - name: tradition
@@ -598,20 +448,12 @@ content:
         type: object
         fields:
           - name: title
+            component: richText
             label: Titre de la section
-            type: rich-text
-            options:
-              format: html
-              media: false
-              switcher: false
             required: true
           - name: description
+            component: richText
             label: Introduction
-            type: rich-text
-            options:
-              format: html
-              media: false
-              switcher: false
           - name: tradition
             label: Liste des traditions
             type: object
@@ -622,12 +464,8 @@ content:
                 type: string
                 required: true
               - name: description
+                component: richText
                 label: Description
-                type: rich-text
-                options:
-                  format: html
-                  media: false
-                  switcher: false
               - name: image
                 label: Image
                 type: image
@@ -636,30 +474,5 @@ content:
                 required: true
         required: true
       - name: social
-        label: Réseaux sociaux
-        type: object
-        fields:
-          - name: background
-            label: Fond
-            type: image
-            options:
-              media: images
-          - name: social
-            label: Liens
-            type: object
-            fields:
-              - name: title
-                label: Nom
-                type: string
-                required: true
-              - name: link
-                label: Lien
-                type: string
-                required: true
-                pattern: ^https://
-              - name: icon
-                label: Icône (ex. instagram)
-                type: string
-                required: true
-            list: true
+        component: social
         required: true

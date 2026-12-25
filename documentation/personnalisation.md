@@ -46,5 +46,5 @@ Leur organisation technique est décrite dans le [guide du contenu](contenu.md).
 ## Dépendances visuelles
 
 Les bibliothèques utilisées comprennent Bootstrap, ng-bootstrap, ngx-toastr,
-ng-gallery, ngx-masonry et ngx-owl-carousel-o. Consulter
+ng-gallery, vanilla-tilt et ngx-owl-carousel-o. Consulter
 [package.json](../package.json) pour la liste et les versions du projet.

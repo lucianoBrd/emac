@@ -1,15 +1,9 @@
 import { readFileSync, existsSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parse } from "yaml";
-import {
-  clean,
-  validateFields,
-  validationFields,
-  validateResources,
-  makeAlbum,
-  paragraphs,
-} from "./generate-promotions.mjs";
+import { loadCmsConfig } from "./cms-config.mjs";
+import { contentFields, readContent } from "./content-validation.mjs";
+import { makeSong, makeSocial, paragraphs } from "./content-sections.mjs";
 
 // Rich-text heading fields can emit paragraph wrappers; keep only inline markup.
 function heading(value) {
@@ -24,21 +18,16 @@ function heading(value) {
 export function loadEmac({
   contentFile = resolve("content/emac.json"),
   publicRoot = resolve("public"),
-  configPath = resolve(".pages.yml"),
+  configPath,
+  config = loadCmsConfig(configPath),
 } = {}) {
-  const fields = parse(readFileSync(configPath, "utf8")).content.find(
-    (entry) => entry.name === "emac",
-  )?.fields;
-  if (!fields)
-    throw new Error("Missing EMAC editor configuration in .pages.yml");
-  const data = clean(JSON.parse(readFileSync(contentFile, "utf8")));
-  validateFields(data, validationFields(fields), "content/emac.json");
-  validateResources(data, fields, "content/emac.json", publicRoot);
-  if (
-    data.song.music?.slug &&
-    !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(data.song.music.slug)
-  )
-    throw new Error("content/emac.json: invalid audio player slug");
+  const fields = contentFields(config, "emac");
+  const data = readContent(
+    contentFile,
+    fields,
+    "content/emac.json",
+    publicRoot,
+  );
   const id = "emac";
   return {
     id,
@@ -64,18 +53,7 @@ export function loadEmac({
       background: data.about.background ?? "",
       description: paragraphs(data.about.description),
     },
-    song: {
-      ...data.song,
-      id,
-      title: heading(data.song.title),
-      description: data.song.description ?? "",
-      verse: (data.song.verse ?? []).map((verse, index) => ({
-        ...verse,
-        id: `${id}-verse-${index}`,
-        description: verse.description ?? [],
-      })),
-      music: makeAlbum(data.song.music, id, data.header.logo, "chant"),
-    },
+    song: makeSong(data.song, id, data.header.logo, heading(data.song.title)),
     tradition: {
       ...data.tradition,
       id,
@@ -86,12 +64,7 @@ export function loadEmac({
         description: item.description ?? "",
       })),
     },
-    social: {
-      ...data.social,
-      id,
-      background: data.social.background ?? "",
-      social: data.social.social ?? [],
-    },
+    social: makeSocial(data.social, id),
   };
 }
 

@@ -8,7 +8,10 @@
 - `scripts/generate-emac.mjs` : adaptation de la fiche EMAC aux composants.
 - `src/app/shared/data/emac.generated.json` : contenu EMAC généré et ignoré par Git.
 - `.pages.yml` : formulaires, médias et droits de modification dans Pages CMS.
-- `scripts/generate-promotions.mjs` : validation et adaptation aux modèles Angular.
+- `scripts/cms-config.mjs` : lecture de la configuration et résolution des composants.
+- `scripts/content-validation.mjs` : validation des champs et des fichiers référencés.
+- `scripts/content-sections.mjs` : conversion des paragraphes, chants, albums et réseaux sociaux.
+- `scripts/generate-promotions.mjs` : adaptation des promotions aux modèles Angular.
 - `src/app/shared/data/promotions.generated.json` : fichier généré et ignoré par Git.
 - `src/app/shared/data/promotion.ts` : chargement et conversion des dates.
 - `src/app/shared/models` : modèles des composants.
@@ -18,12 +21,20 @@
 modification valide est rechargée, une modification invalide est signalée dans le
 terminal en conservant la dernière version valide. Pour générer manuellement :
 `npm run content:generate`. Pour les tests de validation : `npm run test:content`.
-La configuration des formulaires définit les types et les champs obligatoires.
+
+## Formulaires et validation
+
+Les [composants Pages CMS](https://pagescms.org/docs/configuration/components/)
+de `.pages.yml` définissent les champs communs aux deux formulaires.
+Les champs `song.music` et `album` utilisent tous deux `component: audio`.
+Chaque champ peut préciser son libellé et ses contraintes. La génération résout
+ces références avant de valider les fichiers JSON.
+
 Pour les sections facultatives (`about`, `song`, `album`, `footer`) et les
 enregistrements `song.music`, les champs internes restent facultatifs dans le
 formulaire Pages CMS afin de permettre une section vide. Les obligations liées
 aux modèles sont ajoutées par `validationFields` dans
-`scripts/generate-promotions.mjs` uniquement lors de la validation du contenu.
+`scripts/content-validation.mjs` uniquement lors de la validation du contenu.
 
 Une section absente ou entièrement vide, y compris les paragraphes vides de
 l'éditeur, n'est pas publiée. Dès qu'elle est renseignée, ses champs nécessaires

@@ -5,14 +5,7 @@
       [class]="header.background ? 'music-bg bg bg-shadow-top' : 'header3 bg'"
       [style.background-image]="header.background ? 'url('+header.background+')' : null"
     >
-      <div
-        class="text-center w-100"
-        aTilt
-        data-tilt
-        data-tilt-max="3"
-        data-tilt-speed="400"
-        data-tilt-perspective="400"
-      >
+      <div class="text-center w-100" [appTilt]="400">
         <div class="img-height">
           <img
             [src]="header.logo"

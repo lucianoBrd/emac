@@ -1,12 +1,14 @@
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadCmsConfig } from "./cms-config.mjs";
 import { generatePromotions, loadPromotions } from "./generate-promotions.mjs";
 import { generateEmac, loadEmac } from "./generate-emac.mjs";
 
 export function generateContent() {
   // Validate everything before replacing the last valid development content.
-  const emac = loadEmac();
-  const promotions = loadPromotions();
+  const config = loadCmsConfig();
+  const emac = loadEmac({ config });
+  const promotions = loadPromotions({ config });
   generateEmac(emac);
   generatePromotions(promotions);
 }
