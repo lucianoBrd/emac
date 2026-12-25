@@ -27,13 +27,18 @@
               <div class="jp-gui jp-interface p-0 d-flex">
                 <div class="jp-controls">
                   <button
-                    [class]="(isPlaying() ? 'jp-pause' : 'jp-play') + ' m-r-15'"
-                    role="button"
+                    [class]="(music.album() === album && music.isPlaying() ? 'jp-pause' : 'jp-play') + ' m-r-15'"
+                    [attr.aria-label]="music.album() === album && music.isPlaying() ? 'Pause' : 'Lecture'"
                     tabindex="0"
                     (click)="handlePlayPause()"
                   ></button>
                 </div>
-                <a (click)="sideBar()"
+                <a
+                  role="button"
+                  tabindex="0"
+                  aria-label="Liste des morceaux"
+                  (click)="sideBar()"
+                  (keydown.enter)="sideBar()"
                   ><i class="fa fa-ellipsis-v" aria-hidden="true"></i
                 ></a>
               </div>

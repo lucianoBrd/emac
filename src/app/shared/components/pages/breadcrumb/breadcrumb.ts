@@ -4,7 +4,7 @@ import { ActivatedRoute, Router, RouterModule } from "@angular/router";
 import { Subject, takeUntil } from "rxjs";
 
 import { ConfigDB } from "../../../data/config";
-import { PromotionDB } from "../../../data/promotion";
+import { promotionSummaries } from "../../../data/site-index";
 
 @Component({
   selector: "app-breadcrumb",
@@ -47,7 +47,7 @@ export class Breadcrumb implements OnInit, OnDestroy {
             .subscribe((params) => {
               const parameter: string = params[pathParameter];
               if (parameter) {
-                const promotion = PromotionDB.list.find(
+                const promotion = promotionSummaries.find(
                   (item) => item.id === parameter,
                 );
                 if (promotion) {

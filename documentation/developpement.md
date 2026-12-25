@@ -2,7 +2,7 @@
 
 [Retour au README](../README.md)
 
-Le projet utilise Angular 21, TypeScript et SCSS. Les versions des dépendances
+Le projet utilise Angular 22, TypeScript 6 et SCSS. Les versions des dépendances
 sont définies dans [package.json](../package.json) et verrouillées dans
 [package-lock.json](../package-lock.json).
 
@@ -19,6 +19,11 @@ Pour installer et lancer le projet, suivre le [README](../README.md#lancer-le-pr
 | `npm run content:generate` | Valider et générer manuellement les données de contenu.                    |
 | `npm run build`            | Générer les données, compiler en production et finaliser le site statique. |
 | `npm run generate-mpa`     | Régénérer les fichiers SEO après une compilation.                          |
+
+L’application utilise les signaux Angular sans Zone.js en production. Zone.js reste
+chargé dans les tests Karma. Les composants qui reçoivent des données de façon
+asynchrone doivent signaler les changements, par exemple avec un signal ou le pipe
+`async`.
 
 La compilation de production écrit le site dans `dist/emac/browser`.
 Le serveur de développement n'active pas le service worker ; consulter le

@@ -1,14 +1,4 @@
-import {
-  Component,
-  inject,
-  Input,
-  OnDestroy,
-  OnInit,
-  signal,
-  WritableSignal,
-} from "@angular/core";
-
-import { Subject, takeUntil } from "rxjs";
+import { Component, inject, Input } from "@angular/core";
 
 import { ConfigDB } from "../../../../data/config";
 import { Album } from "../../../../models/shared/album.interface";
@@ -20,50 +10,14 @@ import { MusicService } from "../../../../service/music.service";
   templateUrl: "./music-album.html",
   styleUrls: ["./music-album.scss"],
 })
-export class MusicAlbum implements OnInit, OnDestroy {
-  private musicService: MusicService = inject(MusicService);
-  private destroy$: Subject<boolean> = new Subject<boolean>();
-
-  @Input()
-  public album: Album;
-  public wordings = ConfigDB.wordings.music.album;
-
-  isPlaying: WritableSignal<boolean> = signal(false);
-
-  ngOnInit() {
-    this.musicService.isPlaying$
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((data: boolean): void => {
-        if (!this.musicService.checkAlbum(this.album)) {
-          this.isPlaying.set(false);
-          return;
-        }
-        this.isPlaying.set(data);
-      });
-  }
-
-  ngOnDestroy() {
-    this.destroy$.next(true);
-    this.destroy$.unsubscribe();
-  }
-
-  handlePlayPause() {
-    if (!this.musicService.checkAlbum(this.album)) {
-      this.musicService.setAlbum(this.album);
-    }
-
-    this.musicService.handlePlayPause();
-  }
+export class MusicAlbum {
+  @Input({ required: true }) album: Album;
+  protected readonly music = inject(MusicService);
+  protected readonly wordings = ConfigDB.wordings.music.album;
 
   sideBar(): void {
-    if (!this.musicService.checkAlbum(this.album)) {
-      this.musicService.setAlbum(this.album);
-    }
-
-    if (!this.isPlaying()) {
-      this.handlePlayPause();
-    }
-
-    this.musicService.sideBar();
+    this.music.selectAlbum(this.album);
+    if (!this.music.isPlaying()) this.music.handlePlayPause();
+    this.music.toggleSidebar();
   }
 }

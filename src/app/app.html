@@ -1,12 +1,24 @@
 <app-meta></app-meta>
 <router-outlet></router-outlet>
+@defer (when music.sidebarOpen()) {
 <app-music-sidebar></app-music-sidebar>
+} @if (music.playbackError(); as message) {
+<div class="alert alert-danger alert-dismissible audio-error" role="alert">
+  {{message}}
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Fermer"
+    (click)="music.playbackError.set(null)"
+  ></button>
+</div>
+}
 <div class="theme-pannel-main">
   <ul>
-    @if (customize.data.settings.layout_type === 'ltr') {
+    @if (customize.layoutType() === 'ltr') {
     <li id="rtl_btn" class="position-relative" [title]="wordingsSettings.rtl">
       <a
-        (click)="customizeLayoutType('rtl')"
+        (click)="customize.setLayoutType('rtl')"
         class="btn setting_btn stretched-link"
       >
         <span class="rtl-txt" [aria-label]="wordingsSettings.rtl">
@@ -14,10 +26,10 @@
         </span>
       </a>
     </li>
-    } @if (customize.data.settings.layout_type === 'rtl') {
+    } @if (customize.layoutType() === 'rtl') {
     <li id="ltr_btn" class="position-relative" [title]="wordingsSettings.rtl">
       <a
-        (click)="customizeLayoutType('ltr')"
+        (click)="customize.setLayoutType('ltr')"
         class="btn setting_btn stretched-link"
       >
         <span class="rtl-txt" [aria-label]="wordingsSettings.ltr">
@@ -25,13 +37,13 @@
         </span>
       </a>
     </li>
-    } @if (customize.data.settings.layout_version === 'dark') {
+    } @if (customize.layoutVersion() === 'dark') {
     <li
       class="sidebar-btn dark-light-btn position-relative"
       [title]="wordingsSettings.light"
     >
       <a
-        (click)="customizeLayoutVersion('light')"
+        (click)="customize.setLayoutVersion('light')"
         class="dark-light stretched-link"
       >
         <span
@@ -42,13 +54,13 @@
         </span>
       </a>
     </li>
-    } @if (customize.data.settings.layout_version === 'light') {
+    } @if (customize.layoutVersion() === 'light') {
     <li
       class="sidebar-btn dark-light-btn position-relative"
       [title]="wordingsSettings.dark"
     >
       <a
-        (click)="customizeLayoutVersion('dark')"
+        (click)="customize.setLayoutVersion('dark')"
         class="dark-light stretched-link"
       >
         <span class="theme-layout-version" [aria-label]="wordingsSettings.dark">
@@ -56,19 +68,19 @@
         </span>
       </a>
     </li>
-    } @if (currentTrack()) {
+    } @if (music.currentTrack()) {
     <li
       class="sidebar-btn dark-light-btn position-relative"
       [title]="wordingsSettings.music"
     >
-      <a (click)="sideBar()" class="dark-light stretched-link">
+      <a (click)="music.toggleSidebar()" class="dark-light stretched-link">
         <span
           class="theme-layout-version"
           [aria-label]="wordingsSettings.music"
         >
           <i
             aria-hidden="true"
-            [class]="(isPlaying() ? 'fa-beat' : '') + ' fa fa-headphones'"
+            [class]="(music.isPlaying() ? 'fa-beat' : '') + ' fa fa-headphones'"
           ></i>
         </span>
       </a>

@@ -31,7 +31,14 @@ for (const [url, hash] of Object.entries(worker.hashTable)) {
     `Audio and video must not be precached by the PWA: ${url}`,
   );
 }
-assert(worker.assetGroups.some((group) => group.urls.includes("/index.html")));
+assert(
+  worker.assetGroups.some(
+    (group) =>
+      group.installMode === "prefetch" && group.urls.includes(worker.index),
+  ),
+  `Offline entry point ${worker.index} must be precached`,
+);
+assert(worker.hashTable[worker.index], "Missing offline entry point hash");
 const html = readFileSync(join(output, "index.html"), "utf8");
 assert(html.includes('rel="manifest" href="/manifest.webmanifest"'));
 assert(html.includes('rel="apple-touch-icon"'));

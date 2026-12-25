@@ -37,12 +37,14 @@ les problèmes, puis enregistrer les modifications avant de pousser à nouveau.
 ```bash
 npm run test:content
 npm run test:audio
+npm test -- --watch=false --browsers=ChromeHeadless
 npm run test:cms
 npm run build
 npm run test:seo
 npm run test:pwa
 ```
 
+Les tests du lecteur utilisent Chrome en mode sans interface graphique.
 Les tests SEO et PWA contrôlent les fichiers de `dist/emac/browser` : la
 compilation doit donc réussir avant leur exécution.
 
@@ -53,8 +55,8 @@ trois contrôles distincts avec Node.js 24 et les dépendances de `package-lock.
 
 - `format:check` : format Prettier, hors fichiers ignorés par Git.
 - `lint` : analyse ESLint.
-- `Tests` : validation du contenu, cache audio, automatisation CMS, compilation,
-  SEO et PWA.
+- `Tests` : validation du contenu, cache et lecteur audio, automatisation CMS,
+  compilation, SEO et PWA.
 
 Une nouvelle modification de la PR annule les vérifications précédentes encore
 en cours. Le déploiement est décrit dans le [guide de publication](deploiement.md).

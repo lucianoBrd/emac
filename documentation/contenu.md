@@ -13,6 +13,7 @@
 - `scripts/content-sections.mjs` : conversion des paragraphes, chants, albums et réseaux sociaux.
 - `scripts/generate-promotions.mjs` : adaptation des promotions aux modèles Angular.
 - `src/app/shared/data/promotions.generated.json` : fichier généré et ignoré par Git.
+- `src/app/shared/data/site-index.generated.json` : données de navigation, de référencement et des cartes de promotion, générées et ignorées par Git.
 - `src/app/shared/data/promotion.ts` : chargement et conversion des dates.
 - `src/app/shared/models` : modèles des composants.
 
@@ -21,6 +22,10 @@
 modification valide est rechargée, une modification invalide est signalée dans le
 terminal en conservant la dernière version valide. Pour générer manuellement :
 `npm run content:generate`. Pour les tests de validation : `npm run test:content`.
+
+Le menu, le carrousel et la liste utilisent les résumés de `site-index.ts`. Les
+textes complets, les chants et les galeries des promotions se chargent à
+l’ouverture des pages de détail ou de galerie.
 
 ## Formulaires et validation
 

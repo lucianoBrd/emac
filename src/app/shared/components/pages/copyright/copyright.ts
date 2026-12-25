@@ -3,7 +3,8 @@ import { Component, inject, Input } from "@angular/core";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 
 import { ConfigDB } from "../../../data/config";
-import { EmacDB } from "../../../data/emac";
+import { privacyPolicy } from "../../../data/privacy";
+import { school } from "../../../data/site-index";
 import { Social } from "../../../models/shared/social.interface";
 
 @Component({
@@ -15,10 +16,10 @@ import { Social } from "../../../models/shared/social.interface";
 export class Copyright {
   public wordings = {
     general: ConfigDB.wordings.general,
-    privacy_policy: ConfigDB.wordings.privacy_policy,
+    privacy_policy: privacyPolicy,
     app_name: ConfigDB.data.app_name,
   };
-  public social: Social = EmacDB.emac.social;
+  public social: Social = school.social;
   public year: number = new Date().getFullYear();
   @Input()
   public copyrightClass: string = "";

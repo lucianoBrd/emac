@@ -50,6 +50,8 @@ jobs:
         run: npm run test:content
       - name: Verify audio cache
         run: npm run test:audio
+      - name: Verify audio player
+        run: npm test -- --watch=false --browsers=ChromeHeadless
       - name: Verify CMS publication automation
         run: npm run test:cms
       - name: Build

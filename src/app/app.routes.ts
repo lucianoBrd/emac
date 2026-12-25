@@ -1,7 +1,7 @@
 import { Routes } from "@angular/router";
 
 import { ConfigDB } from "./shared/data/config";
-import { EmacDB } from "./shared/data/emac";
+import { school } from "./shared/data/site-index";
 import {
   AuthGuardMaintenance,
   AuthGuarNotdMaintenance,
@@ -12,9 +12,9 @@ export const routes: Routes = [
     path: "",
     loadComponent: () => import("../app/emac/emac").then((m) => m.Emac),
     data: {
-      title: EmacDB.emac.title,
-      description: EmacDB.emac.description,
-      keywords: EmacDB.emac.keywords,
+      title: school.title,
+      description: school.description,
+      keywords: school.keywords,
     },
     canActivate: [AuthGuardMaintenance],
   },

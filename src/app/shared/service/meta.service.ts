@@ -3,8 +3,7 @@ import { inject, Injectable } from "@angular/core";
 import { Meta, Title } from "@angular/platform-browser";
 
 import { ConfigDB } from "../data/config";
-import { EmacDB } from "../data/emac";
-import { PromotionDB } from "../data/promotion";
+import { promotionSummaries, school } from "../data/site-index";
 
 const SITE_URL = "https://st-cyr-emac.org";
 
@@ -48,12 +47,12 @@ export class MetaService {
     const path = url.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
     const match = path.match(/^\/promotions\/([^/]+)(\/gallery)?$/);
     const promotion =
-      match && PromotionDB.list.find((item) => item.id === match[1]);
+      match && promotionSummaries.find((item) => item.id === match[1]);
     const gallery = Boolean(match?.[2]);
     const indexable =
       path === "/" ||
       path === "/promotions" ||
-      Boolean(promotion && (!gallery || promotion.gallery?.gallery.length));
+      Boolean(promotion && (!gallery || promotion.hasGallery));
     const canonicalUrl = `${SITE_URL}${path === "/" ? "/" : path + "/"}`;
 
     this.document.head
@@ -75,19 +74,19 @@ export class MetaService {
 
     let title = ConfigDB.wordings.page_not_found.title;
     let description = ConfigDB.wordings.page_not_found.description;
-    let image = EmacDB.emac.header.logo;
+    let image = school.logo;
     if (path === "/") {
-      title = EmacDB.emac.title;
-      description = EmacDB.emac.description;
+      title = school.title;
+      description = school.description;
     } else if (path === "/promotions") {
       title = ConfigDB.wordings.promotion.list.title;
       description = ConfigDB.wordings.promotion.list.description
         .join(" ")
-        .replaceAll("{{numberOfPromotion}}", String(PromotionDB.list.length));
+        .replaceAll("{{numberOfPromotion}}", String(promotionSummaries.length));
     } else if (promotion) {
       title = `${gallery ? "Galerie de la promotion" : "Promotion"} ${promotion.title}`;
       description = gallery
-        ? promotion.gallery?.description ||
+        ? promotion.galleryDescription ||
           `Photographies et souvenirs de la promotion ${promotion.title} de l'EMAC.`
         : `Découvrez la promotion ${promotion.title} (${promotion.startDate.getFullYear()}–${promotion.endDate.getFullYear()}) de l'École militaire des aspirants de Coëtquidan : histoire, traditions et souvenirs.`;
       image = promotion.logo;

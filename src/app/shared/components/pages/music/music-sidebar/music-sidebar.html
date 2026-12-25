@@ -1,8 +1,8 @@
-@if (album) {
+@if (music.album(); as album) {
 <div
   id="side-section"
   class="music side-section"
-  [style.display]="sideBarDisplay"
+  [style.display]="music.sidebarOpen() ? 'block' : 'none'"
 >
   <div class="jp-jplayer"></div>
   <div class="jp-audio" role="application" aria-label="media player">
@@ -16,8 +16,8 @@
                 <i></i>
                 <i></i>
               </div>
-              @if (currentTrack() !== undefined) {
-              <h6 class="now-play text-white">{{currentTrack()?.name}}</h6>
+              @if (music.currentTrack(); as track) {
+              <h6 class="now-play text-white">{{track.name}}</h6>
               }
             </div>
             <img
@@ -49,40 +49,51 @@
                 }
               </div>
             </div>
-            } @if (currentTrack() !== undefined) {
+            } @if (music.currentTrack(); as track) {
             <div class="jp-time-holder">
               <div role="timer" aria-label="time" class="jp-current-time">
-                {{currentTrack()?.name}}
+                {{track.name}}
               </div>
             </div>
             }
-            <div class="jp-progress" #jpProgress (click)="handleSeek($event)">
-              <div class="jp-seek-bar" [style.width]="progress() + '%'">
+            <div
+              class="jp-progress"
+              #jpProgress
+              (click)="handleSeek($event, jpProgress)"
+            >
+              <div class="jp-seek-bar" [style.width]="music.progress() + '%'">
                 <div class="jp-play-bar"></div>
               </div>
             </div>
             <div class="jp-controls">
               <div class="button-container">
                 <button
+                  aria-label="Morceau précédent"
                   class="jp-previous"
                   role="button"
                   tabindex="0"
-                  (click)="handlePrevious()"
+                  (click)="music.handlePrevious()"
                 ></button>
                 <button
-                  [class]="isPlaying() ? 'jp-pause' : 'jp-play'"
+                  [attr.aria-label]="music.isPlaying() ? 'Pause' : 'Lecture'"
+                  [class]="music.isPlaying() ? 'jp-pause' : 'jp-play'"
                   role="button"
                   tabindex="0"
-                  (click)="handlePlayPause()"
+                  (click)="music.handlePlayPause()"
                 ></button>
                 <button
+                  aria-label="Morceau suivant"
                   class="jp-next"
                   role="button"
                   tabindex="0"
-                  (click)="handleNext()"
+                  (click)="music.handleNext()"
                 ></button>
               </div>
-              <button class="btn-sidebar" (click)="sideBar()">
+              <button
+                aria-label="Fermer le lecteur"
+                class="btn-sidebar"
+                (click)="music.toggleSidebar()"
+              >
                 <i class="fa fa-times" aria-hidden="true"></i>
               </button>
             </div>
@@ -91,13 +102,13 @@
                 @for (title of album.titles; track title.id) { @if (title.file)
                 {
                 <li
-                  [class]="(currentTrack() === title ? 'active' : '') + ' list-group-item'"
+                  [class]="(music.currentTrack() === title ? 'active' : '') + ' list-group-item'"
                 >
-                  <a (click)="handleTrackSelectByTitle(title)">
-                    @if (currentTrack() === title) {
+                  <a (click)="music.handleTrackSelectByTitle(title)">
+                    @if (music.currentTrack() === title) {
                     <i
                       aria-hidden="true"
-                      [class]="(isPlaying() ? 'fa-beat' : '') + ' fa fa-headphones'"
+                      [class]="(music.isPlaying() ? 'fa-beat' : '') + ' fa fa-headphones'"
                     ></i>
                     } {{title.name}}
                   </a>

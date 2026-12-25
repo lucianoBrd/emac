@@ -11,6 +11,8 @@ import {
 } from "node:fs";
 import { join, resolve, sep } from "node:path";
 import { loadCmsConfig } from "./cms-config.mjs";
+import { siteIndex } from "./generate-content.mjs";
+import { loadEmac } from "./generate-emac.mjs";
 import { loadPromotions } from "./generate-promotions.mjs";
 
 function fixture(t) {
@@ -291,4 +293,30 @@ test("CMS media paths map from public URLs to existing repository files", () => 
     }
   }
   assert(checked > 0, "Expected media fields in the real CMS content");
+});
+
+test("site index keeps card and SEO data without loading audio or gallery items", () => {
+  const school = loadEmac();
+  const records = loadPromotions();
+  const index = siteIndex(school, records);
+  assert.equal(index.school.logo, school.header.logo);
+  assert.equal(index.school.infoTitle, school.info.title);
+  assert.deepEqual(index.school.social, school.social);
+  assert.equal(index.promotions.length, records.length);
+  for (const [i, record] of records.entries()) {
+    const { id, title, number, logo, startDate, endDate } = record;
+    assert.deepEqual(index.promotions[i], {
+      id,
+      title,
+      number,
+      logo,
+      startDate,
+      endDate,
+      galleryDescription: record.gallery?.description ?? null,
+    });
+    assert.equal(
+      index.promotions[i].galleryDescription !== null,
+      Boolean(record.gallery?.gallery.length),
+    );
+  }
 });

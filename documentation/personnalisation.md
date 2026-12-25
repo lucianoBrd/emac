@@ -8,9 +8,15 @@ Les styles globaux sont définis dans `src/styles.scss`, qui importe le thème
 `public/assets/scss/app.scss`. Les composants possèdent aussi leurs propres
 fichiers SCSS.
 
-`app.scss` charge Bootstrap, les styles du carrousel Owl, les icônes, le thème
-EMAC et les notifications Toastr. `inner-page.scss` charge les variables et les
-règles du thème, y compris les variantes responsive, sombre et RTL.
+`app.scss` charge les modules Bootstrap sélectionnés dans `_bootstrap.scss`, les
+styles du carrousel Owl, les icônes et le thème EMAC. `inner-page.scss` charge les
+variables et les règles du thème, y compris les variantes responsive, sombre et RTL.
+
+PurgeCSS analyse les modèles Angular, le TypeScript et les fiches JSON.
+`scripts/theme-css.cjs` conserve les classes ajoutées par les bibliothèques et
+reconstitue les noms des icônes issues du CMS. Si une nouvelle classe est assemblée
+dynamiquement, vérifier sa présence dans le CSS compilé et compléter la liste
+`safelist` si nécessaire.
 
 Pour modifier le rendu, partir de ces fichiers et vérifier le résultat sur les
 pages de l'école, des promotions et des galeries, sur ordinateur et mobile.
@@ -45,6 +51,6 @@ Leur organisation technique est décrite dans le [guide du contenu](contenu.md).
 
 ## Dépendances visuelles
 
-Les bibliothèques utilisées comprennent Bootstrap, ng-bootstrap, ngx-toastr,
+Les bibliothèques utilisées comprennent Bootstrap, ng-bootstrap,
 ng-gallery, vanilla-tilt et ngx-owl-carousel-o. Consulter
 [package.json](../package.json) pour la liste et les versions du projet.

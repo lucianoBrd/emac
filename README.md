@@ -101,7 +101,8 @@ nécessaire de le modifier pour changer les informations de l'école.
 
 ## Lancer le projet en local
 
-Installer **Node.js 24** et npm, comme dans les workflows GitHub Actions.
+Installer **Node.js 24.15 ou plus récent dans la branche 24.x** et npm.
+Les workflows GitHub Actions utilisent la dernière version de Node.js 24.
 Le CLI Angular du projet est installé avec les dépendances ; aucune installation
 globale n'est nécessaire.
 
