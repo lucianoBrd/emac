@@ -17,11 +17,16 @@ const browser = await chromium.launch(
     : { channel: "chrome" },
 );
 
-async function verifyMenuStyle(page) {
-  const menu = page.locator("app-menu .main-menu");
-  await menu.evaluate((el) =>
+// A theme class change can precede the end of inherited color transitions.
+async function waitForTransitions(locator) {
+  await locator.evaluate((el) =>
     Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)),
   );
+}
+
+async function verifyMenuStyle(page) {
+  const menu = page.locator("app-menu .main-menu");
+  await waitForTransitions(menu);
   const style = (el) => {
     const { color, fontSize, padding } = getComputedStyle(el);
     return { color, fontSize, padding };
@@ -35,20 +40,22 @@ async function verifyMenuStyle(page) {
 
 async function verifyBreadcrumb(page) {
   const trail = page.locator("app-breadcrumb ul");
-  const style = (el) => {
-    const { color, fontSize } = getComputedStyle(el);
-    return { color, fontSize };
-  };
-  const current = trail.locator('[aria-current="page"]');
-  assert.deepEqual(
-    await current.evaluate(style),
-    await trail.locator("a").first().evaluate(style),
-  );
+  await waitForTransitions(trail);
+  const { current, link, gap } = await trail.evaluate((el) => {
+    const style = (node) => {
+      const { color, fontSize } = getComputedStyle(node);
+      return { color, fontSize };
+    };
+    const active = el.querySelector('[aria-current="page"]');
+    return {
+      current: style(active),
+      link: style(el.querySelector("a")),
+      gap: parseFloat(getComputedStyle(active.parentElement).columnGap),
+    };
+  });
+  assert.deepEqual(current, link);
   assert(
-    await current.evaluate((el) => {
-      const gap = getComputedStyle(el.parentElement).columnGap;
-      return parseFloat(gap) > 0;
-    }),
+    gap > 0,
     "Missing space between the breadcrumb separator and the page name",
   );
 }
@@ -93,9 +100,7 @@ async function verifyActions(page, width) {
     await verifyBreadcrumb(page);
   }
   const footer = page.locator("app-copyright");
-  await footer.evaluate((el) =>
-    Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)),
-  );
+  await waitForTransitions(footer);
   const typography = (el) => {
     const { fontSize, color } = getComputedStyle(el);
     return { fontSize, color };
