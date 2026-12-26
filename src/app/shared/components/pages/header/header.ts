@@ -1,44 +1,16 @@
-import {
-  afterNextRender,
-  Component,
-  DestroyRef,
-  ElementRef,
-  Input,
-} from "@angular/core";
+import { Component, Input } from "@angular/core";
 
+import { TiltDirective } from "../../../directives/tilt.directive";
 import { Header as HeaderInterface } from "../../../models/shared/header.interface";
-
-import type { HTMLVanillaTiltElement } from "vanilla-tilt";
 
 @Component({
   selector: "app-header",
-  imports: [],
+  imports: [TiltDirective],
   templateUrl: "./header.html",
-  styleUrls: ["./header.scss"],
 })
 export class Header {
   @Input()
   public header: HeaderInterface;
-
-  constructor(el: ElementRef<HTMLElement>, destroyRef: DestroyRef) {
-    let destroyed = false;
-    let elements: NodeListOf<HTMLVanillaTiltElement> | undefined;
-    afterNextRender(async () => {
-      const { default: VanillaTilt } = await import("vanilla-tilt");
-      if (destroyed) return;
-      elements =
-        el.nativeElement.querySelectorAll<HTMLVanillaTiltElement>(
-          "[data-tilt]",
-        );
-      VanillaTilt.init(Array.from(elements), {
-        max: 3,
-        speed: 400,
-        perspective: 400,
-      });
-    });
-    destroyRef.onDestroy(() => {
-      destroyed = true;
-      elements?.forEach((element) => element.vanillaTilt?.destroy());
-    });
-  }
+  @Input()
+  public logoAlt = "Insigne de l’École militaire des aspirants de Coëtquidan";
 }

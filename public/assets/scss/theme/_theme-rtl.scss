@@ -3,6 +3,9 @@
 .rtl {
   direction: rtl;
   text-align: right;
+  .music-container {
+    --player-direction: 270deg;
+  }
   ngb-modal-window {
     .close {
       float: left;
@@ -117,7 +120,8 @@
       nav {
         ul {
           li {
-            > a {
+            > a,
+            > button {
               color: #000;
             }
           }
@@ -689,21 +693,8 @@
         &:last-child {
           text-align: left;
         }
-        ul {
-          li {
-            a {
-              i {
-                margin-right: 0;
-                margin-left: 15px;
-              }
-            }
-            margin-left: 15px;
-            margin-right: unset;
-            &:last-child {
-              margin-left: 0;
-              margin-right: unset;
-            }
-          }
+        .fa-angle-double-right {
+          transform: scaleX(-1);
         }
       }
     }
@@ -848,7 +839,8 @@
       nav {
         ul {
           li {
-            a {
+            a,
+            button {
               text-align: right;
             }
           }
@@ -986,37 +978,6 @@
       .event-container {
         padding-left: 20px;
         padding-right: unset;
-      }
-    }
-
-    .breadcrumb-section-main {
-      &.inner-2 {
-        .breadcrumb-contain {
-          ul {
-            li {
-              a {
-                i {
-                  margin-left: 10px;
-                  margin-right: unset;
-                }
-              }
-            }
-          }
-        }
-      }
-      .breadcrumb-contain {
-        > div {
-          ul {
-            li {
-              a {
-                i {
-                  margin-left: 10px;
-                  margin-right: unset;
-                }
-              }
-            }
-          }
-        }
       }
     }
 

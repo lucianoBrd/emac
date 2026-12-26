@@ -1,26 +1,19 @@
-import { inject, Injectable } from "@angular/core";
+import { Injectable } from "@angular/core";
 
-import { BehaviorSubject } from "rxjs";
-
-import { PromotionService } from "./promotion.service";
 import { ConfigDB } from "../data/config";
+import { promotionSummaries } from "../data/site-index";
 import { Menu } from "../models/menu.interface";
-import { Promotion } from "../models/promotion.interface";
 
 @Injectable({
   providedIn: "root",
 })
 export class NavService {
-  public MENUITEMS: Menu[];
-  // Array
-  public items: BehaviorSubject<Menu[]>;
-  private promotionService: PromotionService = inject(PromotionService);
+  readonly items: Menu[];
 
   constructor() {
-    const promotions: Promotion[] = this.promotionService.getPromotions();
-    const lastPromotion: Promotion | undefined = promotions.shift();
+    const [lastPromotion, ...promotions] = promotionSummaries;
     const lastPromotionPath: string = "/promotions/" + lastPromotion?.id;
-    let promotionsMenu: Menu[] = [];
+    const promotionsMenu: Menu[] = [];
 
     promotionsMenu.push({
       title: lastPromotion?.title,
@@ -33,7 +26,7 @@ export class NavService {
           type: "link",
           icon: "info",
         },
-        ...(lastPromotion?.gallery?.gallery.length
+        ...(lastPromotion?.hasGallery
           ? [
               {
                 path: lastPromotionPath + "/gallery",
@@ -50,7 +43,7 @@ export class NavService {
       title: ConfigDB.wordings.promotion.list.title,
       type: "sub",
       children: [
-        ...promotions.slice(0, 3).map((promotion: Promotion): Menu => {
+        ...promotions.slice(0, 3).map((promotion): Menu => {
           return {
             path: "/promotions/" + promotion.id,
             title: promotion.title,
@@ -62,13 +55,13 @@ export class NavService {
           title:
             ConfigDB.wordings.promotion.see_all +
             " (" +
-            this.promotionService.getLength() +
+            promotionSummaries.length +
             ")",
           type: "link",
         },
       ],
     });
-    this.MENUITEMS = [
+    this.items = [
       {
         path: "/",
         title: ConfigDB.wordings.general.home,
@@ -82,8 +75,5 @@ export class NavService {
         children: promotionsMenu,
       },
     ];
-
-    this.items = new BehaviorSubject<Menu[]>(this.MENUITEMS);
-    //this.items.next(this.MENUITEMS);
   }
 }

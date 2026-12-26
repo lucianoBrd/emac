@@ -1,4 +1,4 @@
-@if (title) {
+@let page = trail(); @if (page.title) {
 <!-- breadcrumb section start -->
 <section class="breadcrumb-section-main inner-2 breadcrumb-section-sm">
   <div class="container">
@@ -6,30 +6,26 @@
       <div class="col-12">
         <div class="breadcrumb-contain">
           <div>
-            <h1 class="breadcrumb-txt h2">{{ title }}</h1>
+            <h1 class="breadcrumb-txt h2">{{ page.title }}</h1>
           </div>
           <div>
-            <ul>
+            <ul aria-label="Fil d’Ariane">
               <li>
                 <a [routerLink]="['/']"> {{appName}} </a>
               </li>
-              @if (parentBreadcrumb) { @if (parentPath) {
+              @if (page.parent) {
               <li>
-                <a [routerLink]="[parentPath]">
-                  <i class="fa fa-angle-double-right"></i> {{parentBreadcrumb}}
-                </a>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                @if (page.path) {
+                <a [routerLink]="[page.path]">{{page.parent}}</a>
+                } @else {
+                <span>{{page.parent}}</span>
+                }
               </li>
-              } @else {
+              }
               <li>
-                <a href="javascript:void(0)" class="pe-none">
-                  <i class="fa fa-angle-double-right"></i> {{parentBreadcrumb}}
-                </a>
-              </li>
-              } }
-              <li>
-                <a href="javascript:void(0)" class="pe-none">
-                  <i class="fa fa-angle-double-right"></i>{{ childBreadcrumb }}
-                </a>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <span aria-current="page">{{ page.child }}</span>
               </li>
             </ul>
           </div>

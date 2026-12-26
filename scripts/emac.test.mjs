@@ -8,7 +8,7 @@ import {
   rmSync,
 } from "node:fs";
 import { join, resolve, sep } from "node:path";
-import { parse } from "yaml";
+import { loadCmsConfig } from "./cms-config.mjs";
 import { loadEmac } from "./generate-emac.mjs";
 
 function fixture(t) {
@@ -27,9 +27,7 @@ function fixture(t) {
 }
 
 test("EMAC is an editable single file covering all school sections", () => {
-  const entry = parse(readFileSync(".pages.yml", "utf8")).content.find(
-    (entry) => entry.name === "emac",
-  );
+  const entry = loadCmsConfig().content.find((entry) => entry.name === "emac");
   assert.equal(entry.type, "file");
   assert.equal(entry.path, "content/emac.json");
   assert.deepEqual(

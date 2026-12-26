@@ -1,77 +1,96 @@
-<app-meta></app-meta>
 <router-outlet></router-outlet>
+@defer (when music.sidebarOpen()) {
 <app-music-sidebar></app-music-sidebar>
+} @if (music.playbackError(); as message) {
+<div class="alert alert-danger alert-dismissible audio-error" role="alert">
+  {{message}}
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Fermer"
+    (click)="music.playbackError.set(null)"
+  ></button>
+</div>
+}
 <div class="theme-pannel-main">
   <ul>
-    @if (customize.data.settings.layout_type === 'ltr') {
+    @if (customize.layoutType() === 'ltr') {
     <li id="rtl_btn" class="position-relative" [title]="wordingsSettings.rtl">
-      <a
-        (click)="customizeLayoutType('rtl')"
-        class="btn setting_btn stretched-link"
+      <button
+        type="button"
+        [aria-label]="wordingsSettings.rtl"
+        (click)="customize.setLayoutType('rtl')"
+        class="theme-action stretched-link"
       >
-        <span class="rtl-txt" [aria-label]="wordingsSettings.rtl">
+        <span class="rtl-txt">
           <i aria-hidden="true" class="flaticon-setting-rtl"></i>
         </span>
-      </a>
+      </button>
     </li>
-    } @if (customize.data.settings.layout_type === 'rtl') {
-    <li id="ltr_btn" class="position-relative" [title]="wordingsSettings.rtl">
-      <a
-        (click)="customizeLayoutType('ltr')"
-        class="btn setting_btn stretched-link"
+    } @if (customize.layoutType() === 'rtl') {
+    <li id="ltr_btn" class="position-relative" [title]="wordingsSettings.ltr">
+      <button
+        type="button"
+        [aria-label]="wordingsSettings.ltr"
+        (click)="customize.setLayoutType('ltr')"
+        class="theme-action stretched-link"
       >
-        <span class="rtl-txt" [aria-label]="wordingsSettings.ltr">
+        <span class="rtl-txt">
           <i aria-hidden="true" class="flaticon-setting-ltr"></i>
         </span>
-      </a>
+      </button>
     </li>
-    } @if (customize.data.settings.layout_version === 'dark') {
+    } @if (customize.layoutVersion() === 'dark') {
     <li
       class="sidebar-btn dark-light-btn position-relative"
       [title]="wordingsSettings.light"
     >
-      <a
-        (click)="customizeLayoutVersion('light')"
-        class="dark-light stretched-link"
+      <button
+        type="button"
+        [aria-label]="wordingsSettings.light"
+        (click)="customize.setLayoutVersion('light')"
+        class="theme-action stretched-link"
       >
-        <span
-          class="theme-layout-version"
-          [aria-label]="wordingsSettings.light"
-        >
+        <span class="theme-layout-version">
           <i aria-hidden="true" class="flaticon-setting-sun"></i>
         </span>
-      </a>
+      </button>
     </li>
-    } @if (customize.data.settings.layout_version === 'light') {
+    } @if (customize.layoutVersion() === 'light') {
     <li
       class="sidebar-btn dark-light-btn position-relative"
       [title]="wordingsSettings.dark"
     >
-      <a
-        (click)="customizeLayoutVersion('dark')"
-        class="dark-light stretched-link"
+      <button
+        type="button"
+        [aria-label]="wordingsSettings.dark"
+        (click)="customize.setLayoutVersion('dark')"
+        class="theme-action stretched-link"
       >
-        <span class="theme-layout-version" [aria-label]="wordingsSettings.dark">
+        <span class="theme-layout-version">
           <i aria-hidden="true" class="flaticon-setting-moon"></i>
         </span>
-      </a>
+      </button>
     </li>
-    } @if (currentTrack()) {
+    } @if (music.currentTrack()) {
     <li
       class="sidebar-btn dark-light-btn position-relative"
       [title]="wordingsSettings.music"
     >
-      <a (click)="sideBar()" class="dark-light stretched-link">
-        <span
-          class="theme-layout-version"
-          [aria-label]="wordingsSettings.music"
-        >
+      <button
+        type="button"
+        [aria-label]="wordingsSettings.music"
+        [attr.aria-expanded]="music.sidebarOpen()"
+        (click)="music.toggleSidebar()"
+        class="theme-action stretched-link"
+      >
+        <span class="theme-layout-version">
           <i
             aria-hidden="true"
-            [class]="(isPlaying() ? 'fa-beat' : '') + ' fa fa-headphones'"
+            [class]="(music.isPlaying() ? 'fa-beat' : '') + ' fa fa-headphones'"
           ></i>
         </span>
-      </a>
+      </button>
     </li>
     }
   </ul>

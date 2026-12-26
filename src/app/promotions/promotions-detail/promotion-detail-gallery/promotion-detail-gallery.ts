@@ -1,5 +1,5 @@
-import { Component, inject, Input } from "@angular/core";
-import { DomSanitizer } from "@angular/platform-browser";
+import { Component, inject, Input, TemplateRef } from "@angular/core";
+import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 import { RouterLink } from "@angular/router";
 
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
@@ -7,7 +7,7 @@ import { CarouselModule } from "ngx-owl-carousel-o";
 
 import { ConfigDB } from "../../../shared/data/config";
 import { GalleryType } from "../../../shared/enum/gallery.type";
-import { Gallery } from "../../../shared/models/shared/gallery.interface";
+import { Gallery, Item } from "../../../shared/models/shared/gallery.interface";
 
 @Component({
   selector: "promotion-detail-gallery",
@@ -53,11 +53,15 @@ export class PromotionDetailGallery {
     },
   };
 
-  public updateVideoUrl(url: string) {
-    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
-  }
+  protected youtubeSrc?: SafeResourceUrl;
 
-  public openVerticallyCentered(content: unknown) {
+  public openVideo(content: TemplateRef<unknown>, item: Item) {
+    if (item.type === GalleryType.youtube) {
+      // Only embed URLs validated by the content generator reach this template.
+      const url = new URL(item.image);
+      url.searchParams.set("autoplay", "1");
+      this.youtubeSrc = this.sanitizer.bypassSecurityTrustResourceUrl(url.href);
+    }
     this.modalService.open(content, { centered: true, size: "lg" });
   }
 }

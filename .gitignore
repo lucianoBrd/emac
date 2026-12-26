@@ -48,8 +48,8 @@ Thumbs.db
 # Deploy
 /dist
 
-# Generated from content/promotions by npm install / npm run build
+# Generated from Pages CMS content by npm install / npm run build
+/generated/cms-images/
 /src/app/shared/data/promotions.generated.json
-
-# Generated from content/emac.json
 /src/app/shared/data/emac.generated.json
+/src/app/shared/data/site-index.generated.json

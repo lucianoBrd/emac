@@ -1,3 +1,10 @@
-<div [class.tap-top]="show" (click)="tapToTop()">
-  <div class="tap-top"><i class="fa fa-angle-double-up"></i></div>
-</div>
+@if (show) {
+<button
+  type="button"
+  class="tap-top"
+  aria-label="Retour en haut de page"
+  (click)="tapToTop()"
+>
+  <i aria-hidden="true" class="fa fa-angle-double-up"></i>
+</button>
+}

@@ -1,0 +1,99 @@
+@use "../../../../public/assets/scss/theme/variable" as *;
+
+.promotion-return {
+  background: linear-gradient(110deg, #192640, $dark 55%, #365f87);
+  color: $white;
+
+  .container,
+  .identity {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .container {
+    justify-content: space-between;
+    max-width: 62rem;
+    padding: 2rem 1.5rem;
+  }
+
+  img {
+    width: 4.5rem;
+    height: 4.5rem;
+    flex: none;
+    object-fit: contain;
+    padding: 0.4rem;
+    background: $white;
+    border-radius: 50%;
+    outline: 1px solid $secondary;
+    outline-offset: 3px;
+  }
+
+  .years {
+    color: $secondary;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  strong {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    line-height: 1.25;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+    padding: 0.75rem 1.5rem;
+    border-radius: 2rem;
+    background: $secondary;
+    color: $dark;
+    font-weight: 600;
+
+    &:hover,
+    &:focus-visible {
+      background: $white;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $white;
+      outline-offset: 4px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .container {
+      // Leave space for the fixed scroll-to-top button on either side.
+      width: calc(100% - 8rem);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .container {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    img {
+      width: 3.5rem;
+      height: 3.5rem;
+    }
+
+    .years {
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+  }
+}
+
+:host-context(.rtl) .fa-arrow-left {
+  transform: scaleX(-1);
+}

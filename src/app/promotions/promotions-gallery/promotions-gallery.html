@@ -11,67 +11,32 @@
           class="p-width isotopeSelector text-center"
           itemprop="associatedMedia"
         >
-          <div class="overlay d-flex flex-column justify-content-between">
-            <a
-              href="javascript:void(0)"
+          <div class="overlay d-flex flex-column">
+            <button
+              type="button"
+              class="bg-transparent border-0 p-0"
+              [attr.aria-label]="'Ouvrir ' + (g.type === galleryType.image ? 'la photo ' : 'la vidéo ') + (g.description || ($index + 1))"
               (click)="lightbox.open($index)"
-              itemprop="contentUrl"
             >
-              <div class="d-flex justify-content-center gallery-item">
-                @switch (g.type) { @case (galleryType.video) {
-                <div class="overlay-icon">
+              <span class="d-flex justify-content-center gallery-item">
+                @if (g.type === galleryType.video || g.type ===
+                galleryType.youtube) {
+                <span class="overlay-icon">
                   <i class="fa fa-play" aria-hidden="true"></i>
-                </div>
-                @if (g.thumb) {
+                </span>
+                }
                 <img
                   loading="lazy"
                   decoding="async"
-                  [src]="g.thumb"
-                  [alt]="g.description"
+                  [src]="g.thumb || g.image"
+                  [alt]="g.description || ''"
                   class="img-fluid"
                 />
-                } @else {
-                <video
-                  onloadedmetadata="
-                    this.muted = true;
-                    this.playsinline = true;
-                  "
-                  oncanplay="this.play()"
-                  autoplay
-                  loop
-                  playsinline=""
-                  muted=""
-                  onplaying="this.controls = false"
-                  [aria-label]="g.description"
-                  class="img-fluid"
-                >
-                  <source [src]="g.image" type="{{g.mimeType}}" />
-                </video>
-                } } @case (galleryType.youtube) {
-                <div class="overlay-icon">
-                  <i class="fa fa-play" aria-hidden="true"></i>
-                </div>
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  [src]="g.thumb"
-                  [alt]="g.description"
-                  class="img-fluid"
-                />
-                } @default {
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  [src]="g.thumb ? g.thumb : g.image"
-                  [alt]="g.description"
-                  class="img-fluid"
-                />
-                } }
-              </div>
-            </a>
+              </span>
+            </button>
             <div class="portfolio-text m-auto text-center">
               @if (g.description) {
-              <p class="head-sub-text">{{g.description}}</p>
+              <p class="head-sub-text" dir="auto">{{g.description}}</p>
               }
             </div>
           </div>

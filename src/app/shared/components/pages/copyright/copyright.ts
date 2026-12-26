@@ -3,22 +3,24 @@ import { Component, inject, Input } from "@angular/core";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 
 import { ConfigDB } from "../../../data/config";
-import { EmacDB } from "../../../data/emac";
+import { privacyPolicy } from "../../../data/privacy";
+import { school } from "../../../data/site-index";
 import { Social } from "../../../models/shared/social.interface";
+import { ModalHeading } from "../modal-heading/modal-heading";
 
 @Component({
   selector: "app-copyright",
-  imports: [],
+  imports: [ModalHeading],
   templateUrl: "./copyright.html",
   styleUrls: ["./copyright.scss"],
 })
 export class Copyright {
   public wordings = {
     general: ConfigDB.wordings.general,
-    privacy_policy: ConfigDB.wordings.privacy_policy,
+    privacy_policy: privacyPolicy,
     app_name: ConfigDB.data.app_name,
   };
-  public social: Social = EmacDB.emac.social;
+  public social: Social = school.social;
   public year: number = new Date().getFullYear();
   @Input()
   public copyrightClass: string = "";
@@ -26,6 +28,11 @@ export class Copyright {
   private modalService = inject(NgbModal);
 
   openVerticallyCentered(content: unknown) {
-    this.modalService.open(content, { centered: true, size: "lg" });
+    this.modalService.open(content, {
+      ariaLabelledBy: "privacy-title",
+      centered: true,
+      scrollable: true,
+      size: "lg",
+    });
   }
 }

@@ -1,0 +1,25 @@
+@let item = promotion(); @let number = wordings.promotion.number + item.number;
+<article class="price-container text-center">
+  <img
+    loading="lazy"
+    decoding="async"
+    [src]="item.logo"
+    [alt]="'Insigne de la promotion ' + item.title"
+  />
+  <h4 class="text-uppercase">{{item.title}}</h4>
+  <div class="details">
+    @if (item.id === currentPromotionId()) {
+    <span class="current">{{wordings.promotion.current}}</span>
+    } @if (item.title !== number) {
+    <span>{{number}}</span>
+    }
+    <span dir="ltr"
+      >{{item.startDate | date:'y'}}–{{item.endDate | date:'y'}}</span
+    >
+  </div>
+  <a [routerLink]="['/promotions', item.id]" class="btn btn-emac">
+    {{wordings.general.learn_more}}<span class="visually-hidden">
+      sur {{item.title}}</span
+    >
+  </a>
+</article>

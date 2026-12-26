@@ -8,9 +8,24 @@ Les styles globaux sont définis dans `src/styles.scss`, qui importe le thème
 `public/assets/scss/app.scss`. Les composants possèdent aussi leurs propres
 fichiers SCSS.
 
-`app.scss` charge Bootstrap, les styles du carrousel Owl, les icônes, le thème
-EMAC et les notifications Toastr. `inner-page.scss` charge les variables et les
-règles du thème, y compris les variantes responsive, sombre et RTL.
+`app.scss` utilise `@use` pour charger le CSS précompilé de Bootstrap, les
+styles du carrousel Owl, les icônes et le thème EMAC. `inner-page.scss` regroupe
+les règles du thème, y compris les variantes responsive, sombre et RTL.
+Chaque module qui utilise la palette importe `theme/_variable.scss` directement.
+Pour ajouter des styles, utiliser `@use` et les modules natifs comme `sass:map`.
+Angular refuse les anciens imports Sass et les fonctions globales obsolètes
+pendant les tests et la compilation.
+
+Angular génère les polices d’icônes WOFF2 dans `media/` avec une empreinte
+dans leur nom. Les sources SCSS et le dossier de polices d’origine sont exclus
+de la copie de `public/`. Après compilation, `npm run test:pwa` vérifie que le
+CSS et le service worker référencent les mêmes polices.
+
+PurgeCSS analyse les modèles Angular, le TypeScript et les fiches JSON.
+`scripts/theme-css.cjs` conserve les classes ajoutées par les bibliothèques et
+reconstitue les noms des icônes issues du CMS. Si une nouvelle classe est assemblée
+dynamiquement, vérifier sa présence dans le CSS compilé et compléter la liste
+`safelist` si nécessaire.
 
 Pour modifier le rendu, partir de ces fichiers et vérifier le résultat sur les
 pages de l'école, des promotions et des galeries, sur ordinateur et mobile.
@@ -45,6 +60,6 @@ Leur organisation technique est décrite dans le [guide du contenu](contenu.md).
 
 ## Dépendances visuelles
 
-Les bibliothèques utilisées comprennent Bootstrap, ng-bootstrap, ngx-toastr,
-ng-gallery, ngx-masonry et ngx-owl-carousel-o. Consulter
+Les bibliothèques utilisées comprennent Bootstrap, ng-bootstrap,
+ng-gallery, vanilla-tilt et ngx-owl-carousel-o. Consulter
 [package.json](../package.json) pour la liste et les versions du projet.

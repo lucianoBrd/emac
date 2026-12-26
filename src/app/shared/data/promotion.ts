@@ -1,5 +1,5 @@
-import { EmacDB } from "./emac";
 import records from "./promotions.generated.json";
+import { school } from "./site-index";
 import { Promotion } from "../models/promotion.interface";
 
 type SerializedPromotion = Omit<Promotion, "startDate" | "endDate"> & {
@@ -17,7 +17,7 @@ export class PromotionDB {
     endDate: new Date(`${record.endDate}T12:00:00`),
     info: {
       ...record.info,
-      subTitle: "<span>L'</span>" + EmacDB.emac.info.title,
+      subTitle: "<span>L'</span>" + school.infoTitle,
     },
   }));
 }

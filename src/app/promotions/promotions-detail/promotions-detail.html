@@ -1,9 +1,15 @@
 <app-nav headerClass="loding-header nav-abs custom-scroll nav-lg"></app-nav>
-@if (promotion) {
-<app-header [header]="promotion.header"></app-header>
+@if (currentPromotion(); as promotion) {
+<app-header
+  [header]="promotion.header"
+  [logoAlt]="'Insigne – ' + promotion.title"
+></app-header>
 <app-info [info]="promotion.info"></app-info>
 @if (promotion.about) {
-<app-about [about]="promotion.about"></app-about>
+<app-about
+  [about]="promotion.about"
+  [imageAlt]="'Insigne – ' + promotion.title"
+></app-about>
 } @if (promotion.gallery) {
 <promotion-detail-gallery
   [gallery]="promotion.gallery"
@@ -16,6 +22,28 @@
 <app-music-album [album]="promotion.album"></app-music-album>
 } @if (promotion.footer) {
 <app-footer [footer]="promotion.footer"></app-footer>
-} }
+} @let number = numberLabel + promotion.number;
+<nav class="promotion-return" aria-label="Promotions de l’EMAC">
+  <div class="container">
+    <div class="identity">
+      <img [src]="promotion.logo" alt="" loading="lazy" />
+      <div dir="ltr">
+        <span class="years">
+          @if (promotion.title !== number) { {{number}} · }
+          <span class="text-nowrap"
+            >{{promotion.startDate | date:'y'}}–{{promotion.endDate |
+            date:'y'}}</span
+          >
+        </span>
+        <strong>{{promotion.title}}</strong>
+      </div>
+    </div>
+    <a routerLink="/promotions" class="btn">
+      <i class="fa fa-arrow-left" aria-hidden="true"></i>
+      Toutes les promotions
+    </a>
+  </div>
+</nav>
+}
 <app-copyright copyrightClass="dark position-relative"></app-copyright>
 <app-tap-to-top></app-tap-to-top>

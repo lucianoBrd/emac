@@ -1,0 +1,7 @@
+.audio-error {
+  position: fixed;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  max-width: min(24rem, 100% - 2rem);
+  z-index: 1100;
+}

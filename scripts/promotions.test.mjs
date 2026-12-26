@@ -10,7 +10,9 @@ import {
   existsSync,
 } from "node:fs";
 import { join, resolve, sep } from "node:path";
-import { parse } from "yaml";
+import { loadCmsConfig } from "./cms-config.mjs";
+import { siteIndex } from "./generate-content.mjs";
+import { loadEmac } from "./generate-emac.mjs";
 import { loadPromotions } from "./generate-promotions.mjs";
 
 function fixture(t) {
@@ -39,6 +41,7 @@ function fixture(t) {
   write();
   return {
     data,
+    publicRoot,
     write,
     load: () => loadPromotions({ contentRoot, publicRoot }),
   };
@@ -56,6 +59,15 @@ test("adding a JSON file discovers the new promotion and generates component def
   assert.equal(result[1].info.description[0], data.description[0]);
 });
 
+test("SEO descriptions are optional and separate from the page text", (t) => {
+  const { data, write, load } = fixture(t);
+  assert.equal(load()[0].seoDescription, null);
+  write({ ...data, seoDescription: "  Le chant de la promotion.  " });
+  const [record] = load();
+  assert.equal(record.seoDescription, "Le chant de la promotion.");
+  assert.deepEqual(record.info.description, data.description);
+});
+
 test("drafts and empty optional sections never produce published routes", (t) => {
   const { data, write, load } = fixture(t);
   write({
@@ -71,7 +83,7 @@ test("drafts and empty optional sections never produce published routes", (t) =>
 });
 
 test("optional CMS sections do not require their empty scalar fields", () => {
-  const config = parse(readFileSync(".pages.yml", "utf8"));
+  const config = loadCmsConfig();
   function check(fields, parent) {
     for (const field of fields) {
       if (field.type !== "object") continue;
@@ -153,6 +165,18 @@ test("populated optional sections still require their model fields", (t) => {
   assert.equal(load()[0].song.music, undefined);
 });
 
+test("invalid audio player slugs are rejected even on drafts", (t) => {
+  const { data, write, load } = fixture(t);
+  const album = { name: "Album", image: data.logo, slug: "bad slug" };
+  for (const section of [
+    { album },
+    { song: { name: "Chant", music: album } },
+  ]) {
+    write({ ...data, number: 2, published: false, ...section }, "draft");
+    assert.throws(load, /invalid audio player slug/);
+  }
+});
+
 test("duplicate numbers, invalid or reversed dates and missing required fields fail publication", (t) => {
   const { data, write, load } = fixture(t);
   for (const invalid of [
@@ -180,6 +204,19 @@ test("media validation detects missing files, case mismatches, traversal and rem
     write({ ...data, logo });
     assert.throws(load);
   }
+});
+
+test("local videos use the promotion badge unless a thumbnail was supplied", (t) => {
+  const { data, publicRoot, write, load } = fixture(t);
+  const video = { type: "video", image: "/assets/images/example.mp4" };
+  const thumb = "/assets/images/cover.jpg";
+  writeFileSync(join(publicRoot, video.image), "video");
+  writeFileSync(join(publicRoot, thumb), "cover");
+  write({ ...data, gallery: { gallery: [video, { ...video, thumb }] } });
+  assert.deepEqual(
+    load()[0].gallery.gallery.map((item) => item.thumb),
+    [data.logo, thumb],
+  );
 });
 
 test("gallery types and YouTube embed links are validated and empty galleries are omitted", (t) => {
@@ -218,7 +255,7 @@ test("real published content and editor configuration load together", () => {
   assert.equal(bourgoin.album.titles.length, 19);
   assert.equal(bourgoin.gallery.gallery.length, 8);
   assert.equal(bourgoin.song.verse.length, 6);
-  const config = parse(readFileSync(".pages.yml", "utf8"));
+  const config = loadCmsConfig();
   assert.equal(config.content[0].operations.rename, false);
   assert.equal(config.content[0].filename.field, "create");
   assert.equal(
@@ -233,7 +270,7 @@ test("a name already beginning with Promotion is not prefixed twice", (t) => {
 });
 
 test("CMS media paths map from public URLs to existing repository files", () => {
-  const config = parse(readFileSync(".pages.yml", "utf8"));
+  const config = loadCmsConfig();
   let checked = 0;
   function checkFields(data, fields, location) {
     for (const field of fields) {
@@ -279,4 +316,31 @@ test("CMS media paths map from public URLs to existing repository files", () => 
     }
   }
   assert(checked > 0, "Expected media fields in the real CMS content");
+});
+
+test("site index keeps card and SEO data without loading audio or gallery items", () => {
+  const school = loadEmac();
+  const records = loadPromotions();
+  const index = siteIndex(school, records);
+  assert.equal(index.school.logo, school.header.logo);
+  assert.equal(index.school.infoTitle, school.info.title);
+  assert.deepEqual(index.school.social, school.social);
+  assert.equal(index.promotions.length, records.length);
+  for (const [i, record] of records.entries()) {
+    const { id, title, number, logo, startDate, endDate } = record;
+    assert.deepEqual(index.promotions[i], {
+      id,
+      title,
+      seoDescription: record.seoDescription,
+      number,
+      logo,
+      startDate,
+      endDate,
+      galleryDescription: record.gallery?.description ?? null,
+    });
+    assert.equal(
+      index.promotions[i].galleryDescription !== null,
+      Boolean(record.gallery?.gallery.length),
+    );
+  }
 });

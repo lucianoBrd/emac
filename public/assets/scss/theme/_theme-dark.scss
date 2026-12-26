@@ -1,3 +1,17 @@
+@use "variable" as *;
+
+body.dark {
+  .btn.btn-emac {
+    background: $light;
+    color: $dark;
+
+    &:hover,
+    &:focus-visible {
+      background: $white;
+    }
+  }
+}
+
 /**** Dark LAYOUT SECTION **/
 $light-color: #191f3c;
 // $dark-color: #1a213d;
@@ -16,6 +30,7 @@ body {
     background-color: $light-color;
 
     .side-section {
+      background-color: $light-color;
       .jp-type-playlist {
         .jp-gui {
           .gradient-block {
@@ -65,9 +80,6 @@ body {
       .jp-playlist {
         border-top: 1px solid $white-5;
       }
-      .side-player {
-        background-color: $light-color;
-      }
       .jp-controls {
         .button-container {
           button,
@@ -87,6 +99,9 @@ body {
       }
     }
     ngb-modal-window {
+      app-modal-heading + .modal-body {
+        color: $white-3;
+      }
       .modal-content {
         background-color: $light-color;
         ul {
@@ -149,7 +164,8 @@ body {
     p {
       color: $white-5;
     }
-    a {
+    a,
+    :where(.main-menu > li) > button {
       color: $white-5;
     }
     .font-primary {
@@ -169,7 +185,8 @@ body {
           ul {
             background: $dark-color;
             li {
-              a {
+              a,
+              button {
                 color: $white-5 !important;
               }
             }
@@ -332,6 +349,9 @@ body {
       }
     }
     .breadcrumb-section-main {
+      .breadcrumb-contain li {
+        color: $white-5;
+      }
       &.inner-3,
       &.inner-2,
       &.inner-1 {
@@ -431,7 +451,8 @@ body {
       .link-horizontal {
         ul {
           li {
-            a {
+            a,
+            .theme-action {
               color: $white-5;
             }
           }
@@ -906,11 +927,24 @@ body {
     }
 
     .schedule {
+      .title h2,
+      .title .sub-title p {
+        color: $white-4;
+      }
       .cal-time {
         background-color: $dark-color;
+        .time .monday-text {
+          color: $secondary;
+        }
         &.events {
           background-color: $dark-color;
           .schedule-event {
+            .names {
+              color: $secondary;
+            }
+            .schedule-description {
+              color: $white-5;
+            }
             .schedule-img {
               filter: brightness(0) invert(1);
             }
@@ -1009,11 +1043,13 @@ body {
         ul {
           &.main-menu {
             > li {
-              > a {
+              > a,
+              > button {
                 color: $white-1;
               }
               &:hover {
-                > a {
+                > a,
+                > button {
                   color: $white-1;
                 }
               }
@@ -1199,7 +1235,8 @@ body {
         nav {
           ul {
             li {
-              > a {
+              > a,
+              > button {
                 &:hover {
                   color: $white-1;
                 }
