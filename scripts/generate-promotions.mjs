@@ -118,6 +118,7 @@ export function loadPromotions({
             ...item,
             image: item.type === "youtube" ? youtubeUrl : item.image,
             ...(item.type === "video" && {
+              thumb: item.thumb || data.logo,
               mimeType:
                 item.mimeType ||
                 (extname(item.image).toLowerCase() === ".webm"

@@ -23,10 +23,14 @@ export class App {
 
   constructor(private router: Router) {
     const meta = inject(MetaService);
+    let previousPath: string | undefined;
     this.router.events.pipe(takeUntilDestroyed()).subscribe((event): void => {
       if (!(event instanceof NavigationEnd)) {
         return;
       }
+      const path = event.urlAfterRedirects.split(/[?#]/)[0];
+      if (path === previousPath) return;
+      previousPath = path;
       meta.updatePage(event.urlAfterRedirects);
       if (this.isBrowser) window.scrollTo(0, 0);
     });

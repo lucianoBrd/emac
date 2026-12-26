@@ -8,6 +8,7 @@
     "build": "ng build && node scripts/finalize-static.mjs",
     "watch": "node scripts/dev.mjs --watch-build",
     "test": "ng test",
+    "verify": "npm run format:check && npm run lint && npm run test:content && npm run test:audio && npm test -- --watch=false --browsers=ChromeHeadless && npm run test:cms && npm run build && npm run test:seo && npm run test:pwa",
     "lint": "eslint . --ext .ts,.html",
     "lint:fix": "eslint . --ext .ts,.html --fix",
     "format": "prettier --write \"**/*.{ts,html,scss,css,js,json,md}\" --ignore-path .gitignore",
@@ -23,7 +24,7 @@
     "postinstall": "npm run content:generate",
     "prebuild": "npm run content:generate",
     "pretest": "npm run content:generate",
-    "test:content": "node --test scripts/cms-config.test.mjs scripts/promotions.test.mjs scripts/emac.test.mjs"
+    "test:content": "node --test scripts/cms-config.test.mjs scripts/promotions.test.mjs scripts/emac.test.mjs scripts/optimize-images.test.mjs"
   },
   "private": true,
   "dependencies": {
@@ -74,6 +75,7 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.3.0",
     "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
     "typescript": "~6.0.3",
     "yaml": "^2.9.1"
   }

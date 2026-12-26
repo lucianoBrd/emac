@@ -8,6 +8,10 @@
 4. Créer une pull request vers `main` et faire relire les changements.
 5. Après fusion, GitHub Actions reconstruit et déploie le site automatiquement.
 
+Pour lancer tous les contrôles de la pull request en une seule commande,
+exécuter `npm run verify` avec Chrome installé. La commande s’arrête au premier
+échec. Les sections suivantes détaillent chaque étape.
+
 ## Format et lint
 
 Pour corriger le format et les erreurs de lint corrigeables automatiquement :
@@ -44,7 +48,7 @@ npm run test:seo
 npm run test:pwa
 ```
 
-Les tests du lecteur utilisent Chrome en mode sans interface graphique.
+Les tests Angular utilisent Chrome en mode sans interface graphique.
 Les tests SEO et PWA contrôlent les fichiers de `dist/emac/browser` : la
 compilation doit donc réussir avant leur exécution.
 
@@ -55,7 +59,7 @@ trois contrôles distincts avec Node.js 24 et les dépendances de `package-lock.
 
 - `format:check` : format Prettier, hors fichiers ignorés par Git.
 - `lint` : analyse ESLint.
-- `Tests` : validation du contenu, cache et lecteur audio, automatisation CMS,
+- `Tests` : validation du contenu, cache audio, tests Angular, automatisation CMS,
   compilation, SEO et PWA.
 
 Une nouvelle modification de la PR annule les vérifications précédentes encore

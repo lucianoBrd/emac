@@ -52,7 +52,9 @@ alimentent aussi les aperçus de partage et les données structurées JSON-LD.
 
 Après `npm run build`, lancer `npm run test:seo`. Le contrôle parcourt les
 URL du sitemap et vérifie notamment les titres, les descriptions, les liens
-canoniques et les données structurées. L'accueil présente l'école comme
+canoniques et les données structurées. Il compare le sitemap aux promotions
+publiées et à leurs galeries, contrôle les liens vers les promotions et
+vérifie la présence des images de partage dans le site compilé. L'accueil présente l'école comme
 `EducationalOrganization`. Les autres pages incluent un fil d'Ariane
 `BreadcrumbList` dont chaque étape renvoie à une URL du sitemap.
 
@@ -66,5 +68,5 @@ Une simulation Lighthouse locale ne mesure pas l'expérience des visiteurs.
 
 `npm run generate-mpa` reste disponible pour régénérer les fichiers SEO après
 une compilation ; cette commande ne copie plus l'accueil sur les autres pages.
-Pour changer de domaine, mettre à jour `SITE_URL` dans `meta.service.ts` et
-`base` dans `scripts/finalize-static.mjs`.
+Le domaine utilisé par Angular et les scripts de publication est défini dans
+`src/app/shared/data/site.json`, sans barre oblique finale.

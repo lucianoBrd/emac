@@ -19,7 +19,7 @@
           "options": {
             "stylePreprocessorOptions": {
               "sass": {
-                "silenceDeprecations": [
+                "fatalDeprecations": [
                   "color-functions",
                   "global-builtin",
                   "import",
@@ -35,7 +35,13 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "public",
+                "ignore": ["**/*.scss", "assets/fonts/**"]
+              },
+              {
+                "glob": "*.webp",
+                "input": "generated/cms-images",
+                "output": "assets/optimized"
               }
             ],
             "styles": ["src/styles.scss"],
@@ -97,11 +103,32 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "public",
+                "ignore": ["**/*.scss", "assets/fonts/**"]
+              },
+              {
+                "glob": "*.webp",
+                "input": "generated/cms-images",
+                "output": "assets/optimized"
+              },
+              {
+                "glob": "*.woff2",
+                "input": "public/assets/fonts",
+                "output": "base/media"
               }
             ],
             "styles": ["src/styles.scss"],
-            "scripts": []
+            "scripts": [],
+            "stylePreprocessorOptions": {
+              "sass": {
+                "fatalDeprecations": [
+                  "color-functions",
+                  "global-builtin",
+                  "import",
+                  "if-function"
+                ]
+              }
+            }
           }
         }
       }

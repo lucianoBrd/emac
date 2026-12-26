@@ -4,8 +4,9 @@ import { Meta, Title } from "@angular/platform-browser";
 
 import { ConfigDB } from "../data/config";
 import { promotionSummaries, school } from "../data/site-index";
+import site from "../data/site.json";
 
-const SITE_URL = "https://st-cyr-emac.org";
+const SITE_URL = site.origin;
 
 @Injectable({ providedIn: "root" })
 export class MetaService {
@@ -35,12 +36,12 @@ export class MetaService {
     this.metaService.updateTag({ name: "twitter:description", content });
   }
 
-  public setKeywords(value: string | undefined): void {
-    if (!value) return;
-    this.metaService.updateTag({
-      name: "keywords",
-      content: ConfigDB.data.keywords + "," + value,
-    });
+  private setKeywords(value: string): void {
+    if (value.trim()) {
+      this.metaService.updateTag({ name: "keywords", content: value.trim() });
+    } else {
+      this.metaService.removeTag('name="keywords"');
+    }
   }
 
   public updatePage(url: string): void {
@@ -97,6 +98,13 @@ export class MetaService {
     }
     this.setTitle(title);
     this.setDescription(description);
+    this.setKeywords(
+      path === "/"
+        ? school.keywords
+        : path === "/promotions"
+          ? ConfigDB.wordings.promotion.list.keywords
+          : "",
+    );
     this.document.getElementById("emac-schema")?.remove();
     if (indexable) {
       const crumbs = [{ name: "Accueil", item: SITE_URL + "/" }];

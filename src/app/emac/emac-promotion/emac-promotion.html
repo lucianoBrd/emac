@@ -28,7 +28,7 @@
         </div>
       </div>
       <div class="col-12 m-b-50">
-        <ng-template #card let-promotion let-current="current">
+        <ng-template #card let-promotion>
           <div class="price-container shadows bg-white text-center">
             <div class="price-feature-container set-relative">
               <div class="feature-text">
@@ -58,7 +58,7 @@
                 </h6>
               </div>
 
-              @if (current) {
+              @if (promotion.id === currentPromotionId()) {
               <div class="mb-2 font-primary">
                 <h6 class="text-center-feature">
                   {{wordings.promotion.current}}
@@ -82,11 +82,11 @@
           [options]="promotionCarouselOptions"
           class="pricing-slider"
         >
-          @for(promotion of promotions; track $index){
+          @for(promotion of promotions; track promotion.id){
           <ng-template carouselSlide class="item">
             <ng-container
               [ngTemplateOutlet]="card"
-              [ngTemplateOutletContext]="{ $implicit: promotion, current: $first }"
+              [ngTemplateOutletContext]="{ $implicit: promotion }"
             ></ng-container>
           </ng-template>
           }
@@ -96,7 +96,7 @@
           @for(promotion of promotions; track promotion.id){
           <ng-container
             [ngTemplateOutlet]="card"
-            [ngTemplateOutletContext]="{ $implicit: promotion, current: $first }"
+            [ngTemplateOutletContext]="{ $implicit: promotion }"
           ></ng-container>
           }
         </div>

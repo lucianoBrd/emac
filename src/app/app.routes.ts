@@ -14,7 +14,6 @@ export const routes: Routes = [
     data: {
       title: school.title,
       description: school.description,
-      keywords: school.keywords,
     },
     canActivate: [AuthGuardMaintenance],
   },

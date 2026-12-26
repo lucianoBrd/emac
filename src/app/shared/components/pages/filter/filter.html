@@ -6,24 +6,42 @@
         <div class="subscribe">
           <div class="center-content">
             <div class="form-group">
-              <div class="flex">
+              <form
+                class="flex"
+                role="search"
+                (submit)="$event.preventDefault(); submit(search.value)"
+              >
+                <label class="visually-hidden" for="promotion-search"
+                  >Rechercher une promotion par nom, numéro ou année</label
+                >
                 <input
-                  type="text"
-                  class="form-control text-capitalize"
-                  placeholder="{{wordings}}"
-                  name="search"
-                  [formControl]="search"
+                  #search
+                  id="promotion-search"
+                  type="search"
+                  class="form-control"
+                  placeholder="Nom, numéro ou année"
+                  name="q"
+                  [value]="query()"
+                  (input)="schedule(search.value)"
                 />
                 <div class="button-primary">
                   <button
                     type="submit"
                     class="btn btn-default primary-btn text-white text-capitalize"
-                    (click)="filterProjects()"
                   >
-                    {{wordings}}
+                    Rechercher
                   </button>
                 </div>
-              </div>
+              </form>
+              @if (query()) {
+              <button
+                type="button"
+                class="btn btn-link"
+                (click)="search.value = ''; submit(''); search.focus()"
+              >
+                Effacer la recherche
+              </button>
+              }
             </div>
           </div>
         </div>

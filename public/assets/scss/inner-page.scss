@@ -1,6 +1,5 @@
-@import "theme/variable";
-@import "theme/style";
-@import "theme/responsive";
-@import "theme/customize";
-@import "theme/theme-dark";
-@import "theme/theme-rtl";
+@use "theme/style";
+@use "theme/responsive";
+@use "theme/customize";
+@use "theme/theme-dark";
+@use "theme/theme-rtl";

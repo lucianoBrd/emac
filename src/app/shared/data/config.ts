@@ -6,15 +6,14 @@ export class ConfigDB {
       layout_version: "light",
     },
     app_name: "EMAC",
-    keywords: "emac,ecole militaire des aspirants de coetquidant",
   };
   static wordings = {
     settings: {
       dark: "Sombre",
       light: "Clair",
-      rtl: "Dag",
-      ltr: "Gad",
-      music: "Musique",
+      rtl: "Afficher de droite à gauche",
+      ltr: "Afficher de gauche à droite",
+      music: "Lecteur de musique",
     },
     general: {
       goHome: "Retour à l'accueil",

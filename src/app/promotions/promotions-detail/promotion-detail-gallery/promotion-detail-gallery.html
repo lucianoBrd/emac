@@ -15,48 +15,13 @@
           @for (g of gallery.gallery.slice(0, 5); track $index) {
           <ng-template carouselSlide class="item">
             <div class="img-container" [style.max-height]="'300px'">
-              @switch (g.type) { @case (galleryType.video) { @if (g.thumb) {
               <img
                 loading="lazy"
                 decoding="async"
-                [src]="g.thumb"
-                [alt]="g.description"
+                [src]="g.thumb || g.image"
+                [alt]="g.description || ''"
                 class="img-fluid"
               />
-              } @else {
-              <video
-                onloadedmetadata="
-                  this.muted = true;
-                  this.playsinline = true;
-                "
-                oncanplay="this.play()"
-                autoplay
-                loop
-                playsinline=""
-                muted=""
-                onplaying="this.controls = false"
-                [aria-label]="g.description"
-                class="img-fluid"
-              >
-                <source [src]="g.image" type="{{g.mimeType}}" />
-              </video>
-              } } @case (galleryType.youtube) {
-              <img
-                loading="lazy"
-                decoding="async"
-                [src]="g.thumb"
-                [alt]="g.description"
-                class="img-fluid"
-              />
-              } @default {
-              <img
-                loading="lazy"
-                decoding="async"
-                [src]="g.thumb ? g.thumb : g.image"
-                [alt]="g.description"
-                class="img-fluid"
-              />
-              } }
               <div class="blog-info set-abs bottom-0">
                 @if (g.description) {
                 <p class="borders-before">

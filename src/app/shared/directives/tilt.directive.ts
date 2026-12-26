@@ -12,6 +12,7 @@ export class TiltDirective {
 
   constructor(element: ElementRef<HTMLElement>, destroyRef: DestroyRef) {
     afterNextRender(async () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const { default: VanillaTilt } =
         await import("vanilla-tilt/lib/vanilla-tilt.es2015.js");
       if (destroyRef.destroyed) return;

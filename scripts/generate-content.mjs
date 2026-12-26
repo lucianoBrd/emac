@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { loadCmsConfig } from "./cms-config.mjs";
 import { generatePromotions, loadPromotions } from "./generate-promotions.mjs";
 import { generateEmac, loadEmac } from "./generate-emac.mjs";
+import { optimizeImages } from "./optimize-images.mjs";
 
 // Only navigation, cards and SEO need to be available before a detail route loads.
 export function siteIndex(emac, promotions) {
@@ -41,11 +42,12 @@ export function siteIndex(emac, promotions) {
   };
 }
 
-export function generateContent() {
+export async function generateContent() {
   // Validate everything before replacing the last valid development content.
   const config = loadCmsConfig();
   const emac = loadEmac({ config });
   const promotions = loadPromotions({ config });
+  await optimizeImages([emac, ...promotions]);
   generateEmac(emac);
   generatePromotions(promotions);
   const output = resolve("src/app/shared/data/site-index.generated.json");
@@ -58,4 +60,4 @@ if (
   process.argv[1] &&
   resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 )
-  generateContent();
+  await generateContent();

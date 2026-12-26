@@ -41,6 +41,7 @@ function fixture(t) {
   write();
   return {
     data,
+    publicRoot,
     write,
     load: () => loadPromotions({ contentRoot, publicRoot }),
   };
@@ -203,6 +204,19 @@ test("media validation detects missing files, case mismatches, traversal and rem
     write({ ...data, logo });
     assert.throws(load);
   }
+});
+
+test("local videos use the promotion badge unless a thumbnail was supplied", (t) => {
+  const { data, publicRoot, write, load } = fixture(t);
+  const video = { type: "video", image: "/assets/images/example.mp4" };
+  const thumb = "/assets/images/cover.jpg";
+  writeFileSync(join(publicRoot, video.image), "video");
+  writeFileSync(join(publicRoot, thumb), "cover");
+  write({ ...data, gallery: { gallery: [video, { ...video, thumb }] } });
+  assert.deepEqual(
+    load()[0].gallery.gallery.map((item) => item.thumb),
+    [data.logo, thumb],
+  );
 });
 
 test("gallery types and YouTube embed links are validated and empty galleries are omitted", (t) => {

@@ -18,55 +18,19 @@
               itemprop="contentUrl"
             >
               <div class="d-flex justify-content-center gallery-item">
-                @switch (g.type) { @case (galleryType.video) {
+                @if (g.type === galleryType.video || g.type ===
+                galleryType.youtube) {
                 <div class="overlay-icon">
                   <i class="fa fa-play" aria-hidden="true"></i>
                 </div>
-                @if (g.thumb) {
+                }
                 <img
                   loading="lazy"
                   decoding="async"
-                  [src]="g.thumb"
-                  [alt]="g.description"
+                  [src]="g.thumb || g.image"
+                  [alt]="g.description || ''"
                   class="img-fluid"
                 />
-                } @else {
-                <video
-                  onloadedmetadata="
-                    this.muted = true;
-                    this.playsinline = true;
-                  "
-                  oncanplay="this.play()"
-                  autoplay
-                  loop
-                  playsinline=""
-                  muted=""
-                  onplaying="this.controls = false"
-                  [aria-label]="g.description"
-                  class="img-fluid"
-                >
-                  <source [src]="g.image" type="{{g.mimeType}}" />
-                </video>
-                } } @case (galleryType.youtube) {
-                <div class="overlay-icon">
-                  <i class="fa fa-play" aria-hidden="true"></i>
-                </div>
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  [src]="g.thumb"
-                  [alt]="g.description"
-                  class="img-fluid"
-                />
-                } @default {
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  [src]="g.thumb ? g.thumb : g.image"
-                  [alt]="g.description"
-                  class="img-fluid"
-                />
-                } }
               </div>
             </a>
             <div class="portfolio-text m-auto text-center">

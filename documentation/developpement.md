@@ -76,9 +76,11 @@ Les commandes de tests, de format et de lint sont regroupées dans le
 
 ## Tests Angular et end-to-end
 
-`npm test` lance le runner Karma configuré dans `angular.json`. Le dépôt ne
-contient actuellement aucun fichier de test Angular `*.spec.ts` ; les tests
-existants sont ceux listés dans le guide de contribution.
+`npm test` lance les tests Angular avec Karma. Ils couvrent notamment la
+recherche, le calcul de la promotion actuelle, la navigation au clavier et
+les commandes du lecteur audio.
+Pour les exécuter une fois dans Chrome sans interface, utiliser
+`npm test -- --watch=false --browsers=ChromeHeadless`.
 
 Aucun outil end-to-end n'est configuré dans le projet.
 
@@ -89,5 +91,6 @@ Aucun outil end-to-end n'est configuré dans le projet.
   champ ou le média indiqué dans le message d'erreur.
 - Si le port 4200 est occupé, choisir un autre port avec
   `npm start -- --port 4300`.
-- En cas d'erreur SCSS, vérifier les imports et les fichiers du thème dans
-  `public/assets/scss` ainsi que l'installation des dépendances.
+- En cas d'erreur SCSS, vérifier les modules `@use` du
+  [thème](personnalisation.md) dans `public/assets/scss` ainsi que l'installation
+  des dépendances.

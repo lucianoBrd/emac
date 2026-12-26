@@ -1,6 +1,7 @@
 <button
   type="button"
   aria-label="Fermer le menu"
+  [hidden]="!openSide"
   class="overlay-sidebar-header border-0 p-0"
   [class.overlay-sidebar-header-open]="openSide"
   (click)="closeOverlay()"
@@ -8,7 +9,9 @@
 <div class="responsive-btn">
   <button
     type="button"
+    #opener
     aria-label="Ouvrir le menu"
+    aria-controls="togglebtn"
     class="border-0 p-0 bg-transparent"
     [attr.aria-expanded]="openSide"
     (click)="toggleSidebar()"
@@ -29,7 +32,14 @@
   <ul class="main-menu">
     <!-- 1st Level Menu -->
     @for(menuItem of menuItems; track menuItem){
-    <li [class]="menuItem.megaMenu ? 'mega-menu' : ''">
+    <li
+      #item
+      [class]="menuItem.megaMenu ? 'mega-menu' : ''"
+      (pointerenter)="menuItem.megaMenu && hover($event, menuItem.title!)"
+      (pointerleave)="menuItem.megaMenu && leave(item)"
+      (focusout)="menuItem.megaMenu && focusOut(item, $event)"
+      (keydown.escape)="escape(item)"
+    >
       <!-- Sub -->
       @if(menuItem.type === 'sub'){
       <button
@@ -45,6 +55,7 @@
       @if(menuItem.type === 'link'){
       <a
         [routerLink]="!menuItem.type ? null : [menuItem.path]"
+        (click)="closeOverlay()"
         routerLinkActive="active"
       >
         {{menuItem.title}}
@@ -76,6 +87,7 @@
               [class]="menuItem.megaMenuType === 'small' ? 'col-lg-4' : menuItem.megaMenuType === 'medium' ? 'col-lg-3' : menuItem.megaMenuType ==='large'? 'col' :'' "
             >
               <div class="menu-container">
+                @if (mobile()) {
                 <button
                   type="button"
                   [attr.aria-expanded]="ischildActive(childrenItem.title!)"
@@ -84,6 +96,9 @@
                 >
                   {{childrenItem.title}}
                 </button>
+                } @else {
+                <span class="menu-head">{{childrenItem.title}}</span>
+                }
                 <ul
                   [class.menu-icon]="!!childrenItem.icon"
                   [class.openSubChildMenu]="ischildActive(childrenItem.title!)"
@@ -94,6 +109,7 @@
                     @if(subChildrenItem.type === 'link'){
                     <a
                       [routerLink]="!subChildrenItem.type ? null : [subChildrenItem.path]"
+                      (click)="closeOverlay()"
                       routerLinkActive="active"
                     >
                       <i class="fa fa-{{subChildrenItem.icon}}"></i
@@ -118,12 +134,14 @@
         <li [class.sub-menu]="childrenItem.children">
           <!-- Sub -->
           @if(childrenItem.type === 'sub'){
-          <a
-            href="javascript:void(0)"
+          <button
+            type="button"
+            class="dropdown"
+            [attr.aria-expanded]="ischildActive(childrenItem.title!)"
             (click)="setChildActive(childrenItem.title!)"
           >
             {{childrenItem.title}}
-          </a>
+          </button>
           }
           <!-- Link -->
           @if(childrenItem.type === 'link' && !menuItem.megaMenu){

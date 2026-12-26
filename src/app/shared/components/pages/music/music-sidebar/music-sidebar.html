@@ -5,7 +5,7 @@
   [style.display]="music.sidebarOpen() ? 'block' : 'none'"
 >
   <div class="jp-jplayer"></div>
-  <div class="jp-audio" role="application" aria-label="media player">
+  <div class="jp-audio" role="region" aria-label="Lecteur de musique">
     <div class="jp-type-playlist">
       <div class="jp-gui jp-interface">
         <div class="side-player">
@@ -39,6 +39,7 @@
                   target="_blank"
                   [href]="platform.link"
                   [title]="platform.title"
+                  [attr.aria-label]="platform.title"
                   class="jp-link m-r-10"
                 >
                   <i
@@ -51,45 +52,48 @@
             </div>
             } @if (music.currentTrack(); as track) {
             <div class="jp-time-holder">
-              <div role="timer" aria-label="time" class="jp-current-time">
-                {{track.name}}
-              </div>
+              <div class="jp-current-time">{{track.name}}</div>
             </div>
             }
-            <div
-              class="jp-progress"
-              #jpProgress
-              (click)="handleSeek($event, jpProgress)"
-            >
-              <div class="jp-seek-bar" [style.width]="music.progress() + '%'">
-                <div class="jp-play-bar"></div>
-              </div>
-            </div>
+            <input
+              #seek
+              class="track-position"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              aria-label="Position dans le morceau en pourcentage"
+              [disabled]="!music.currentTrack()"
+              [value]="music.progress()"
+              (input)="music.handleSeek(seek.valueAsNumber)"
+            />
             <div class="jp-controls">
               <div class="button-container">
                 <button
                   aria-label="Morceau précédent"
                   class="jp-previous"
-                  role="button"
-                  tabindex="0"
+                  type="button"
+                  [disabled]="!music.currentTrack()"
                   (click)="music.handlePrevious()"
                 ></button>
                 <button
                   [attr.aria-label]="music.isPlaying() ? 'Pause' : 'Lecture'"
                   [class]="music.isPlaying() ? 'jp-pause' : 'jp-play'"
-                  role="button"
-                  tabindex="0"
+                  type="button"
+                  [disabled]="!music.currentTrack()"
                   (click)="music.handlePlayPause()"
                 ></button>
                 <button
                   aria-label="Morceau suivant"
                   class="jp-next"
-                  role="button"
-                  tabindex="0"
+                  type="button"
+                  [disabled]="!music.currentTrack()"
                   (click)="music.handleNext()"
                 ></button>
               </div>
               <button
+                #close
+                type="button"
                 aria-label="Fermer le lecteur"
                 class="btn-sidebar"
                 (click)="music.toggleSidebar()"
@@ -104,14 +108,19 @@
                 <li
                   [class]="(music.currentTrack() === title ? 'active' : '') + ' list-group-item'"
                 >
-                  <a (click)="music.handleTrackSelectByTitle(title)">
+                  <button
+                    type="button"
+                    class="track-choice"
+                    [attr.aria-current]="music.currentTrack() === title ? 'true' : null"
+                    (click)="music.handleTrackSelectByTitle(title)"
+                  >
                     @if (music.currentTrack() === title) {
                     <i
                       aria-hidden="true"
                       [class]="(music.isPlaying() ? 'fa-beat' : '') + ' fa fa-headphones'"
                     ></i>
                     } {{title.name}}
-                  </a>
+                  </button>
                 </li>
                 } @else {
                 <li class="list-group-item disabled">{{ title.name }}</li>

@@ -8,6 +8,10 @@ Ce site permet l'affichage d'informations concernant :
 - l'EMAC
 - les promotions de l'EMAC
 
+Sur la page **Promotions**, rechercher un nom avec ou sans accents, un numéro
+ou une période comme `2025/2026`. Le lien de la page conserve la recherche,
+par exemple [la recherche « general »](https://st-cyr-emac.org/promotions/?q=general).
+
 ## Gestion des promotions avec Pages CMS
 
 Les responsables gèrent les promotions depuis [Pages CMS](https://app.pagescms.org),
@@ -44,8 +48,12 @@ Voir le [guide officiel de connexion](https://pagescms.org/docs/quick-start/).
    `capitaine-exemple.json` : minuscules, chiffres et tirets uniquement.
    Ce nom détermine l'URL `/promotions/capitaine-exemple/`.
 3. Renseigner le nom, le numéro unique, les dates et l'insigne. Les dates sont
-   enregistrées sous la forme `YYYY-MM-DD`. Le champ **Description de la page
-   (SEO)** permet de résumer la fiche en une ou deux phrases. S'il est vide,
+   enregistrées sous la forme `YYYY-MM-DD`. Le badge **Promotion actuelle**
+   apparaît le jour du début et disparaît dès le début du jour de fin, à
+   l’heure de Paris. Si deux périodes se chevauchent, la promotion
+   dont la date de début est la plus récente porte le badge. Le champ
+   **Description de la page (SEO)** permet de résumer la fiche en une ou deux
+   phrases. S'il est vide,
    le site utilise le nom de la promotion, ses années et le nom de l'école.
 4. Ajouter les paragraphes avec l'éditeur de texte mis en forme. Compléter au
    besoin les sections facultatives : bannière, insigne, chant, album, galerie,
@@ -81,6 +89,12 @@ Les médias sont rangés dans `public/assets/images` et `public/assets/music`.
 La configuration accepte les images, vidéos locales et fichiers audio selon le
 champ utilisé. Une validation contrôle les fichiers manquants, leur format et
 la casse des noms avant publication.
+
+Les images de l’école et des promotions sont [optimisées automatiquement](documentation/contenu.md#optimisation-des-images)
+lors de la génération du site. Importer les originaux dans Pages CMS sans les
+convertir au préalable. Pour les photos de galerie, une miniature est créée si
+nécessaire. Pour les vidéos locales, choisir une miniature ou laisser le site
+afficher l’insigne de la promotion. YouTube exige toujours une miniature.
 
 ### Modifier les informations de l'EMAC
 
@@ -118,6 +132,9 @@ npm start
 Ouvrir `http://localhost:4200/`. Le serveur recharge automatiquement les
 modifications du code et du contenu. Une erreur de validation du contenu est
 affichée dans le terminal ; la dernière version valide est conservée.
+
+Avec Chrome installé, `npm run verify` lance les contrôles de la pull request,
+y compris les tests Angular et la compilation de production.
 
 ## Documentation
 

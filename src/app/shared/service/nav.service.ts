@@ -1,7 +1,5 @@
 import { Injectable } from "@angular/core";
 
-import { BehaviorSubject } from "rxjs";
-
 import { ConfigDB } from "../data/config";
 import { promotionSummaries } from "../data/site-index";
 import { Menu } from "../models/menu.interface";
@@ -10,9 +8,7 @@ import { Menu } from "../models/menu.interface";
   providedIn: "root",
 })
 export class NavService {
-  public MENUITEMS: Menu[];
-  // Array
-  public items: BehaviorSubject<Menu[]>;
+  readonly items: Menu[];
 
   constructor() {
     const [lastPromotion, ...promotions] = promotionSummaries;
@@ -65,7 +61,7 @@ export class NavService {
         },
       ],
     });
-    this.MENUITEMS = [
+    this.items = [
       {
         path: "/",
         title: ConfigDB.wordings.general.home,
@@ -79,8 +75,5 @@ export class NavService {
         children: promotionsMenu,
       },
     ];
-
-    this.items = new BehaviorSubject<Menu[]>(this.MENUITEMS);
-    //this.items.next(this.MENUITEMS);
   }
 }

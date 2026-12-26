@@ -60,3 +60,33 @@ dépôt, par exemple `/assets/images/logo/emac.svg` vers
 Les fichiers restent dans `public/assets` ; ne pas ajouter `public/` dans les
 valeurs des fiches. `npm run test:content` vérifie aussi la correspondance des
 chemins enregistrés avec les bibliothèques de médias et les fichiers du dépôt.
+
+## Optimisation des images
+
+Après validation, `scripts/optimize-images.mjs` traite les images de l’école et
+des promotions publiées avec Sharp. Les originaux et les fiches du CMS restent
+intacts. Le site conserve les URL d’origine accessibles et utilise les versions
+WebP plus légères dans ses données générées.
+
+| Usage                | Côté le plus long visé |
+| -------------------- | ---------------------: |
+| Image ou fond        |               1 920 px |
+| Logo ou insigne      |                 800 px |
+| Miniature de galerie |                 640 px |
+
+Sharp respecte les proportions et l’orientation sans agrandir l’image. Pour
+les JPEG et PNG, la conversion utilise une qualité WebP de 82. Les WebP et
+AVIF sont traités uniquement s’ils dépassent la taille visée. Le site conserve
+l’original si la conversion est plus lourde ou de même poids. Les SVG, GIF,
+ICO et images animées restent inchangés.
+
+La galerie utilise en priorité la miniature choisie dans le CMS. À défaut,
+elle utilise la photo redimensionnée ou, pour une vidéo locale, l’insigne
+de la promotion. La visionneuse utilise la grande image ou la vidéo.
+
+`npm run content:generate` génère les fichiers dans `generated/cms-images/`,
+ignoré par Git. Angular les publie sous `/assets/optimized/`. Leur nom dépend
+du contenu et des paramètres de conversion. Remplacer une image sous le même
+nom actualise donc sa version optimisée. La génération suivante réutilise les
+versions valides et retire les fichiers générés devenus inutiles.
+`npm start` surveille aussi les fichiers de `public/assets/images/`.

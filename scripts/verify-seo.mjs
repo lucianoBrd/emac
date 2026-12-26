@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+
+import site from "../src/app/shared/data/site.json" with { type: "json" };
+import index from "../src/app/shared/data/site-index.generated.json" with { type: "json" };
 
 const output = "dist/emac/browser";
 const sitemap = readFileSync(join(output, "sitemap.xml"), "utf8");
@@ -9,6 +12,18 @@ const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(
 );
 assert(urls.length > 2, "Sitemap must contain the rendered pages");
 assert.equal(new Set(urls).size, urls.length, "Duplicate sitemap URL");
+const expected = new Set([site.origin + "/", site.origin + "/promotions/"]);
+for (const promotion of index.promotions) {
+  const page = site.origin + "/promotions/" + promotion.id + "/";
+  expected.add(page);
+  if (promotion.galleryDescription !== null) expected.add(page + "gallery/");
+}
+assert.deepEqual(
+  new Set(urls),
+  expected,
+  "Sitemap must match published content",
+);
+
 const titles = new Set();
 const descriptions = new Set();
 for (const url of urls) {
@@ -24,6 +39,16 @@ for (const url of urls) {
     1,
     `One primary heading: ${url}`,
   );
+  const image = head.match(/property="og:image" content="([^"]+)"/)?.[1];
+  assert(image, "Missing Open Graph image: " + url);
+  const asset = new URL(image);
+  assert.equal(asset.origin, site.origin, url);
+  const file = join(output, decodeURIComponent(asset.pathname));
+  assert(
+    statSync(file, { throwIfNoEntry: false })?.isFile(),
+    "Missing image: " + file,
+  );
+  assert(head.includes(`name="twitter:image" content="${image}"`), url);
   const title = head.match(/<title>(.*?)<\/title>/)?.[1];
   const description = head.match(/name="description" content="(.*?)"/)?.[1];
   const schemas = [
@@ -65,6 +90,10 @@ for (const url of urls) {
   titles.add(title);
   descriptions.add(description);
   for (const link of html.matchAll(/href="(\/promotions[^"?#]*)"/g)) {
+    assert(
+      expected.has(site.origin + link[1]),
+      "Unknown promotion link: " + link[1],
+    );
     assert(link[1].endsWith("/"), `Noncanonical internal link: ${link[1]}`);
   }
 }

@@ -20,8 +20,8 @@
           <div
             id="jp_container_1"
             class="jp-audio"
-            role="application"
-            aria-label="media player"
+            role="group"
+            aria-label="Lecteur de musique"
           >
             <div class="jp-type-playlist">
               <div class="jp-gui jp-interface p-0 d-flex">
@@ -29,7 +29,6 @@
                   <button
                     [class]="(music.album() === album && music.isPlaying() ? 'jp-pause' : 'jp-play') + ' m-r-15'"
                     [attr.aria-label]="music.album() === album && music.isPlaying() ? 'Pause' : 'Lecture'"
-                    tabindex="0"
                     (click)="handlePlayPause()"
                   ></button>
                 </div>
@@ -37,6 +36,7 @@
                   type="button"
                   class="border-0 p-0 bg-transparent text-white"
                   aria-label="Liste des morceaux"
+                  [attr.aria-expanded]="music.sidebarOpen() && music.album() === album"
                   (click)="sideBar()"
                 >
                   <i class="fa fa-ellipsis-v" aria-hidden="true"></i>

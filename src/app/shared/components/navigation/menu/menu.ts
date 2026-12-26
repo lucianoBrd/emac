@@ -1,52 +1,102 @@
-import { Component, OnInit } from "@angular/core";
+import {
+  afterNextRender,
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from "@angular/core";
 import { RouterModule } from "@angular/router";
 
 import { ConfigDB } from "../../../data/config";
-import { Menu as MenuInterface } from "../../../models/menu.interface";
 import { NavService } from "../../../service/nav.service";
 
 @Component({
   selector: "app-menu",
   imports: [RouterModule],
+  host: { "(keydown.escape)": "closeOverlay()" },
   templateUrl: "./menu.html",
   styleUrls: ["./menu.scss"],
 })
-export class Menu implements OnInit {
-  public menuItems: MenuInterface[];
-  public openSide: boolean = false;
-  public activeItem: string = "home";
-  public active: boolean = false;
-  public activeChildItem: string = "";
-  public overlay: boolean = false;
-  public wordings = ConfigDB.wordings.general;
+export class Menu {
+  readonly menuItems = inject(NavService).items;
+  readonly wordings = ConfigDB.wordings.general;
+  readonly mobile = signal(false);
+  openSide = false;
+  private activeItem = "";
+  private hoveredItem = "";
+  private activeChildItem = "";
 
-  constructor(public navServices: NavService) {}
-
-  ngOnInit() {
-    this.navServices.items.subscribe((menuItems) => {
-      this.menuItems = menuItems;
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const viewport = window.matchMedia("(max-width: 991px)");
+      const syncLayout = () => {
+        this.mobile.set(viewport.matches);
+        this.openSide = false;
+        this.closeSubmenu();
+      };
+      syncLayout();
+      viewport.addEventListener("change", syncLayout);
+      destroyRef.onDestroy(() =>
+        viewport.removeEventListener("change", syncLayout),
+      );
     });
   }
 
+  private readonly opener =
+    viewChild.required<ElementRef<HTMLButtonElement>>("opener");
+
   toggleSidebar() {
-    this.openSide = !this.openSide;
+    if (this.openSide) this.closeOverlay();
+    else this.openSide = true;
   }
 
   closeOverlay() {
+    this.closeSubmenu();
+    if (!this.openSide) return;
     this.openSide = false;
+    this.opener().nativeElement.focus();
   }
 
-  //For Active Main menu in Mobile View
+  closeSubmenu() {
+    this.activeItem = "";
+    this.hoveredItem = "";
+    this.activeChildItem = "";
+  }
+
+  hover(event: PointerEvent, title: string) {
+    if (!this.mobile() && event.pointerType === "mouse")
+      this.hoveredItem = title;
+  }
+
+  leave(item: HTMLElement) {
+    if (!this.mobile() && !item.matches(":focus-within")) this.closeSubmenu();
+  }
+
+  focusOut(item: HTMLElement, event: FocusEvent) {
+    if (!this.mobile() && !item.contains(event.relatedTarget as Node | null)) {
+      this.closeSubmenu();
+    }
+  }
+
+  escape(item: HTMLElement) {
+    if (this.mobile() || !(this.activeItem || this.hoveredItem)) return;
+    this.closeSubmenu();
+    item.querySelector<HTMLButtonElement>(".dropdown")?.focus();
+  }
+
   setActive(menuItem: string) {
     if (this.activeItem === menuItem) {
-      this.activeItem = "";
+      this.closeSubmenu();
     } else {
       this.activeItem = menuItem;
     }
   }
 
   isActive(item: string) {
-    return this.activeItem === item;
+    return this.activeItem === item || this.hoveredItem === item;
   }
 
   // For Active Child Menu in Mobile View

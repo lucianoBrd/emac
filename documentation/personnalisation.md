@@ -8,9 +8,18 @@ Les styles globaux sont définis dans `src/styles.scss`, qui importe le thème
 `public/assets/scss/app.scss`. Les composants possèdent aussi leurs propres
 fichiers SCSS.
 
-`app.scss` charge les modules Bootstrap sélectionnés dans `_bootstrap.scss`, les
-styles du carrousel Owl, les icônes et le thème EMAC. `inner-page.scss` charge les
-variables et les règles du thème, y compris les variantes responsive, sombre et RTL.
+`app.scss` utilise `@use` pour charger le CSS précompilé de Bootstrap, les
+styles du carrousel Owl, les icônes et le thème EMAC. `inner-page.scss` regroupe
+les règles du thème, y compris les variantes responsive, sombre et RTL.
+Chaque module qui utilise la palette importe `theme/_variable.scss` directement.
+Pour ajouter des styles, utiliser `@use` et les modules natifs comme `sass:map`.
+Angular refuse les anciens imports Sass et les fonctions globales obsolètes
+pendant les tests et la compilation.
+
+Angular génère les polices d’icônes WOFF2 dans `media/` avec une empreinte
+dans leur nom. Les sources SCSS et le dossier de polices d’origine sont exclus
+de la copie de `public/`. Après compilation, `npm run test:pwa` vérifie que le
+CSS et le service worker référencent les mêmes polices.
 
 PurgeCSS analyse les modèles Angular, le TypeScript et les fiches JSON.
 `scripts/theme-css.cjs` conserve les classes ajoutées par les bibliothèques et

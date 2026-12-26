@@ -1,5 +1,5 @@
 import { DatePipe, NgTemplateOutlet } from "@angular/common";
-import { Component } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { RouterLink } from "@angular/router";
 
 import { CarouselModule } from "ngx-owl-carousel-o";
@@ -9,6 +9,7 @@ import {
   promotionSummaries,
   PromotionSummary,
 } from "../../shared/data/site-index";
+import { CurrentPromotionService } from "../../shared/service/current-promotion.service";
 
 @Component({
   selector: "emac-promotion",
@@ -17,6 +18,7 @@ import {
   styleUrls: ["./emac-promotion.scss"],
 })
 export class EmacPromotion {
+  protected readonly currentPromotionId = inject(CurrentPromotionService).id;
   public wordings = {
     promotion: ConfigDB.wordings.promotion,
     general: ConfigDB.wordings.general,
