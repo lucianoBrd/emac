@@ -36,7 +36,6 @@ import { PromotionService } from "../../shared/service/promotion.service";
     MusicAlbum,
   ],
   templateUrl: "./promotions-detail.html",
-  styleUrls: ["./promotions-detail.scss"],
 })
 export class PromotionsDetail {
   private readonly promotionService = inject(PromotionService);

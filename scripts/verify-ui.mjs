@@ -134,6 +134,33 @@ async function verifySearch(page, width) {
   assert(await search.evaluate((el) => el === document.activeElement));
 }
 
+async function verifyTradition(page, width) {
+  const entry = page.locator("emac-tradition button.tradition-entry").first();
+  const name = (await entry.innerText()).trim();
+  await entry.focus();
+  await entry.press("Enter");
+  const dialog = page.getByRole("dialog", { name });
+  await dialog.waitFor();
+  const photo = dialog.locator(".tradition-image");
+  await photo.evaluate((img) => img.decode());
+  assert.equal(
+    await photo.getAttribute("src"),
+    await entry.locator("img").getAttribute("src"),
+  );
+  const body = dialog.locator(".modal-body");
+  assert(await body.evaluate((el) => el.scrollWidth <= el.clientWidth));
+  await page.screenshot({ path: `tmp/ui/tradition-${width}.png` });
+  await body.evaluate((el) => (el.scrollTop = el.scrollHeight));
+  const close = dialog.locator(".modal-header button");
+  const box = await close.boundingBox();
+  assert(box.y >= 0 && box.x >= 0 && box.x + box.width <= width);
+  await close.click();
+  await dialog.waitFor({ state: "hidden" });
+  await entry.locator("img").click();
+  await dialog.locator(".modal-body button").click();
+  await dialog.waitFor({ state: "hidden" });
+}
+
 async function verifyPlayer(page, width) {
   const playlist = page.getByRole("button", { name: "Liste des morceaux" });
   if (!(await playlist.count())) return;
@@ -254,6 +281,7 @@ async function verify(width) {
     await info.evaluate((el) => getComputedStyle(el).borderRadius),
     "100%",
   );
+  await verifyTradition(page, width);
   await verifyPlayer(page, width);
   assert.deepEqual(errors, []);
   await page.close();

@@ -8,7 +8,6 @@ import { Menu } from "../../navigation/menu/menu";
   selector: "app-nav",
   imports: [Menu, RouterLink],
   templateUrl: "./nav.html",
-  styleUrls: ["./nav.scss"],
 })
 export class Nav {
   public emacTitle = school.title;

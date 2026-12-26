@@ -19,7 +19,6 @@ import { FilterService } from "../../shared/service/filter.service";
   selector: "promotions-list",
   imports: [DatePipe, RouterLink, Filter, Breadcrumb, Nav, Copyright, TapToTop],
   templateUrl: "./promotions-list.html",
-  styleUrls: ["./promotions-list.scss"],
 })
 export class PromotionsList {
   private readonly filterService = inject(FilterService);

@@ -7,7 +7,6 @@ import { MusicService } from "../../../../service/music.service";
   selector: "app-music-player",
   imports: [],
   templateUrl: "./music-player.html",
-  styleUrls: ["./music-player.scss"],
 })
 export class MusicPlayer {
   @Input({ required: true }) album: Album;

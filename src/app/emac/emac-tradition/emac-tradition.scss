@@ -1,0 +1,103 @@
+@use "../../../../public/assets/scss/theme/variable" as *;
+
+.tradition-entry {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  margin-inline: auto;
+  border-radius: 13px;
+  color: $dark;
+  &:hover,
+  &:focus-visible {
+    .tradition-photo img {
+      transform: scale(1.04);
+    }
+    .fa-info {
+      background: $white;
+      color: $dark;
+    }
+  }
+}
+
+.tradition-photo {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: inherit;
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+  .fa-info {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset-inline-end: 0.85rem;
+    bottom: 0.85rem;
+    width: 30px;
+    height: 30px;
+    border-radius: 100%;
+    border: 2px solid $white;
+    background: rgba($dark, 0.88);
+    color: $white;
+    font-size: 1rem;
+
+    @media (min-width: 768px) and (max-width: 991px) {
+      width: 25px;
+      height: 25px;
+      font-size: 0.8rem;
+    }
+  }
+}
+
+.tradition-name {
+  display: block;
+  margin-top: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  font-size: 1rem;
+  text-wrap: balance;
+}
+
+.tradition-body {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 1.75rem;
+}
+
+.tradition-image {
+  display: block;
+  width: 100%;
+  border-radius: 13px;
+}
+
+.tradition-description {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+:host-context(.dark) .tradition-entry {
+  color: #e7eaec;
+}
+
+@media (max-width: 991px) {
+  .tradition-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    .btn {
+      display: block;
+      margin-inline: auto;
+    }
+  }
+  .tradition-image {
+    width: min(100%, 16rem, 34svh);
+    margin-inline: auto;
+  }
+  .tradition-description {
+    font-size: 0.95rem;
+  }
+}

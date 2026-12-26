@@ -13,68 +13,48 @@
           </div>
         </div>
       </div>
-      @for(t of tradition.tradition; track $index){
-      <div class="col-md-3 col-sm-6 speker-container">
-        <div class="text-center">
-          <div class="team-img">
-            <img
-              loading="lazy"
-              decoding="async"
-              [src]="t.image"
-              alt="{{t.title}}"
-              class="img-fluid"
-            />
-            <div class="overlay"></div>
-            <div class="social">
-              <ul>
-                <li>
-                  <button
-                    type="button"
-                    class="theme-action"
-                    [attr.aria-label]="t.title"
-                    (click)="openVerticallyCentered(content)"
-                  >
-                    <i class="fa fa-info center-content" aria-hidden="true"></i>
-                  </button>
-                </li>
-              </ul>
+    </div>
+    <div class="row justify-content-center gy-4">
+      @for (t of tradition.tradition; track $index) {
+      <div class="col-sm-6 col-lg-4">
+        <button
+          type="button"
+          class="tradition-entry theme-action"
+          aria-haspopup="dialog"
+          (click)="openVerticallyCentered(content)"
+        >
+          <span class="tradition-photo">
+            <img loading="lazy" decoding="async" [src]="t.image" alt="" />
+            <i class="fa fa-info" aria-hidden="true"></i>
+          </span>
+          <span class="tradition-name">{{t.title}}</span>
+        </button>
+        <ng-template #content let-modal>
+          <app-modal-heading
+            headingId="tradition-title"
+            [heading]="t.title"
+            [label]="tradition.title"
+            (dismiss)="modal.dismiss()"
+          />
+          <div class="modal-body tradition-body">
+            <img class="tradition-image" [src]="t.image" [alt]="t.title" />
+            <div>
+              <div
+                class="tradition-description"
+                [innerHTML]="t.description"
+              ></div>
+              <button
+                type="button"
+                class="btn btn-default primary-btn"
+                (click)="modal.close()"
+              >
+                {{wordings}}
+              </button>
             </div>
-            <ng-template #content let-modal>
-              <div class="login-modal">
-                <div class="modal-header">
-                  <button
-                    class="close"
-                    type="button"
-                    (click)="modal.dismiss('Cross click')"
-                  >
-                    <span aria-hidden="true">&times;</span>
-                  </button>
-                </div>
-                <div class="modal-body text-center">
-                  <h3 class="m-b-20">{{t.title}}</h3>
-                  <img
-                    [src]="t.image"
-                    alt="{{t.title}}"
-                    class="img-fluid m-b-20"
-                  />
-                  <div [innerHTML]="t.description"></div>
-                  <a
-                    class="btn btn-default primary-btn m-t-20"
-                    (click)="modal.dismiss('Cross click')"
-                  >
-                    {{wordings}}
-                  </a>
-                </div>
-              </div>
-            </ng-template>
           </div>
-          <div class="employee">
-            <h5 class="e-name text-center">{{t.title}}</h5>
-          </div>
-        </div>
+        </ng-template>
       </div>
       }
     </div>
   </div>
 </section>
-<!--speaker section end-->

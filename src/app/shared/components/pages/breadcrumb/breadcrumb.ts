@@ -9,7 +9,6 @@ import { promotionSummaries } from "../../../data/site-index";
   selector: "app-breadcrumb",
   imports: [RouterLink],
   templateUrl: "./breadcrumb.html",
-  styleUrls: ["./breadcrumb.scss"],
 })
 export class Breadcrumb {
   private readonly route = inject(ActivatedRoute);

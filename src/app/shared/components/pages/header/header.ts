@@ -7,7 +7,6 @@ import { Header as HeaderInterface } from "../../../models/shared/header.interfa
   selector: "app-header",
   imports: [TiltDirective],
   templateUrl: "./header.html",
-  styleUrls: ["./header.scss"],
 })
 export class Header {
   @Input()

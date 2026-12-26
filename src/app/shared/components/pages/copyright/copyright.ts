@@ -6,10 +6,11 @@ import { ConfigDB } from "../../../data/config";
 import { privacyPolicy } from "../../../data/privacy";
 import { school } from "../../../data/site-index";
 import { Social } from "../../../models/shared/social.interface";
+import { ModalHeading } from "../modal-heading/modal-heading";
 
 @Component({
   selector: "app-copyright",
-  imports: [],
+  imports: [ModalHeading],
   templateUrl: "./copyright.html",
   styleUrls: ["./copyright.scss"],
 })
@@ -27,6 +28,11 @@ export class Copyright {
   private modalService = inject(NgbModal);
 
   openVerticallyCentered(content: unknown) {
-    this.modalService.open(content, { centered: true, size: "lg" });
+    this.modalService.open(content, {
+      ariaLabelledBy: "privacy-title",
+      centered: true,
+      scrollable: true,
+      size: "lg",
+    });
   }
 }

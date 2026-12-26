@@ -87,6 +87,9 @@ body {
       }
     }
     ngb-modal-window {
+      app-modal-heading + .modal-body {
+        color: $white-3;
+      }
       .modal-content {
         background-color: $light-color;
         ul {

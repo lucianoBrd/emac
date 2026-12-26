@@ -24,6 +24,7 @@ module.exports = () =>
       "modal-open",
       "modal-dialog",
       "modal-dialog-centered",
+      "modal-dialog-scrollable",
       "modal-backdrop",
       "modal-content",
       "modal-lg",

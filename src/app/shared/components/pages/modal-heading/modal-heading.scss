@@ -1,0 +1,47 @@
+@use "../../../../../../public/assets/scss/theme/variable" as *;
+
+:host(.modal-header) {
+  background: linear-gradient(110deg, $dark, #365f87);
+  border-bottom: 3px solid $secondary;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  gap: 1rem;
+  color: white;
+  overflow-wrap: anywhere;
+  img {
+    flex: none;
+  }
+
+  .section-label {
+    color: #f3d87c;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+  h2 {
+    margin: 0;
+    color: inherit;
+    text-transform: none;
+    font-size: clamp(1.15rem, 3vw, 1.6rem);
+    line-height: 1.25;
+    letter-spacing: normal;
+    text-wrap: balance;
+  }
+}
+
+button {
+  margin-inline-start: auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border: 1px solid rgba(white, 0.65);
+  border-radius: 50%;
+  color: white;
+  background: transparent;
+  &:hover,
+  &:focus-visible {
+    background: $white;
+    color: $dark;
+  }
+}

@@ -4822,6 +4822,39 @@ event css start
   }
 }
 
+app-modal-heading + .modal-body {
+  color: $dark;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  overflow-wrap: anywhere;
+  p,
+  li,
+  h5,
+  a {
+    color: inherit;
+    line-height: 1.65;
+    font-size: 1rem;
+  }
+  h5 {
+    margin: 0.75rem 0;
+    text-transform: none;
+    font-weight: 600;
+  }
+  a {
+    text-decoration: underline;
+  }
+  .btn {
+    margin-top: 1.25rem;
+    padding: 0.65rem 2rem;
+    background: $dark;
+    &:hover,
+    &:focus-visible {
+      background: $white;
+      color: $dark !important;
+      border-color: $dark;
+    }
+  }
+}
+
 .login-modal {
   p {
     color: $gray9;
