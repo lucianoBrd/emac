@@ -1,5 +1,4 @@
-import { isPlatformBrowser } from "@angular/common";
-import { PLATFORM_ID, Component, inject } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { NavigationEnd, Router, RouterOutlet } from "@angular/router";
 
@@ -16,7 +15,6 @@ import { MusicService } from "./shared/service/music.service";
   styleUrl: "./app.scss",
 })
 export class App {
-  private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   protected readonly music = inject(MusicService);
   public customize: CustomizerService = inject(CustomizerService);
   public wordingsSettings = ConfigDB.wordings.settings;
@@ -32,7 +30,6 @@ export class App {
       if (path === previousPath) return;
       previousPath = path;
       meta.updatePage(event.urlAfterRedirects);
-      if (this.isBrowser) window.scrollTo(0, 0);
     });
   }
 }

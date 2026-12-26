@@ -18,6 +18,8 @@ describe("MusicSidebar", () => {
       currentTrack: () => track,
       isPlaying: () => false,
       progress: signal(10),
+      time: () => "0:10 / 1:40",
+      offlineReady: () => false,
       handleSeek: jasmine.createSpy("seek"),
       handleTrackSelectByTitle: jasmine.createSpy("select"),
     };

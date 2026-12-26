@@ -3,13 +3,21 @@
     <div class="col-md-10 offset-md-1">
       <div class="play-bg d-flex">
         <div class="d-flex align-items-center">
-          <div class="center-img">
+          <div
+            class="center-img"
+            [class.playing]="music.album()===album && music.isPlaying()"
+          >
             <img [src]="album.image" [alt]="album.name" class="img-fluid" />
           </div>
           <div class="song-text">
             <h5 class="text-white song-head">{{album.name}}</h5>
             @if (album.subName) {
             <h6 class="text-white song-sub-head">{{album.subName}}</h6>
+            } @if(music.album()===album && music.currentTrack()){
+            <small class="track-time" dir="ltr">{{music.time()}}</small>
+            <span class="meter" aria-hidden="true"
+              ><span [style.width.%]="music.progress()"></span
+            ></span>
             }
           </div>
         </div>

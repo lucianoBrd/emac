@@ -14,6 +14,7 @@ import { CurrentPromotionService } from "../../../service/current-promotion.serv
 })
 export class PromotionCard {
   readonly promotion = input.required<PromotionSummary>();
+  readonly listQuery = input<string>();
   protected readonly currentPromotionId = inject(CurrentPromotionService).id;
   protected readonly wordings = ConfigDB.wordings;
 }

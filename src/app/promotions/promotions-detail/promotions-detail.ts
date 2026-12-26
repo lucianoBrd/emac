@@ -1,9 +1,9 @@
-import { DatePipe } from "@angular/common";
-import { Component, inject } from "@angular/core";
+import { DatePipe, Location } from "@angular/common";
+import { Component, inject, signal } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 
-import { map } from "rxjs";
+import { map, tap } from "rxjs";
 
 import { PromotionDetailGallery } from "./promotion-detail-gallery/promotion-detail-gallery";
 import { About } from "../../shared/components/pages/about/about";
@@ -41,13 +41,51 @@ import { PromotionService } from "../../shared/service/promotion.service";
 })
 export class PromotionsDetail {
   protected readonly numberLabel = ConfigDB.wordings.promotion.number;
+  protected readonly location = inject(Location);
+  private readonly route = inject(ActivatedRoute);
+  protected readonly listQuery = toSignal(
+    this.route.paramMap.pipe(
+      map(
+        () =>
+          (this.location.getState() as { listQuery?: string } | null)
+            ?.listQuery,
+      ),
+    ),
+  );
+  protected readonly shareMessage = signal("");
+  protected readonly manualLink = signal("");
   private readonly promotionService = inject(PromotionService);
   protected readonly currentPromotion = toSignal(
-    inject(ActivatedRoute).paramMap.pipe(
+    this.route.paramMap.pipe(
+      tap(() => {
+        this.shareMessage.set("");
+        this.manualLink.set("");
+      }),
       map((params) => {
         const id = params.get("promotionId");
         return id ? this.promotionService.getPromotion(id) : undefined;
       }),
     ),
   );
+
+  protected async share() {
+    const url = window.location.origin + window.location.pathname;
+    this.shareMessage.set("");
+    this.manualLink.set("");
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: document.title, url });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError")
+          return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      this.shareMessage.set("Lien copié");
+    } catch {
+      this.manualLink.set(url);
+    }
+  }
 }

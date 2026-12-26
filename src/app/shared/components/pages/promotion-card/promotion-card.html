@@ -17,9 +17,11 @@
       >{{item.startDate | date:'y'}}–{{item.endDate | date:'y'}}</span
     >
   </div>
-  <a [routerLink]="['/promotions', item.id]" class="btn btn-emac">
-    {{wordings.general.learn_more}}<span class="visually-hidden">
-      sur {{item.title}}</span
-    >
+  <a
+    [routerLink]="['/promotions', item.id]"
+    [state]="{listQuery:listQuery()}"
+    class="btn btn-emac stretched-link"
+  >
+    Voir la fiche<span class="visually-hidden"> – {{item.title}}</span>
   </a>
 </article>

@@ -1840,7 +1840,7 @@ body {
     z-index: 5;
     padding: 15px;
     &.dark {
-      background: $primary;
+      background: #365f87;
       ::selection {
         background-color: $secondary;
       }
@@ -2917,6 +2917,53 @@ video section end
  16. booking section start
 *************************/
 .booking {
+  .title.title3 .main-title {
+    h1.h2,
+    .school-name {
+      text-wrap: balance;
+      text-transform: none;
+      overflow-wrap: anywhere;
+    }
+    h1.h2 {
+      line-height: 1.25;
+      color: $dark;
+      span {
+        color: #365f87;
+      }
+    }
+    .school-name {
+      margin: 0.75rem auto 0;
+      line-height: 1.5;
+      font-size: 1rem;
+      // The CMS leaves the four initials outside the lowercase spans.
+      color: #87630b;
+      font-weight: 700;
+      span {
+        color: $dark;
+        font-weight: 400;
+      }
+      &::before {
+        content: "";
+        display: block;
+        background: $secondary;
+        width: 3rem;
+        height: 3px;
+        margin: 0 auto 0.75rem;
+      }
+    }
+    body.dark & {
+      h1.h2,
+      .school-name span {
+        color: $white5;
+      }
+      .school-name {
+        color: $secondary;
+      }
+      h1.h2 span {
+        color: $light;
+      }
+    }
+  }
   .btn-default {
     font-weight: 500;
     padding: 18px 45px;
@@ -4762,6 +4809,33 @@ event css start
         text-transform: none;
       }
     }
+    .track-time {
+      display: block;
+      color: $white;
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .meter {
+      display: block;
+      margin-top: 0.2rem;
+      height: 4px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: rgba($white, 0.3);
+      span {
+        display: block;
+        height: 100%;
+        background: $secondary;
+      }
+    }
+    .center-img.playing img {
+      animation: player-pulse 2s ease-in-out infinite;
+    }
+    @keyframes player-pulse {
+      50% {
+        box-shadow: 0 0 0 4px rgba($secondary, 0.55);
+      }
+    }
     .play-setting button {
       color: $dark;
       width: $control-size;
@@ -5449,16 +5523,18 @@ breadcrumb type css start
           display: flex;
           align-items: center;
           gap: var(--breadcrumb-gap);
-          color: $secondary;
+          color: $dark;
           line-height: normal;
           overflow-wrap: anywhere;
           a,
+          button,
           span {
             color: inherit;
             font-size: inherit;
           }
-          a:hover {
+          :is(a, button):hover {
             color: $black;
+            text-decoration: underline;
           }
         }
       }
@@ -6755,7 +6831,7 @@ error css end
     .jp-type-playlist {
       .jp-gui {
         .gradient-block {
-          background-image: linear-gradient(rgba($light, 0.92) 0%, $dark 100%);
+          background-image: linear-gradient(#365f87, $dark);
           position: relative;
           overflow: hidden;
           height: 30vh;
@@ -6786,8 +6862,8 @@ error css end
           }
           .now-play {
             font-size: calc(13px + (16 - 13) * (100vw - 330px) / (1920 - 330));
-            padding-top: 30px;
-            opacity: 0.8;
+            padding: 30px 3.5rem 0;
+            opacity: 1;
           }
         }
         .girls {
@@ -6849,7 +6925,9 @@ error css end
         margin-top: 20px;
       }
       .jp-time-holder {
-        margin-top: 35px;
+        margin-top: 1.25rem;
+        font-variant-numeric: tabular-nums;
+        color: $dark;
         text-align: center;
       }
     }
@@ -6858,11 +6936,11 @@ error css end
         padding: 20px;
         button,
         a {
-          height: 30px;
-          width: 30px;
+          height: 44px;
+          width: 44px;
           color: $white;
           border-radius: 100%;
-          background-color: #8080804f;
+          background-color: #365f87;
           &.jp-link {
             display: flex;
             align-items: center;
@@ -6873,7 +6951,7 @@ error css end
           &.jp-link {
             height: 50px;
             width: 50px;
-            background-image: linear-gradient($light 0%, $dark 100%);
+            background-image: linear-gradient(#365f87, $dark);
             background-color: white;
             box-shadow: 0 3px 15px 3px rgba(46, 97, 220, 0.25);
           }
@@ -8097,7 +8175,7 @@ header {
   }
   .accordion-button {
     border-radius: 50px !important;
-    &:not(.primary-btn) {
+    &.btn-default:not(.primary-btn) {
       &:not(:hover) {
         background-color: unset !important;
       }

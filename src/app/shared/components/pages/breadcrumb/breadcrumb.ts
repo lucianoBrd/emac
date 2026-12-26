@@ -1,4 +1,5 @@
-﻿import { Component, computed, inject } from "@angular/core";
+﻿import { Location } from "@angular/common";
+import { Component, computed, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 
@@ -11,6 +12,7 @@ import { promotionSummaries } from "../../../data/site-index";
   templateUrl: "./breadcrumb.html",
 })
 export class Breadcrumb {
+  protected readonly location = inject(Location);
   private readonly route = inject(ActivatedRoute);
   private readonly data = toSignal(this.route.data, { requireSync: true });
   private readonly params = toSignal(this.route.paramMap, {
@@ -27,6 +29,10 @@ export class Breadcrumb {
       ? `${title} promotion ${promotion.title}`
       : title;
     return {
+      fromParent:
+        id &&
+        (this.location.getState() as { fromPromotion?: string } | null)
+          ?.fromPromotion === id,
       title: pageTitle,
       child: breadcrumb ?? title,
       parent: id

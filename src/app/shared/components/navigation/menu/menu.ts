@@ -7,7 +7,7 @@ import {
   signal,
   viewChild,
 } from "@angular/core";
-import { RouterModule } from "@angular/router";
+import { RouterModule, Router, isActive } from "@angular/router";
 
 import { ConfigDB } from "../../../data/config";
 import { NavService } from "../../../service/nav.service";
@@ -20,6 +20,11 @@ import { NavService } from "../../../service/nav.service";
   styleUrls: ["./menu.scss"],
 })
 export class Menu {
+  protected readonly promotionsActive = isActive(
+    "/promotions",
+    inject(Router),
+    { paths: "subset", queryParams: "ignored" },
+  );
   readonly menuItems = inject(NavService).items;
   readonly wordings = ConfigDB.wordings.general;
   readonly mobile = signal(false);

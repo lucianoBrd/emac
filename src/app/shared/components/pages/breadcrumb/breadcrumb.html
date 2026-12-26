@@ -16,7 +16,15 @@
               @if (page.parent) {
               <li>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                @if (page.path) {
+                @if(page.fromParent){
+                <button
+                  class="theme-action"
+                  type="button"
+                  (click)="location.back()"
+                >
+                  {{page.parent}}
+                </button>
+                } @else if (page.path) {
                 <a [routerLink]="[page.path]">{{page.parent}}</a>
                 } @else {
                 <span>{{page.parent}}</span>

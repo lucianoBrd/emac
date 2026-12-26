@@ -1,54 +1,26 @@
 <app-nav headerClass="ecommerce"></app-nav>
 <app-breadcrumb></app-breadcrumb>
-<!-- section start -->
-@if (promotionGallery && promotionGallery.gallery.length > 0) {
-<section class="resume portfolio-section zoom-gallery filter-section">
-  <div class="container">
-    <div class="p-4col-width">
-      <div class="isotopeContainer row">
-        @for (g of promotionGallery.gallery; track $index) {
-        <figure
-          class="p-width isotopeSelector text-center"
-          itemprop="associatedMedia"
-        >
-          <div class="overlay d-flex flex-column">
-            <button
-              type="button"
-              class="bg-transparent border-0 p-0"
-              [attr.aria-label]="'Ouvrir ' + (g.type === galleryType.image ? 'la photo ' : 'la vidéo ') + (g.description || ($index + 1))"
-              (click)="lightbox.open($index)"
-            >
-              <span class="d-flex justify-content-center gallery-item">
-                @if (g.type === galleryType.video || g.type ===
-                galleryType.youtube) {
-                <span class="overlay-icon">
-                  <i class="fa fa-play" aria-hidden="true"></i>
-                </span>
-                }
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  [src]="g.thumb || g.image"
-                  [alt]="g.description || ''"
-                  class="img-fluid"
-                />
-              </span>
-            </button>
-            <div class="portfolio-text m-auto text-center">
-              @if (g.description) {
-              <p class="head-sub-text" dir="auto">{{g.description}}</p>
-              }
-            </div>
-          </div>
-        </figure>
-        }
-      </div>
-    </div>
-  </div>
+<app-gallery-viewer #viewer />
+@if(items().length){
+<section class="container gallery-grid" aria-label="Photos et vidéos">
+  @for(g of items();track $index){ @let photo=g.type===galleryType.image;
+  <figure>
+    <button
+      type="button"
+      [attr.aria-label]="'Ouvrir ' + (photo ? 'la photo ' : 'la vidéo ') + (g.description || ($index + 1))"
+      (click)="viewer.open(items(),$index)"
+    >
+      <img loading="lazy" decoding="async" [src]="g.thumb || g.image" alt="" />
+      @if(!photo){<span
+        ><i class="fa fa-play" aria-hidden="true"></i> Vidéo</span
+      >}
+    </button>
+    @if(g.description){
+    <figcaption dir="auto">{{g.description}}</figcaption>
+    }
+  </figure>
+  }
 </section>
-} @else {
-<app-empty></app-empty>
-}
-<!-- section end -->
-<app-copyright copyrightClass="dark  position-relative"></app-copyright>
-<app-tap-to-top></app-tap-to-top>
+} @else {<app-empty />}
+<app-copyright copyrightClass="dark position-relative" />
+<app-tap-to-top />

@@ -13,6 +13,14 @@ import { Title } from "../models/shared/title.interface";
 
 import type { AudioCache } from "./audio-cache";
 
+function clock(seconds: number): string {
+  return (
+    Math.floor(seconds / 60) +
+    ":" +
+    String(Math.floor(seconds % 60)).padStart(2, "0")
+  );
+}
+
 @Injectable({
   providedIn: "root",
 })
@@ -24,6 +32,18 @@ export class MusicService implements OnDestroy {
   );
   private readonly playing = signal(false);
   private readonly position = signal(0);
+  private readonly duration = signal(0);
+  private readonly cached = signal(false);
+  readonly offlineReady = this.cached.asReadonly();
+  readonly time = computed(() =>
+    this.duration()
+      ? clock((this.position() * this.duration()) / 100) +
+        " / " +
+        clock(this.duration())
+      : "0:00 / –:–",
+  );
+  readonly shortcutVisible = signal(false);
+  readonly visiblePlayer = signal<Album | undefined>(undefined);
 
   readonly album = this.selectedAlbum.asReadonly();
   readonly currentTrack = computed<Title | undefined>(
@@ -66,6 +86,9 @@ export class MusicService implements OnDestroy {
     this.playbackError.set(null);
     this.audio?.pause();
     this.position.set(0);
+    this.duration.set(0);
+    this.cached.set(false);
+    this.shortcutVisible.set(false);
     if (this.objectUrl) URL.revokeObjectURL(this.objectUrl);
     this.objectUrl = undefined;
     const file = this.currentTrack()?.file;
@@ -85,18 +108,25 @@ export class MusicService implements OnDestroy {
       .then((instance) => instance?.get(file))
       .then((blob) => {
         if (this.audio !== audio) return;
-        if (blob) this.objectUrl = URL.createObjectURL(blob);
+        if (blob) {
+          this.objectUrl = URL.createObjectURL(blob);
+          this.cached.set(true);
+        }
         audio.src = this.objectUrl ?? file;
       });
     audio.addEventListener("timeupdate", this.updateProgress.bind(this));
+    audio.addEventListener("durationchange", this.updateProgress.bind(this));
     audio.addEventListener("ended", () => {
       if (this.audio === audio) this.handleNext();
     });
     audio.addEventListener(
       "playing",
-      () => {
-        if (this.audio === audio)
-          void cache.then((instance) => instance?.store(file));
+      async () => {
+        if (this.audio !== audio) return;
+        this.shortcutVisible.set(true);
+        if (this.cached()) return;
+        const stored = await (await cache)?.store(file);
+        if (this.audio === audio && stored) this.cached.set(true);
       },
       { once: true },
     );
@@ -178,7 +208,9 @@ export class MusicService implements OnDestroy {
 
   updateProgress() {
     if (this.audio) {
-      const duration = this.audio.duration || 1;
+      const duration = this.audio.duration;
+      if (!Number.isFinite(duration) || duration <= 0) return;
+      this.duration.set(duration);
       const currentTime = this.audio.currentTime;
       this.position.set((currentTime / duration) * 100);
     }

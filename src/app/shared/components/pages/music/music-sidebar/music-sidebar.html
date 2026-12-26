@@ -50,9 +50,15 @@
                 }
               </div>
             </div>
-            } @if (music.currentTrack(); as track) {
+            } @if (music.currentTrack()) {
             <div class="jp-time-holder">
-              <div class="jp-current-time">{{track.name}}</div>
+              <span dir="ltr">{{music.time()}}</span>
+              @if(music.offlineReady()){
+              <small class="d-block"
+                ><i class="fa fa-check" aria-hidden="true"></i> Disponible hors
+                connexion</small
+              >
+              }
             </div>
             }
             <div class="jp-progress">
@@ -68,6 +74,7 @@
                 max="100"
                 step="1"
                 aria-label="Position dans le morceau en pourcentage"
+                [attr.aria-valuetext]="music.time()"
                 [disabled]="!music.currentTrack()"
                 [value]="music.progress()"
                 (input)="music.handleSeek(seek.valueAsNumber)"

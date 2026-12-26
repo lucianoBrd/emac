@@ -1,5 +1,32 @@
 <router-outlet></router-outlet>
-@defer (when music.sidebarOpen()) {
+@if(music.shortcutVisible() && music.visiblePlayer()!==music.album()){
+<div class="now-playing" [hidden]="music.sidebarOpen()">
+  <button
+    type="button"
+    [attr.aria-label]="music.isPlaying()?'Mettre en pause':'Reprendre la lecture'"
+    (click)="music.handlePlayPause()"
+  >
+    <i
+      class="fa"
+      [class.fa-pause]="music.isPlaying()"
+      [class.fa-play]="!music.isPlaying()"
+      aria-hidden="true"
+    ></i>
+  </button>
+  <button type="button" class="track" (click)="music.toggleSidebar()">
+    <span class="visually-hidden">Ouvrir le lecteur – </span
+    >{{music.currentTrack()?.name}}
+    <small dir="ltr">{{music.time()}}</small>
+  </button>
+  <button
+    type="button"
+    aria-label="Masquer le raccourci du lecteur"
+    (click)="music.shortcutVisible.set(false)"
+  >
+    <i class="fa fa-times" aria-hidden="true"></i>
+  </button>
+</div>
+} @defer (when music.sidebarOpen()) {
 <app-music-sidebar></app-music-sidebar>
 } @if (music.playbackError(); as message) {
 <div class="alert alert-danger alert-dismissible audio-error" role="alert">

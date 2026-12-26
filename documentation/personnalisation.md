@@ -61,5 +61,7 @@ Leur organisation technique est décrite dans le [guide du contenu](contenu.md).
 ## Dépendances visuelles
 
 Les bibliothèques utilisées comprennent Bootstrap, ng-bootstrap,
-ng-gallery, vanilla-tilt et ngx-owl-carousel-o. Consulter
+vanilla-tilt et ngx-owl-carousel-o. La fiche et la galerie partagent la
+visionneuse `src/app/promotions/promotions-gallery/gallery-viewer`, qui utilise
+les fenêtres modales de ng-bootstrap. Consulter
 [package.json](../package.json) pour la liste et les versions du projet.

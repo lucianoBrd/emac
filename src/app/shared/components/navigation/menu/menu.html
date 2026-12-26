@@ -46,6 +46,7 @@
         type="button"
         [attr.aria-expanded]="isActive(menuItem.title!)"
         class="dropdown"
+        [class.current-section]="menuItem.megaMenu && promotionsActive()"
         (click)="setActive(menuItem.title!)"
       >
         {{menuItem.title}}
@@ -57,6 +58,8 @@
         [routerLink]="!menuItem.type ? null : [menuItem.path]"
         (click)="closeOverlay()"
         routerLinkActive="active"
+        [routerLinkActiveOptions]="{exact:true}"
+        ariaCurrentWhenActive="page"
       >
         {{menuItem.title}}
       </a>
@@ -111,6 +114,8 @@
                       [routerLink]="!subChildrenItem.type ? null : [subChildrenItem.path]"
                       (click)="closeOverlay()"
                       routerLinkActive="active"
+                      [routerLinkActiveOptions]="{paths:'exact', queryParams:'ignored', fragment:'ignored',matrixParams:'ignored'}"
+                      ariaCurrentWhenActive="page"
                     >
                       <i class="fa fa-{{subChildrenItem.icon}}"></i
                       >{{subChildrenItem.title}}</a

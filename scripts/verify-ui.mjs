@@ -158,6 +158,82 @@ async function verifyPromotionCards(page) {
   }
 }
 
+async function verifyPromotionInfo(page) {
+  const school = page.locator("app-info .school-name");
+  assert(
+    await school.evaluate((el) => {
+      const initials = getComputedStyle(el).color;
+      const words = [...el.querySelectorAll("span")];
+      return (
+        words.length > 0 &&
+        words.every((word) => getComputedStyle(word).color !== initials)
+      );
+    }),
+    "The EMAC initials should stand out from the school name",
+  );
+  const toggle = page.locator("app-info .accordion-button");
+  if (await toggle.count()) {
+    assert(
+      await toggle.evaluate((el) => {
+        const { backgroundColor, color } = getComputedStyle(el);
+        return (
+          backgroundColor !== "rgba(0, 0, 0, 0)" && backgroundColor !== color
+        );
+      }),
+      "The information button needs a visible background",
+    );
+  }
+}
+
+async function verifyListReturn(page) {
+  const search = page.locator("#promotion-search");
+  const query = "n° " + promotions[0].number;
+  await search.fill(query);
+  await page.waitForURL((url) => url.searchParams.get("q") === query);
+  const card = page.locator("promotions-list app-promotion-card");
+  await card.evaluate((el) =>
+    el.scrollIntoView({ block: "center", behavior: "instant" }),
+  );
+  const offset = await page.evaluate(() => scrollY);
+  const image = await card.locator("img").boundingBox();
+  await page.mouse.click(image.x + image.width / 2, image.y + image.height / 2);
+  await page.getByRole("button", { name: "Retour aux résultats" }).click();
+  await search.waitFor();
+  assert.equal(await search.inputValue(), query);
+  await page.waitForFunction((y) => Math.abs(scrollY - y) < 2, offset);
+}
+
+async function verifyViewer(page, controls, items, width) {
+  const index = items.findIndex((item) => item.type === "image");
+  if (index < 0) return;
+  const trigger = controls.nth(index);
+  await trigger.scrollIntoViewIfNeeded();
+  const offset = await page.evaluate(() => scrollY);
+  await trigger.click();
+  const viewer = page.locator(".viewer");
+  await viewer.locator("img").evaluate((el) => el.decode());
+  const rect = await viewer.boundingBox();
+  assert.equal(rect.width, width);
+  await viewer.screenshot({ path: `tmp/ui/zoom-${width}.png` });
+  await viewer.getByRole("button", { name: "Agrandir la photo" }).click();
+  assert(
+    await viewer
+      .locator(".media.zoom")
+      .evaluate((el) => el.scrollWidth > el.clientWidth && el.scrollLeft > 0),
+  );
+  await viewer.getByRole("button", { name: "Réduire la photo" }).click();
+  if (items[index + 1]?.type === "image") {
+    await page.keyboard.press("ArrowRight");
+    await viewer
+      .getByText(`${index + 2} / ${items.length}`, { exact: true })
+      .waitFor();
+  }
+  await page.keyboard.press("Escape");
+  await viewer.waitFor({ state: "detached" });
+  await page.waitForFunction((y) => Math.abs(scrollY - y) < 2, offset);
+  assert(await trigger.evaluate((el) => el === document.activeElement));
+}
+
 async function verifyTradition(page, width) {
   const entry = page.locator("emac-tradition button.tradition-entry").first();
   const name = (await entry.innerText()).trim();
@@ -281,10 +357,13 @@ async function verify(width) {
   await page.locator(".modal.show .modal-content").waitFor();
   await page.locator(".modal-backdrop.show").waitFor();
   await page.keyboard.press("Escape");
+  await page.locator(".modal").waitFor({ state: "hidden" });
+  await verifyListReturn(page);
 
   for (const promotion of promotions.filter((p) => p.gallery)) {
     const path = origin + "/promotions/" + promotion.id + "/";
     await page.goto(path);
+    await verifyPromotionInfo(page);
     if (promotion.song?.music) await verifyMiniPlayer(page);
     if (promotion.album) {
       const cover = await page
@@ -299,6 +378,7 @@ async function verify(width) {
     await verifyMenuStyle(page);
     await page.locator(".dark-light-btn button").first().click();
     await page.locator("body.dark").waitFor();
+    await verifyPromotionInfo(page);
     if (promotion.song?.music) await verifyMiniPlayer(page);
     await verifyMenuStyle(page);
     await page.locator(".dark-light-btn button").first().click();
@@ -362,6 +442,7 @@ async function verify(width) {
         .count(),
       await controls.count(),
     );
+    await verifyViewer(page, controls, promotion.gallery.gallery, width);
   }
   await page.goto(origin + "/");
   await verifyMenuStyle(page);

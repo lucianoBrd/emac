@@ -1,3 +1,11 @@
+.main-menu a[aria-current="page"],
+.main-menu .current-section {
+  text-decoration: underline !important;
+  text-decoration-color: #dabc4b !important;
+  text-underline-offset: 0.4em;
+  text-decoration-thickness: 2px !important;
+}
+
 .mega-menu-container {
   // Keep the theme's hover rules in sync with the disclosure button.
   display: none !important;

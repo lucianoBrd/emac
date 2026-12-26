@@ -8,26 +8,25 @@
           <div class="main-title">
             <h1 class="h2" [innerHTML]="info.title"></h1>
             @if (info.subTitle) {
-            <h6 class="mt-2">
-              <span>{{wordings.of}}</span>
-            </h6>
-            <h5 [innerHTML]="info.subTitle"></h5>
+            <p class="school-name" [innerHTML]="info.subTitle"></p>
             }
           </div>
 
           <div class="format">
             <div class="format-sub-text" ngbAccordion [closeOthers]="true">
-              <div ngbAccordionItem [collapsed]="true" [destroyOnHide]="false">
+              <div
+                ngbAccordionItem
+                #details="ngbAccordionItem"
+                [collapsed]="true"
+                [destroyOnHide]="false"
+              >
                 <div ngbAccordionHeader>
                   @for (d of info.description.slice(0, 2); track $index) {
                   <div class="dark about-para text-start" [innerHTML]="d"></div>
                   } @if (info.description.length > 2) {
-                  <button
-                    class="btn btn-default primary-btn"
-                    ngbAccordionButton
-                  >
-                    <div class="fa fa-angle-right rotate"></div>
-                    {{wordings.learn_more}}
+                  <button class="btn btn-emac" ngbAccordionButton>
+                    <i class="fa fa-angle-right rotate" aria-hidden="true"></i>
+                    {{details.collapsed ? wordings.learn_more : 'Réduire'}}
                   </button>
                   }
                 </div>

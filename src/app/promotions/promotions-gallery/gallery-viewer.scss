@@ -1,0 +1,65 @@
+@use "../../../../public/assets/scss/theme/variable" as *;
+.viewer {
+  grid-template-columns: minmax(0, 1fr);
+  background: #101a30;
+  color: $white;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+}
+.toolbar,
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem clamp(0.75rem, 4vw, 3rem);
+  span {
+    flex: 1;
+  }
+}
+.toolbar {
+  color: $secondary;
+  font-variant-numeric: tabular-nums;
+}
+.caption {
+  text-align: center;
+  background: $dark;
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  span {
+    overflow-wrap: anywhere;
+    max-height: 20dvh;
+    overflow: auto;
+  }
+}
+button {
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  color: $white;
+  background: rgba($white, 0.12);
+  &:hover,
+  &:focus-visible {
+    color: $dark;
+    background: $secondary;
+  }
+}
+.media {
+  overflow: auto;
+  overscroll-behavior: contain;
+  img,
+  video,
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border: 0;
+  }
+  &.zoom img {
+    transition: none;
+    width: 200%;
+    height: 200%;
+    max-width: none;
+  }
+}

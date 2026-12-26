@@ -17,7 +17,7 @@ export class PromotionDB {
     endDate: new Date(`${record.endDate}T12:00:00`),
     info: {
       ...record.info,
-      subTitle: "<span>L'</span>" + school.infoTitle,
+      subTitle: school.infoTitle,
     },
   }));
 }

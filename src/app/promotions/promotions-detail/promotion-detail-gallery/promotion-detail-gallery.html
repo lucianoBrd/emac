@@ -15,74 +15,27 @@
         <owl-carousel-o [options]="galleryCarouselOptions">
           @for (g of gallery.gallery.slice(0, 5); track $index) {
           <ng-template carouselSlide class="item">
-            <div class="img-container" [style.max-height]="'300px'">
+            <button
+              class="preview"
+              type="button"
+              (click)="viewer.open(gallery.gallery,$index)"
+              [attr.aria-label]="'Ouvrir '+(g.type===galleryType.image?'la photo ':'la vidéo ')+(g.description || ($index+1))"
+            >
               <img
                 loading="lazy"
                 decoding="async"
                 [src]="g.thumb || g.image"
-                [alt]="g.description || ''"
-                class="img-fluid"
+                alt=""
               />
-              <div class="blog-info set-abs bottom-0">
-                @if (g.description) {
-                <p class="borders-before">
-                  <span>{{ g.description }}</span>
-                </p>
-                } @if (g.type === galleryType.video || g.type ===
-                galleryType.youtube) {
-                <div class="social-list">
-                  <ul>
-                    <li>
-                      <button
-                        type="button"
-                        class="border-0 p-0"
-                        [attr.aria-label]="'Lire la vidéo ' + (g.description || ($index + 1))"
-                        (click)="openVideo(content, g)"
-                      >
-                        <span class="center-content">
-                          <i
-                            class="fa fa-play center-content"
-                            aria-hidden="true"
-                          ></i>
-                        </span>
-                      </button>
-                      <ng-template #content let-modal>
-                        <div class="modal-body video-modal">
-                          <button
-                            type="button"
-                            class="close"
-                            [aria-label]="wordings.close"
-                            (click)="modal.dismiss('Cross click')"
-                          >
-                            <span aria-hidden="true">&times;</span>
-                          </button>
-                          @if (g.type === galleryType.youtube) {
-                          <iframe
-                            class="mfp-iframe"
-                            frameborder="0"
-                            allowfullscreen=""
-                            allow="autoplay"
-                            [title]="g.description || 'Vidéo YouTube'"
-                            [src]="youtubeSrc"
-                          ></iframe>
-                          } @else {
-                          <video
-                            class="w-100"
-                            controls
-                            autoplay
-                            playsinline
-                            [src]="g.image"
-                            [attr.aria-label]="g.description || 'Vidéo de la promotion'"
-                          ></video>
-                          }
-                        </div>
-                      </ng-template>
-                    </li>
-                  </ul>
-                </div>
-                }
-              </div>
-            </div>
+              @if(g.description || g.type!==galleryType.image){
+              <span
+                >@if(g.type!==galleryType.image){<i
+                  class="fa fa-play me-2"
+                  aria-hidden="true"
+                ></i
+                >}{{g.description || 'Vidéo'}}</span
+              >}
+            </button>
           </ng-template>
           }
         </owl-carousel-o>
@@ -103,10 +56,12 @@
     <div class="text-center mt-4">
       <a
         [routerLink]="['/promotions/' + gallery.id + '/gallery']"
-        class="btn btn-default primary-btn m-0-auto"
-        >{{wordings.see_all}}</a
+        [state]="{fromPromotion:gallery.id}"
+        class="btn btn-emac"
+        >Voir la galerie ({{gallery.gallery.length}})</a
       >
     </div>
   </div>
+  <app-gallery-viewer #viewer />
 </section>
 <!--blog section end-->

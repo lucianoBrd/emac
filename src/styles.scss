@@ -2,6 +2,20 @@
 
 @use "../public/assets/scss/app.scss";
 
+body:has(.now-playing) app-copyright .copyright.event {
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+
+.gallery-window .modal-dialog {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  .modal-content {
+    border: 0;
+    border-radius: 0;
+  }
+}
+
 // Semantic page titles retain the existing h2 theme styles in every layout.
 h1.h2 {
   @extend h2;

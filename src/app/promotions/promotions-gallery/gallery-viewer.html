@@ -1,0 +1,71 @@
+<ng-template #viewer let-modal>
+  @let item=items[index()];
+  <div
+    class="viewer"
+    dir="ltr"
+    (touchstart)="touchStart($event)"
+    (touchend)="swipe($event)"
+  >
+    <div class="toolbar">
+      <span aria-live="polite">{{index()+1}} / {{items.length}}</span>
+      @if(item.type===types.image){
+      <button
+        type="button"
+        [attr.aria-label]="zoomed()?'Réduire la photo':'Agrandir la photo'"
+        (click)="toggleZoom(frame)"
+      >
+        <i
+          aria-hidden="true"
+          class="fa"
+          [class.fa-search-plus]="!zoomed()"
+          [class.fa-search-minus]="zoomed()"
+        ></i>
+      </button>
+      }
+      <button
+        type="button"
+        aria-label="Fermer la galerie"
+        ngbAutofocus
+        (click)="modal.close()"
+      >
+        <i class="fa fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div #frame class="media" [class.zoom]="zoomed()">
+      @switch(item.type){ @case(types.youtube){<iframe
+        [src]="youtubeSrc"
+        [title]="item.description || 'Vidéo YouTube'"
+        allowfullscreen
+        allow="autoplay"
+      ></iframe
+      >} @case(types.video){<video
+        controls
+        playsinline
+        autoplay
+        [src]="item.image"
+        [poster]="item.thumb || ''"
+        [attr.aria-label]="item.description || 'Vidéo de la promotion'"
+      ></video
+      >} @default {<img [src]="item.image" [alt]="item.description || ''" />} }
+    </div>
+    <div class="caption">
+      @if(items.length>1){<button
+        type="button"
+        aria-label="Média précédent"
+        (click)="show(index()-1)"
+      >
+        <i aria-hidden="true" class="fa fa-chevron-left"></i></button
+      >}
+      <span id="media-caption" dir="auto" aria-live="polite"
+        >{{item.description || (item.type===types.image?'Photo':'Vidéo')}}</span
+      >
+      @if(items.length>1){<button
+        type="button"
+        aria-label="Média suivant"
+        (click)="show(index()+1)"
+      >
+        <i aria-hidden="true" class="fa fa-chevron-right"></i></button
+      >}
+    </div>
+  </div>
+</ng-template>

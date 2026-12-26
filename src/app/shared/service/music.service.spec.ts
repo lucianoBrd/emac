@@ -48,6 +48,18 @@ describe("MusicService", () => {
     expect(music.currentTrack()?.name).toBe("B");
   });
 
+  it("displays the elapsed time and resets the duration on track changes", () => {
+    music.selectAlbum(album);
+    spyOnProperty(audio, "duration").and.returnValue(150);
+    audio.dispatchEvent(new Event("durationchange"));
+    expect(music.time()).toBe("0:00 / 2:30");
+    music.handleSeek(50);
+    expect(music.time()).toBe("1:15 / 2:30");
+    music.handleNext();
+    expect(music.progress()).toBe(0);
+    expect(music.offlineReady()).toBeFalse();
+  });
+
   it("clears the load error when another track starts", () => {
     music.selectAlbum(album);
     audio.dispatchEvent(new Event("error"));

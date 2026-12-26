@@ -42,6 +42,7 @@ export class PromotionsList {
       queryParams: { q: search.trim() ? search : null },
       queryParamsHandling: "merge",
       replaceUrl: true,
+      scroll: "manual",
     });
   }
 }

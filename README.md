@@ -14,6 +14,17 @@ saisir `n° 2025` pour cibler le numéro et `2025` pour l’année.
 Le lien de la page conserve la recherche,
 par exemple [la recherche « general »](https://st-cyr-emac.org/promotions/?q=general).
 
+Cliquer sur une carte pour ouvrir la fiche. **Retour aux résultats** permet
+de retrouver la recherche et la position dans la liste. Le bouton de partage
+en bas de fiche ouvre le menu de partage de l’appareil ou propose de copier
+le lien de la fiche.
+
+Dans la galerie, passer d’un média à l’autre par balayage ou avec les flèches
+du clavier. La loupe agrandit la photo et la touche Échap ferme la visionneuse.
+Pendant la lecture d’un chant, un raccourci permet de retrouver le lecteur
+en changeant de page. La mention **Disponible hors connexion** apparaît dans
+le lecteur quand le fichier audio complet est en cache.
+
 ## Gestion des promotions avec Pages CMS
 
 Les responsables gèrent les promotions depuis [Pages CMS](https://app.pagescms.org),

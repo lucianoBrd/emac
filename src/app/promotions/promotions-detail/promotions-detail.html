@@ -38,11 +38,42 @@
         <strong>{{promotion.title}}</strong>
       </div>
     </div>
-    <a routerLink="/promotions" class="btn">
-      <i class="fa fa-arrow-left" aria-hidden="true"></i>
-      Toutes les promotions
-    </a>
+    <div class="actions">
+      @if (listQuery() !== undefined) {
+      <button class="btn" type="button" (click)="location.back()">
+        <i class="fa fa-arrow-left" aria-hidden="true"></i>
+        {{listQuery() ? 'Retour aux résultats' : 'Toutes les promotions'}}
+      </button>
+      } @else {
+      <a routerLink="/promotions" class="btn">
+        <i class="fa fa-arrow-left" aria-hidden="true"></i>
+        Toutes les promotions
+      </a>
+      }
+      <button
+        class="share"
+        type="button"
+        aria-label="Partager la fiche"
+        title="Partager la fiche"
+        (click)="share()"
+      >
+        <i class="fa fa-share-alt" aria-hidden="true"></i>
+      </button>
+      <span role="status">{{shareMessage()}}</span>
+    </div>
   </div>
+  @if(manualLink()){
+  <label class="d-block text-center pb-3"
+    >Lien à copier
+    <input
+      class="form-control mx-auto w-75"
+      readonly
+      [value]="manualLink()"
+      #link
+      (focus)="link.select()"
+    />
+  </label>
+  }
 </nav>
 }
 <app-copyright copyrightClass="dark position-relative"></app-copyright>
