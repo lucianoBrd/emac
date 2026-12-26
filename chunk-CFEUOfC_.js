@@ -1,0 +1,1 @@
+import{$t as lm,c as xn,cn as pw}from"./main-BT46ICJY.js";var c=(()=>{class e{static{this.ɵfac=function(t){return new(t||e)}}static{this.ɵcmp=pw({type:e,selectors:[[`app-promotions`]],decls:1,vars:0,template:function(t,p){t&1&&lm(0,`router-outlet`)},dependencies:[xn],encapsulation:2})}}return e})();export{c as Promotions};
