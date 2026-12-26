@@ -3,10 +3,10 @@ import { inject, Injectable } from "@angular/core";
 import { Meta, Title } from "@angular/platform-browser";
 
 import { ConfigDB } from "../data/config";
-import { EmacDB } from "../data/emac";
-import { PromotionDB } from "../data/promotion";
+import { promotionSummaries, school } from "../data/site-index";
+import site from "../data/site.json";
 
-const SITE_URL = "https://st-cyr-emac.org";
+const SITE_URL = site.origin;
 
 @Injectable({ providedIn: "root" })
 export class MetaService {
@@ -36,24 +36,24 @@ export class MetaService {
     this.metaService.updateTag({ name: "twitter:description", content });
   }
 
-  public setKeywords(value: string | undefined): void {
-    if (!value) return;
-    this.metaService.updateTag({
-      name: "keywords",
-      content: ConfigDB.data.keywords + "," + value,
-    });
+  private setKeywords(value: string): void {
+    if (value.trim()) {
+      this.metaService.updateTag({ name: "keywords", content: value.trim() });
+    } else {
+      this.metaService.removeTag('name="keywords"');
+    }
   }
 
   public updatePage(url: string): void {
     const path = url.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
     const match = path.match(/^\/promotions\/([^/]+)(\/gallery)?$/);
     const promotion =
-      match && PromotionDB.list.find((item) => item.id === match[1]);
+      match && promotionSummaries.find((item) => item.id === match[1]);
     const gallery = Boolean(match?.[2]);
     const indexable =
       path === "/" ||
       path === "/promotions" ||
-      Boolean(promotion && (!gallery || promotion.gallery?.gallery.length));
+      Boolean(promotion && (!gallery || promotion.hasGallery));
     const canonicalUrl = `${SITE_URL}${path === "/" ? "/" : path + "/"}`;
 
     this.document.head
@@ -75,21 +75,22 @@ export class MetaService {
 
     let title = ConfigDB.wordings.page_not_found.title;
     let description = ConfigDB.wordings.page_not_found.description;
-    let image = EmacDB.emac.header.logo;
+    let image = school.logo;
     if (path === "/") {
-      title = EmacDB.emac.title;
-      description = EmacDB.emac.description;
+      title = school.title;
+      description = school.description;
     } else if (path === "/promotions") {
       title = ConfigDB.wordings.promotion.list.title;
       description = ConfigDB.wordings.promotion.list.description
         .join(" ")
-        .replaceAll("{{numberOfPromotion}}", String(PromotionDB.list.length));
+        .replaceAll("{{numberOfPromotion}}", String(promotionSummaries.length));
     } else if (promotion) {
       title = `${gallery ? "Galerie de la promotion" : "Promotion"} ${promotion.title}`;
       description = gallery
-        ? promotion.gallery?.description ||
+        ? promotion.galleryDescription ||
           `Photographies et souvenirs de la promotion ${promotion.title} de l'EMAC.`
-        : `Découvrez la promotion ${promotion.title} (${promotion.startDate.getFullYear()}–${promotion.endDate.getFullYear()}) de l'École militaire des aspirants de Coëtquidan : histoire, traditions et souvenirs.`;
+        : promotion.seoDescription ||
+          `${promotion.title} (${promotion.startDate.getFullYear()}–${promotion.endDate.getFullYear()}) · École militaire des aspirants de Coëtquidan (EMAC).`;
       image = promotion.logo;
     } else if (path === "/maintenance") {
       title = ConfigDB.wordings.maintenance.title;
@@ -97,6 +98,28 @@ export class MetaService {
     }
     this.setTitle(title);
     this.setDescription(description);
+    this.setKeywords(
+      path === "/"
+        ? school.keywords
+        : path === "/promotions"
+          ? ConfigDB.wordings.promotion.list.keywords
+          : "",
+    );
+    this.document.getElementById("emac-schema")?.remove();
+    if (indexable) {
+      const crumbs = [{ name: "Accueil", item: SITE_URL + "/" }];
+      if (path !== "/") {
+        crumbs.push({ name: "Promotions", item: SITE_URL + "/promotions/" });
+      }
+      if (promotion) {
+        crumbs.push({
+          name: this.plainText(promotion.title),
+          item: `${SITE_URL}/promotions/${promotion.id}/`,
+        });
+        if (gallery) crumbs.push({ name: "Galerie", item: canonicalUrl });
+      }
+      this.setStructuredData(canonicalUrl, crumbs, gallery);
+    }
     this.metaService.updateTag({ property: "og:type", content: "website" });
     this.metaService.updateTag({ property: "og:site_name", content: "EMAC" });
     this.metaService.updateTag({ property: "og:locale", content: "fr_FR" });
@@ -113,5 +136,51 @@ export class MetaService {
       name: "twitter:image",
       content: new URL(image, SITE_URL).href,
     });
+  }
+
+  private setStructuredData(
+    url: string,
+    crumbs: { name: string; item: string }[],
+    gallery: boolean,
+  ): void {
+    const home = SITE_URL + "/";
+    const page = {
+      "@type": gallery
+        ? "ImageGallery"
+        : url === home + "promotions/"
+          ? "CollectionPage"
+          : "WebPage",
+      url,
+      name: this.titleService.getTitle(),
+      description: this.metaService.getTag('name="description"')?.content,
+      inLanguage: "fr-FR",
+      ...(url === home
+        ? {
+            about: {
+              "@type": "EducationalOrganization",
+              name: this.plainText(school.title),
+              alternateName: "EMAC",
+              logo: new URL(school.logo, home).href,
+            },
+          }
+        : {
+            breadcrumb: {
+              "@type": "BreadcrumbList",
+              itemListElement: crumbs.map((crumb, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                ...crumb,
+              })),
+            },
+          }),
+    };
+    const script = this.document.createElement("script");
+    script.id = "emac-schema";
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      ...page,
+    }).replaceAll("<", "\\u003c");
+    this.document.head.appendChild(script);
   }
 }

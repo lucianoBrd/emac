@@ -1,27 +1,26 @@
-import { DatePipe } from "@angular/common";
-import { Component, inject } from "@angular/core";
+import { Component } from "@angular/core";
 import { RouterLink } from "@angular/router";
 
 import { CarouselModule } from "ngx-owl-carousel-o";
 
+import { PromotionCard } from "../../shared/components/pages/promotion-card/promotion-card";
 import { ConfigDB } from "../../shared/data/config";
-import { Promotion } from "../../shared/models/promotion.interface";
-import { PromotionService } from "../../shared/service/promotion.service";
+import {
+  promotionSummaries,
+  PromotionSummary,
+} from "../../shared/data/site-index";
 
 @Component({
   selector: "emac-promotion",
-  imports: [CarouselModule, DatePipe, RouterLink],
+  imports: [CarouselModule, PromotionCard, RouterLink],
   templateUrl: "./emac-promotion.html",
   styleUrls: ["./emac-promotion.scss"],
 })
 export class EmacPromotion {
-  private promotionService: PromotionService = inject(PromotionService);
-
   public wordings = {
     promotion: ConfigDB.wordings.promotion,
-    general: ConfigDB.wordings.general,
   };
-  public promotions: Promotion[];
+  public promotions: PromotionSummary[];
   public numberOfPromotion: number;
   public promotionCarouselOptions = {
     items: 3,
@@ -49,7 +48,7 @@ export class EmacPromotion {
   };
 
   constructor() {
-    this.promotions = this.promotionService.getPromotions().slice(0, 4);
-    this.numberOfPromotion = this.promotionService.getLength();
+    this.promotions = promotionSummaries.slice(0, 4);
+    this.numberOfPromotion = promotionSummaries.length;
   }
 }

@@ -7,7 +7,6 @@ import { MusicPlayer } from "../music/music-player/music-player";
   selector: "app-song",
   imports: [MusicPlayer],
   templateUrl: "./song.html",
-  styleUrls: ["./song.scss"],
 })
 export class Song {
   @Input()

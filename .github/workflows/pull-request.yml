@@ -50,6 +50,8 @@ jobs:
         run: npm run test:content
       - name: Verify audio cache
         run: npm run test:audio
+      - name: Run Angular tests
+        run: npm test -- --watch=false --browsers=ChromeHeadless
       - name: Verify CMS publication automation
         run: npm run test:cms
       - name: Build
@@ -58,3 +60,5 @@ jobs:
         run: npm run test:seo
       - name: Verify PWA
         run: npm run test:pwa
+      - name: Verify production UI in Chrome
+        run: npm run test:ui

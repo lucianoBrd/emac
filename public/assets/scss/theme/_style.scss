@@ -1,3 +1,5 @@
+@use "variable" as *;
+
 // EMAC theme: shared components, navigation, galleries and audio player.
 /**************************
  1. general css start
@@ -41,6 +43,7 @@ h4,
 h5,
 h6,
 li,
+.theme-action,
 a {
   font-family: "Poppins", sans-serif;
   font-weight: 500;
@@ -106,8 +109,16 @@ p {
   line-height: 1.8;
 }
 
+.theme-action,
 a {
   font-size: calc(13px + (14 - 13) * ((100vw - 300px) / (1920 - 300)));
+}
+.theme-action {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+a {
   color: $secondary;
   text-decoration: none;
   &:hover {
@@ -658,6 +669,30 @@ section {
     }
   }
 }
+.btn.btn-emac {
+  padding: 0.75rem 1.65rem;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  background-color: #365f87;
+  color: $white;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $dark;
+    color: $white;
+  }
+}
+
+.pricing-slider .owl-stage {
+  display: flex;
+}
+
+.event.pricing .title.title3 .sub-title p {
+  margin: 0;
+  line-height: 1.5;
+}
+
 .btn-default {
   padding: 14px 35px;
   font-size: calc(13px + (16 - 13) * ((100vw - 300px) / (1920 - 300)));
@@ -1774,7 +1809,8 @@ body {
     ul {
       li {
         padding-right: 30px;
-        a {
+        a,
+        .theme-action {
           transition: 0.5s;
           color: $white;
           &.op-text {
@@ -1804,7 +1840,7 @@ body {
     z-index: 5;
     padding: 15px;
     &.dark {
-      background: $primary;
+      background: #365f87;
       ::selection {
         background-color: $secondary;
       }
@@ -2881,6 +2917,53 @@ video section end
  16. booking section start
 *************************/
 .booking {
+  .title.title3 .main-title {
+    h1.h2,
+    .school-name {
+      text-wrap: balance;
+      text-transform: none;
+      overflow-wrap: anywhere;
+    }
+    h1.h2 {
+      line-height: 1.25;
+      color: $dark;
+      span {
+        color: #365f87;
+      }
+    }
+    .school-name {
+      margin: 0.75rem auto 0;
+      line-height: 1.5;
+      font-size: 1rem;
+      // The CMS leaves the four initials outside the lowercase spans.
+      color: #87630b;
+      font-weight: 700;
+      span {
+        color: $dark;
+        font-weight: 400;
+      }
+      &::before {
+        content: "";
+        display: block;
+        background: $secondary;
+        width: 3rem;
+        height: 3px;
+        margin: 0 auto 0.75rem;
+      }
+    }
+    body.dark & {
+      h1.h2,
+      .school-name span {
+        color: $white5;
+      }
+      .school-name {
+        color: $secondary;
+      }
+      h1.h2 span {
+        color: $light;
+      }
+    }
+  }
   .btn-default {
     font-weight: 500;
     padding: 18px 45px;
@@ -3023,7 +3106,7 @@ video section end
       }
       .play-setting {
         margin-right: 15px;
-        a {
+        .theme-action {
           &:hover {
             color: $white;
             opacity: 0.7;
@@ -3664,7 +3747,6 @@ music css end
 
   a {
     font-size: calc(13px + (14 - 13) * ((100vw - 300px) / (1920 - 300)));
-    color: $secondary;
     &:hover {
       text-decoration: none;
       cursor: pointer;
@@ -3672,6 +3754,10 @@ music css end
     &:focus {
       outline: none;
     }
+  }
+  a,
+  :where(.main-menu > li) > button {
+    color: $secondary;
   }
   .center-text {
     > div {
@@ -3819,7 +3905,7 @@ agency css end
         li {
           padding: 0 5px;
           text-transform: uppercase;
-          a {
+          button {
             display: inline-block;
             background: linear-gradient(to top, $light, $dark);
             height: 28px;
@@ -3971,6 +4057,10 @@ contact css end
 30. schedule css start
 *************************/
 .schedule {
+  .title h2,
+  .title .sub-title p {
+    color: $dark;
+  }
   .event-container {
     padding-right: 60px;
     max-height: 750px;
@@ -3993,6 +4083,7 @@ contact css end
       display: flex;
       align-items: center;
       .monday-text {
+        color: $dark;
         font-weight: 600;
       }
     }
@@ -4027,6 +4118,9 @@ contact css end
       }
       .schedule-event {
         .names {
+          color: $dark;
+          border-inline-start: 3px solid $secondary;
+          padding-inline-start: 0.75rem;
           font-weight: 600;
           margin-bottom: 20px;
           text-transform: uppercase;
@@ -4036,10 +4130,11 @@ contact css end
           margin-bottom: 25px;
         }
         .schedule-description {
-          color: $gray8;
-          font-size: 150%;
+          color: $dark;
+          font-size: 125%;
+          line-height: 1.65;
           letter-spacing: 0;
-          margin-bottom: -4px;
+          margin: 0;
         }
       }
       .timing {
@@ -4565,7 +4660,7 @@ event css start
       .social {
         ul {
           li {
-            a {
+            button {
               i {
                 transition: all 0.4s;
                 &:hover {
@@ -4586,7 +4681,7 @@ event css start
       .social-list {
         ul {
           li {
-            a {
+            button {
               i {
                 background-color: unset;
                 height: 28px;
@@ -4647,145 +4742,176 @@ event css start
     }
   }
   .music-container {
-    margin-bottom: 50px;
-    .play-bg {
-      border-radius: 32px;
-      background-image: linear-gradient(90deg, $dark 0%, $light 100%);
-      height: 67px;
-      margin: 0 auto;
-      width: 276px;
-      position: relative;
-      z-index: 1;
-      .song-text-container {
-        border-radius: 32px;
-        background-image: linear-gradient(90deg, $dark 0%, $light 100%);
-        display: inline-block;
+    $control-size: 40px;
 
-        .center-img {
-          display: flex;
-          align-items: center;
-          height: 100%;
-          padding-left: 10px;
-          margin-right: 15px;
-          img {
-            max-height: 50px;
-            max-width: 50px;
-            height: 100%;
-          }
-        }
-        .song-text {
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          margin-right: 25px;
-          .song-head,
-          .song-sub-head {
-            font-family: "PT Sans", sans-serif;
-          }
-          .song-head {
-            font-size: calc(14px + (16 - 14) * (100vw - 330px) / (1920 - 330));
-            margin-bottom: 2px;
-          }
-          .song-sub-head {
-            font-size: 13px;
-            text-transform: none;
-            opacity: 0.3;
-          }
-        }
+    margin-bottom: 2rem;
+    position: relative;
+    isolation: isolate;
+
+    // Keep the two translucent bands within the available space on mobile.
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      margin-inline: auto;
+      width: min(100%, 62rem);
+      border-radius: 36px;
+      background: linear-gradient(
+        var(--player-direction, 90deg),
+        $dark,
+        $light
+      );
+      opacity: 0.2;
+      z-index: -1;
+    }
+    &::after {
+      width: min(100% - 1.5rem, 43rem);
+    }
+
+    .play-bg {
+      border-radius: 36px;
+      // Keep the text on dark blue and brighten the area under both controls.
+      background: linear-gradient(
+        var(--player-direction, 90deg),
+        $dark,
+        #416788 calc(100% - 2 * $control-size - 1rem),
+        $light calc(100% - $control-size)
+      );
+      box-shadow: 0 5px 16px rgba($dark, 0.18);
+      min-height: 67px;
+      width: min(100% - 1.5rem, 24rem);
+      margin: 0 auto;
+      padding: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .center-img img {
+      width: clamp(38px, 13vw, 50px);
+      aspect-ratio: 1;
+      padding: 5px;
+      background: $bg-light;
+      border-radius: 50%;
+      object-fit: contain;
+    }
+    .song-text {
+      flex: 1;
+      margin-inline-start: 0.75rem;
+      overflow-wrap: anywhere;
+      .song-head {
+        font-size: clamp(0.875rem, 4.2vw, 1rem);
+        margin: 0;
       }
-      .play-setting {
-        margin-right: 15px;
-        a {
-          &:hover {
-            color: $white;
-            opacity: 0.7;
-          }
-        }
+      .song-sub-head {
+        margin: 0.2rem 0 0;
+        font-size: 0.8125rem;
+        text-transform: none;
       }
-      &:before,
-      &:after {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 50%;
-        transform: translate(-50%, 0);
-        /* right: 210%; */
-        background-image: linear-gradient(90deg, $dark 0%, $light 100%);
+    }
+    .track-time {
+      display: block;
+      color: $white;
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .meter {
+      display: block;
+      margin-top: 0.2rem;
+      height: 4px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: rgba($white, 0.3);
+      span {
+        display: block;
         height: 100%;
-        width: 180%;
-        z-index: -1;
-        opacity: 0.2;
-        border-radius: 36px;
+        background: $secondary;
       }
-      &:after {
-        width: 260%;
+    }
+    .center-img.playing img {
+      animation: player-pulse 2s ease-in-out infinite;
+    }
+    @keyframes player-pulse {
+      50% {
+        box-shadow: 0 0 0 4px rgba($secondary, 0.55);
+      }
+    }
+    .play-setting button {
+      color: $dark;
+      width: $control-size;
+      height: $control-size;
+      border-radius: 50%;
+      font-size: 1rem;
+      &:hover:not(:disabled) {
+        background: rgba($white, 0.15);
       }
     }
   }
   &.artist {
-    .album-artist,
-    .cd-animation {
-      max-width: 426px;
-    }
     .album-artist {
-      &:hover {
+      max-width: 410px;
+      position: relative;
+      margin-bottom: min(30vw, 150px);
+      width: 100%;
+      box-shadow: 0 10px 32px rgba($dark, 0.4);
+      border-radius: 15px;
+
+      &:is(:hover, :focus-within) {
         .overlay-img {
-          transition: 0.2s;
-          filter: unset;
+          filter: none;
         }
         .cds {
-          filter: unset;
           opacity: 1;
           .cd-animation {
             animation: movebounce 20s linear infinite;
-            transition: all 0.3s ease;
           }
         }
       }
-      position: relative;
-      display: inline-block;
-      margin-bottom: 150px;
-      width: 100%;
       .overlay-img {
+        display: block;
+        width: 100%;
+        border-radius: 15px 15px 0 0;
         z-index: 2;
-        transition: 0.7s;
+        transition: filter 0.4s;
         filter: grayscale(100%);
-        box-shadow: 2.5px 4.33px 76px 0 $black;
       }
       .singers {
-        padding: 45px;
+        position: relative;
+        z-index: 2;
+        padding: 1.25rem;
+        background: $dark;
+        border-top: 3px solid $secondary;
+        border-radius: 0 0 15px 15px;
         .name {
+          margin: 0;
+          color: $white;
           text-transform: uppercase;
         }
         .musician {
-          font-weight: 300;
+          margin: 0.35rem 0 0;
+          color: $light;
+          text-transform: none;
         }
-      }
-      .set-z-index {
-        z-index: 2;
+        .btn-emac {
+          margin-top: 1rem;
+          color: $dark;
+          background: $secondary;
+          &:hover,
+          &:focus-visible {
+            background: $white;
+          }
+        }
       }
       .cds {
-        transition: all 0.3s ease;
-        filter: grayscale(100%);
+        width: 95%;
+        transition: opacity 0.3s;
         z-index: 1;
-        opacity: 0.2;
-        top: 75%;
+        opacity: 0.25;
+        bottom: 0;
         left: 50%;
-        transform: translate(-50%, -25%);
-        .cd-animation {
-          transition: all 0.3s ease;
-          //height: 40vh;
-        }
-        .elipse {
-          display: inline;
-          width: auto;
-          top: 50%;
-          transform: translate(80%, -50%);
-          //height: 6vh;
-        }
+        transform: translate(-50%, 35%);
         img {
-          display: inline;
-          width: auto;
+          width: 100%;
         }
       }
     }
@@ -4803,6 +4929,39 @@ event css start
       .dummy-text {
         font-weight: 400;
       }
+    }
+  }
+}
+
+app-modal-heading + .modal-body {
+  color: $dark;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  overflow-wrap: anywhere;
+  p,
+  li,
+  h5,
+  a {
+    color: inherit;
+    line-height: 1.65;
+    font-size: 1rem;
+  }
+  h5 {
+    margin: 0.75rem 0;
+    text-transform: none;
+    font-weight: 600;
+  }
+  a {
+    text-decoration: underline;
+  }
+  .btn {
+    margin-top: 1.25rem;
+    padding: 0.65rem 2rem;
+    background: $dark;
+    &:hover,
+    &:focus-visible {
+      background: $white;
+      color: $dark !important;
+      border-color: $dark;
     }
   }
 }
@@ -5000,7 +5159,7 @@ event css start
           &:last-child {
             margin-right: 0;
           }
-          a {
+          button {
             i {
               display: flex;
               height: 30px;
@@ -5355,21 +5514,27 @@ breadcrumb type css start
     > div {
       width: 30%;
       ul {
+        --breadcrumb-gap: 15px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 6px var(--breadcrumb-gap);
         li {
+          display: flex;
+          align-items: center;
+          gap: var(--breadcrumb-gap);
+          color: $dark;
           line-height: normal;
-          display: inline;
-          margin-right: 15px;
-          position: relative;
-          a {
-            i {
-              margin-right: 15px;
-            }
-            &:hover {
-              color: $black;
-            }
+          overflow-wrap: anywhere;
+          a,
+          button,
+          span {
+            color: inherit;
+            font-size: inherit;
           }
-          &:last-child {
-            margin-right: 0;
+          :is(a, button):hover {
+            color: $black;
+            text-decoration: underline;
           }
         }
       }
@@ -5398,11 +5563,7 @@ breadcrumb type css start
     .breadcrumb-contain {
       ul {
         li {
-          a {
-            font-size: calc(
-              14px + (20 - 14) * ((100vw - 300px) / (1920 - 300))
-            );
-          }
+          font-size: calc(14px + (20 - 14) * ((100vw - 300px) / (1920 - 300)));
         }
       }
       .breadcrumb-txt {
@@ -5455,11 +5616,7 @@ breadcrumb type css start
       }
       ul {
         li {
-          a {
-            font-size: calc(
-              14px + (16 - 14) * ((100vw - 300px) / (1920 - 300))
-            );
-          }
+          font-size: calc(14px + (16 - 14) * ((100vw - 300px) / (1920 - 300)));
         }
       }
     }
@@ -5497,171 +5654,6 @@ error css start
 /*************************
 error css end
 ************************/
-@keyframes rocket-movement {
-  100% {
-    transform: translate(120px, -60px);
-  }
-}
-@keyframes spin-earth {
-  100% {
-    transform: rotate(-360deg);
-    transition: transform 20s;
-  }
-}
-@keyframes move-astronaut {
-  100% {
-    transform: translate(-10px, -10px);
-  }
-}
-@keyframes rotate-astronaut {
-  100% {
-    transform: rotate(-720deg);
-  }
-}
-@keyframes glow-star {
-  40% {
-    opacity: 0.3;
-  }
-  90%,
-  100% {
-    opacity: 1;
-    transform: scale(1.2);
-    border-radius: 999999px;
-  }
-}
-.bg-purple {
-  background: linear-gradient($light, $dark);
-  height: 100vh;
-  overflow: hidden;
-}
-.section-404 {
-  .btn-default {
-    &:hover {
-      box-shadow: 0 20px 20px rgba(0, 0, 0, 0.1);
-    }
-  }
-  .text-404 {
-    font-size: 15px;
-    letter-spacing: 1px;
-    margin: 10px 50px;
-    font-weight: 300;
-  }
-  .central-body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    flex-direction: column;
-  }
-  .sub-text {
-    margin-top: 50px;
-    margin-bottom: 10px;
-  }
-
-  .objects img {
-    z-index: 90;
-    pointer-events: none;
-  }
-
-  .object_rocket {
-    z-index: 95;
-    position: absolute;
-    transform: translateX(-50px);
-    top: 75%;
-    pointer-events: none;
-    height: 150px;
-    animation: rocket-movement 20s linear infinite both running;
-  }
-
-  .object_earth {
-    position: absolute;
-    top: 20%;
-    left: 15%;
-    z-index: 90;
-    width: 100px;
-  }
-
-  .object_moon {
-    position: absolute;
-    top: 12%;
-    left: 25%;
-    width: 80px;
-  }
-
-  .object_astronaut {
-    height: 170px;
-    animation: rotate-astronaut 200s infinite linear both alternate;
-  }
-
-  .box_astronaut {
-    z-index: 110 !important;
-    position: absolute;
-    top: 60%;
-    right: 16%;
-    will-change: transform;
-    animation: move-astronaut 5s infinite linear both alternate;
-  }
-
-  .image-404 {
-    position: relative;
-    z-index: 100;
-    pointer-events: none;
-  }
-
-  .stars {
-    background-repeat: repeat;
-    background-size: contain;
-    background-position: left top;
-    height: 100vh;
-  }
-
-  .text-inner {
-    font-size: calc(100px + (250 - 100) * ((100vw - 300px) / (1920 - 300)));
-    font-weight: 700;
-    margin-top: -52px;
-    line-height: 1;
-  }
-
-  .glowing_stars .star {
-    position: absolute;
-    border-radius: 100%;
-    background-color: $white;
-    width: 3px;
-    height: 3px;
-    opacity: 0.3;
-    will-change: opacity;
-  }
-
-  .glowing_stars .star:nth-child(1) {
-    top: 80%;
-    left: 25%;
-    animation: glow-star 2s infinite ease-in-out alternate 1s;
-  }
-
-  .glowing_stars .star:nth-child(2) {
-    top: 20%;
-    left: 40%;
-    animation: glow-star 2s infinite ease-in-out alternate 3s;
-  }
-
-  .glowing_stars .star:nth-child(3) {
-    top: 25%;
-    left: 25%;
-    animation: glow-star 2s infinite ease-in-out alternate 5s;
-  }
-
-  .glowing_stars .star:nth-child(4) {
-    top: 75%;
-    left: 80%;
-    animation: glow-star 2s infinite ease-in-out alternate 7s;
-  }
-
-  .glowing_stars .star:nth-child(5) {
-    top: 90%;
-    left: 50%;
-    animation: glow-star 2s infinite ease-in-out alternate 9s;
-  }
-}
 .coming-soon {
   min-height: 100vh;
   &.coming-soon-2 {
@@ -5892,8 +5884,11 @@ error css end
           left: 50%;
           display: flex;
           transform: translate(-50%, -50%);
-          color: $primary;
-          font-size: 22px;
+          color: $white;
+          background: rgba($dark, 0.9);
+          border: 2px solid $secondary;
+          border-radius: 50%;
+          font-size: 18px;
           width: 50px;
           height: 50px;
           align-items: center;
@@ -5924,7 +5919,7 @@ error css end
       &:hover {
         img,
         video {
-          transform: scale(1.2) rotate(2deg);
+          transform: scale(1.04);
           transition: all 0.4s ease;
         }
         .overlay-background {
@@ -5984,7 +5979,8 @@ error css end
       line-height: 100px;
     }
     .head-sub-text {
-      color: $gray;
+      color: $dark;
+      margin: 0;
     }
   }
 
@@ -6835,7 +6831,7 @@ error css end
     .jp-type-playlist {
       .jp-gui {
         .gradient-block {
-          background-image: linear-gradient(rgba($light, 0.92) 0%, $dark 100%);
+          background-image: linear-gradient(#365f87, $dark);
           position: relative;
           overflow: hidden;
           height: 30vh;
@@ -6866,18 +6862,19 @@ error css end
           }
           .now-play {
             font-size: calc(13px + (16 - 13) * (100vw - 330px) / (1920 - 330));
-            padding-top: 30px;
-            opacity: 0.8;
+            padding: 30px 3.5rem 0;
+            opacity: 1;
           }
         }
         .girls {
           border-radius: 100%;
+          width: 172px;
+          aspect-ratio: 1;
+          object-fit: contain;
           padding: 20px;
           background-color: $white;
           transform: translate(0, -50%);
           box-shadow: 0 6px 30px 1px rgba(37, 67, 138, 0.18);
-          max-height: 172px;
-          max-width: 172px;
         }
         .author-text {
           z-index: 3;
@@ -6928,7 +6925,9 @@ error css end
         margin-top: 20px;
       }
       .jp-time-holder {
-        margin-top: 35px;
+        margin-top: 1.25rem;
+        font-variant-numeric: tabular-nums;
+        color: $dark;
         text-align: center;
       }
     }
@@ -6937,11 +6936,11 @@ error css end
         padding: 20px;
         button,
         a {
-          height: 30px;
-          width: 30px;
+          height: 44px;
+          width: 44px;
           color: $white;
           border-radius: 100%;
-          background-color: #8080804f;
+          background-color: #365f87;
           &.jp-link {
             display: flex;
             align-items: center;
@@ -6952,7 +6951,7 @@ error css end
           &.jp-link {
             height: 50px;
             width: 50px;
-            background-image: linear-gradient($light 0%, $dark 100%);
+            background-image: linear-gradient(#365f87, $dark);
             background-color: white;
             box-shadow: 0 3px 15px 3px rgba(46, 97, 220, 0.25);
           }
@@ -7012,7 +7011,8 @@ header {
   width: 100%;
   &.nav-lg {
     padding: 2rem 1rem;
-    nav ul li a {
+    nav ul li a,
+    nav ul li button {
       font-size: 15px;
     }
   }
@@ -7024,13 +7024,15 @@ header {
       justify-content: space-between;
       ul.main-menu {
         > li {
-          > a {
+          > a,
+          > button {
             color: $black;
             padding-top: 30px;
             padding-bottom: 30px;
           }
           &:hover {
-            > a {
+            > a,
+            > button {
               color: #676767;
             }
           }
@@ -7171,7 +7173,11 @@ header {
         position: relative;
         display: inline-block;
         text-align: center;
-        a {
+        button {
+          background: transparent;
+        }
+        a,
+        button {
           margin: 0;
           border: 0;
           line-height: 1;
@@ -7184,7 +7190,8 @@ header {
           font-weight: 500;
           letter-spacing: 0;
         }
-        > a {
+        > a,
+        > button {
           color: white;
           &.ecommerce {
             color: $secondary;
@@ -7247,7 +7254,8 @@ header {
           text-align: left;
           transition: all 0.4s ease-in-out;
           position: relative;
-          a {
+          a,
+          button {
             margin: 0;
             border: 0;
             text-transform: capitalize;
@@ -7267,7 +7275,8 @@ header {
           &:hover,
           &:focus,
           &:active {
-            > a {
+            > a,
+            > button {
               color: $gray15;
               transform: translateX(2%);
             }
@@ -7316,7 +7325,8 @@ header {
     nav {
       ul {
         li {
-          a:hover {
+          a:hover,
+          button:hover {
             color: #262626;
           }
         }
@@ -8038,26 +8048,17 @@ header {
     .side-player {
       min-height: 100%;
     }
-    .jp-progress {
-      left: 166px;
-      width: 100%;
-    }
   }
   .jp-progress {
-    top: 32px;
+    position: relative;
     height: 6px;
+    background-color: rgba(128, 128, 128, 0.23);
     .jp-seek-bar {
-      width: 0%;
       background-color: $secondary;
-      position: relative;
       display: block;
-      height: 6px;
+      height: 100%;
     }
   }
-}
-.jp-progress {
-  overflow: hidden;
-  background-color: rgba(128, 128, 128, 0.23);
 }
 
 .ng5-slider {
@@ -8174,7 +8175,7 @@ header {
   }
   .accordion-button {
     border-radius: 50px !important;
-    &:not(.primary-btn) {
+    &.btn-default:not(.primary-btn) {
       &:not(:hover) {
         background-color: unset !important;
       }
@@ -8295,11 +8296,9 @@ $ease--out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
         color: #949494;
         font-weight: 700;
       }
-      a {
-        padding: 0;
-      }
       display: flex;
       padding: 10px 12px;
+      justify-content: center;
       border-bottom: 1px solid #dadada;
       &:last-child {
         border-bottom: 0;

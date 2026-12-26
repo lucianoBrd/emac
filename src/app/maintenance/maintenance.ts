@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 
 import { ConfigDB } from "../shared/data/config";
-import { EmacDB } from "../shared/data/emac";
+import { school } from "../shared/data/site-index";
 import { Social } from "../shared/models/shared/social.interface";
 
 @Component({
@@ -15,5 +15,5 @@ export class Maintenance {
     maintenance: ConfigDB.wordings.maintenance,
     app_name: ConfigDB.data.app_name,
   };
-  public social: Social = EmacDB.emac.social;
+  public social: Social = school.social;
 }

@@ -9,6 +9,7 @@
       "resources": {
         "files": [
           "/index.html",
+          "/index.csr.html",
           "/*.js",
           "/*.css",
           "/manifest.webmanifest",
@@ -22,6 +23,8 @@
       "updateMode": "lazy",
       "resources": {
         "files": [
+          "/media/*.woff2",
+          "/media/*.woff",
           "/assets/**/*.svg",
           "/assets/**/*.png",
           "/assets/**/*.PNG",

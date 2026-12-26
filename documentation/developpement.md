@@ -2,7 +2,7 @@
 
 [Retour au README](../README.md)
 
-Le projet utilise Angular 21, TypeScript et SCSS. Les versions des dépendances
+Le projet utilise Angular 22, TypeScript 6 et SCSS. Les versions des dépendances
 sont définies dans [package.json](../package.json) et verrouillées dans
 [package-lock.json](../package-lock.json).
 
@@ -19,6 +19,11 @@ Pour installer et lancer le projet, suivre le [README](../README.md#lancer-le-pr
 | `npm run content:generate` | Valider et générer manuellement les données de contenu.                    |
 | `npm run build`            | Générer les données, compiler en production et finaliser le site statique. |
 | `npm run generate-mpa`     | Régénérer les fichiers SEO après une compilation.                          |
+
+L’application utilise les signaux Angular sans Zone.js en production. Zone.js reste
+chargé dans les tests Karma. Les composants qui reçoivent des données de façon
+asynchrone doivent signaler les changements, par exemple avec un signal ou le pipe
+`async`.
 
 La compilation de production écrit le site dans `dist/emac/browser`.
 Le serveur de développement n'active pas le service worker ; consulter le
@@ -71,9 +76,11 @@ Les commandes de tests, de format et de lint sont regroupées dans le
 
 ## Tests Angular et end-to-end
 
-`npm test` lance le runner Karma configuré dans `angular.json`. Le dépôt ne
-contient actuellement aucun fichier de test Angular `*.spec.ts` ; les tests
-existants sont ceux listés dans le guide de contribution.
+`npm test` lance les tests Angular avec Karma. Ils couvrent notamment la
+recherche, le calcul de la promotion actuelle, la navigation au clavier et
+les commandes du lecteur audio.
+Pour les exécuter une fois dans Chrome sans interface, utiliser
+`npm test -- --watch=false --browsers=ChromeHeadless`.
 
 Aucun outil end-to-end n'est configuré dans le projet.
 
@@ -84,5 +91,6 @@ Aucun outil end-to-end n'est configuré dans le projet.
   champ ou le média indiqué dans le message d'erreur.
 - Si le port 4200 est occupé, choisir un autre port avec
   `npm start -- --port 4300`.
-- En cas d'erreur SCSS, vérifier les imports et les fichiers du thème dans
-  `public/assets/scss` ainsi que l'installation des dépendances.
+- En cas d'erreur SCSS, vérifier les modules `@use` du
+  [thème](personnalisation.md) dans `public/assets/scss` ainsi que l'installation
+  des dépendances.

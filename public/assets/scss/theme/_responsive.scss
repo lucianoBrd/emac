@@ -1,3 +1,5 @@
+@use "variable" as *;
+
 /**=====================
      63. Responsive CSS Start
   ==========================**/
@@ -100,31 +102,6 @@
 }
 
 @media only screen and (max-width: 1366px) {
-  //inner pages start
-  .section-404 {
-    .box_astronaut {
-      top: 65%;
-      right: 15%;
-    }
-    .object_astronaut {
-      height: 130px;
-    }
-    .text-inner {
-      margin-top: -48px;
-      margin-bottom: -45px;
-    }
-    .object_rocket {
-      height: 110px;
-    }
-    .object_earth {
-      width: 80px;
-    }
-    .object_moon {
-      width: 60px;
-    }
-  }
-  //inner pages end
-
   //menu css end
   section,
   footer {
@@ -211,9 +188,6 @@
         .schedule-event {
           .names {
             margin-bottom: 15px;
-          }
-          .schedule-description {
-            font-size: 140%;
           }
         }
       }
@@ -925,7 +899,7 @@
         ul {
           li {
             margin-right: 10px;
-            a {
+            button {
               i {
                 height: 25px;
                 width: 25px;
@@ -1002,6 +976,9 @@
           position: absolute;
           content: "+";
           right: 20px;
+        }
+        &[aria-expanded="true"]:after {
+          content: "−";
         }
       }
     }
@@ -1081,7 +1058,8 @@
         }
         ul.main-menu {
           > li {
-            > a {
+            > a,
+            > button {
               padding-top: 15px;
               padding-bottom: 15px;
             }
@@ -1090,7 +1068,8 @@
       }
     }
   }
-  header nav ul li > a:hover {
+  header nav ul li > a:hover,
+  header nav ul li > button:hover {
     color: $black;
   }
   header.ecommerce .navbar {
@@ -1147,7 +1126,8 @@
             &:hover,
             &:focus,
             &:active {
-              a {
+              a,
+              button {
                 transform: translateX(0);
               }
             }
@@ -1163,7 +1143,8 @@
         padding: 15px 0;
         li {
           display: block;
-          a {
+          a,
+          button {
             width: 100%;
             text-align: left;
             color: $primary;
@@ -1174,9 +1155,11 @@
           padding: 0 !important;
           li {
             padding-left: 15px !important;
-            a {
+            a,
+            button {
               color: #656565 !important;
               font-weight: 400 !important;
+              white-space: normal;
             }
           }
         }
@@ -1656,12 +1639,6 @@
       }
     }
     &.artist {
-      .album-artist {
-        .cds {
-          top: 85%;
-          transform: translate(-50%, -35%);
-        }
-      }
       .artist-text {
         p {
           &.text-para {
@@ -3145,15 +3122,9 @@
           text-align: center;
         }
         ul {
+          --breadcrumb-gap: 10px;
+          justify-content: center;
           text-align: center;
-          li {
-            margin-right: 10px;
-            a {
-              i {
-                margin-right: 10px;
-              }
-            }
-          }
         }
       }
     }
@@ -3164,17 +3135,6 @@
           width: 100%;
           &:last-child {
             width: 100%;
-          }
-        }
-        ul {
-          text-align: center;
-          li {
-            margin-right: 10px;
-            a {
-              i {
-                margin-right: 10px;
-              }
-            }
           }
         }
         .breadcrumb-txt {
@@ -3284,23 +3244,6 @@
           }
         }
       }
-    }
-  }
-  .section-404 {
-    .navbar-links {
-      display: none;
-    }
-
-    .custom-navbar {
-      text-align: center;
-    }
-
-    .brand-logo img {
-      width: 120px;
-    }
-
-    .box_astronaut {
-      top: 70%;
     }
   }
 }
@@ -3481,29 +3424,6 @@
     }
   }
 
-  .section-404 {
-    .text-404 {
-      margin-right: 0;
-      margin-left: 0;
-    }
-    .text-inner {
-      margin-top: -26px;
-      margin-bottom: -30px;
-    }
-    .object_astronaut {
-      display: none;
-    }
-    .object_rocket {
-      height: 70px;
-    }
-    .object_earth {
-      width: 50px;
-    }
-    .object_moon {
-      width: 40px;
-    }
-  }
-
   .title {
     &.title2 {
       .borders {
@@ -3534,7 +3454,7 @@
     ul {
       li {
         padding: 5px 0px;
-        a {
+        button {
           font-size: 10px;
         }
       }
@@ -4830,20 +4750,6 @@
   .portfolio-metro {
     h1 {
       font-size: 20px;
-    }
-  }
-
-  .breadcrumb-section-main {
-    &.inner-2 {
-      .breadcrumb-contain {
-        ul {
-          li {
-            &:last-child {
-              display: block;
-            }
-          }
-        }
-      }
     }
   }
 }

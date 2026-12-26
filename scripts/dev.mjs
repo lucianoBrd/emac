@@ -3,17 +3,21 @@ import { spawn } from "node:child_process";
 import { CONTENT_ROOT } from "./generate-promotions.mjs";
 import { generateContent } from "./generate-content.mjs";
 
-generateContent();
+await generateContent();
 let timer;
-const watchers = [CONTENT_ROOT, "content", ".pages.yml"].map((path) =>
-  watch(path, () => {
+let pending = Promise.resolve();
+const watchers = [
+  CONTENT_ROOT,
+  "content",
+  ".pages.yml",
+  "public/assets/images",
+].map((path) =>
+  watch(path, { recursive: path === "public/assets/images" }, () => {
     clearTimeout(timer);
     timer = setTimeout(() => {
-      try {
-        generateContent();
-      } catch (error) {
+      pending = pending.then(generateContent).catch((error) => {
         console.error(`Content not updated: ${error.message}`);
-      }
+      });
     }, 150);
   }),
 );

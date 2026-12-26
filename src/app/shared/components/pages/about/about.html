@@ -15,17 +15,14 @@
       <div class="col-lg-4 offset-lg-1 col-md-6">
         <div class="text-right">
           <div class="announcer-img">
-            <img src="assets/images/general/about.jpg" alt="about" />
-            <img src="assets/images/general/about.jpg" alt="about" />
+            <img src="assets/images/general/about.jpg" alt="" loading="lazy" />
+            <img src="assets/images/general/about.jpg" alt="" loading="lazy" />
             <img
               [src]="about.image"
-              [alt]="about.title"
+              loading="lazy"
+              [alt]="imageAlt"
               class="img-fluid"
-              aTilt
-              data-tilt
-              data-tilt-max="3"
-              data-tilt-speed="400"
-              data-tilt-perspective="500"
+              [appTilt]="500"
             />
           </div>
         </div>

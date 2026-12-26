@@ -1,33 +1,17 @@
+@use "sass:map";
+
 $flaticon_music-font: "flaticon_music";
 $flaticon_setting-font: "flaticon_setting";
 
 @font-face {
   font-family: $flaticon_music-font;
-  src:
-    url("../fonts/flaticon_music.woff2?d58bbfe1711e137c90a84892c937e25a")
-      format("woff2"),
-    url("../fonts/flaticon_music.woff?d58bbfe1711e137c90a84892c937e25a")
-      format("woff"),
-    url("../fonts/flaticon_music.eot?d58bbfe1711e137c90a84892c937e25a#iefix")
-      format("embedded-opentype"),
-    url("../fonts/flaticon_music.ttf?d58bbfe1711e137c90a84892c937e25a")
-      format("truetype"),
-    url("../fonts/flaticon_music.svg?d58bbfe1711e137c90a84892c937e25a#flaticon_music")
-      format("svg");
+  src: url("../fonts/flaticon_music.woff2") format("woff2");
+  font-display: swap;
 }
 @font-face {
   font-family: $flaticon_setting-font;
-  src:
-    url("../fonts/flaticon_setting.woff2?43bc625de7461db3fbcfb5f1dde41c54")
-      format("woff2"),
-    url("../fonts/flaticon_setting.woff?43bc625de7461db3fbcfb5f1dde41c54")
-      format("woff"),
-    url("../fonts/flaticon_setting.eot?43bc625de7461db3fbcfb5f1dde41c54#iefix")
-      format("embedded-opentype"),
-    url("../fonts/flaticon_setting.ttf?43bc625de7461db3fbcfb5f1dde41c54")
-      format("truetype"),
-    url("../fonts/flaticon_setting.svg?43bc625de7461db3fbcfb5f1dde41c54#flaticon_setting")
-      format("svg");
+  src: url("../fonts/flaticon_setting.woff2") format("woff2");
+  font-display: swap;
 }
 
 i[class^="flaticon-music-"]:before,
@@ -75,45 +59,45 @@ $flaticon_setting-map: (
 );
 
 .flaticon-music-deezer:before {
-  content: map-get($flaticon_music-map, "deezer");
+  content: map.get($flaticon_music-map, "deezer");
 }
 .flaticon-music-amazon-music:before {
-  content: map-get($flaticon_music-map, "amazon-music");
+  content: map.get($flaticon_music-map, "amazon-music");
 }
 .flaticon-music-tidal:before {
-  content: map-get($flaticon_music-map, "tidal");
+  content: map.get($flaticon_music-map, "tidal");
 }
 .flaticon-music-youtube-music:before {
-  content: map-get($flaticon_music-map, "youtube-music");
+  content: map.get($flaticon_music-map, "youtube-music");
 }
 .flaticon-music-spotify:before {
-  content: map-get($flaticon_music-map, "spotify");
+  content: map.get($flaticon_music-map, "spotify");
 }
 .flaticon-music-apple-music:before {
-  content: map-get($flaticon_music-map, "apple-music");
+  content: map.get($flaticon_music-map, "apple-music");
 }
 .flaticon-music-qobuz:before {
-  content: map-get($flaticon_music-map, "qobuz");
+  content: map.get($flaticon_music-map, "qobuz");
 }
 .flaticon-music-youtube:before {
-  content: map-get($flaticon_music-map, "youtube");
+  content: map.get($flaticon_music-map, "youtube");
 }
 .flaticon-music-soundclound:before {
-  content: map-get($flaticon_music-map, "soundclound");
+  content: map.get($flaticon_music-map, "soundclound");
 }
 .flaticon-music-disk:before {
-  content: map-get($flaticon_music-map, "disk");
+  content: map.get($flaticon_music-map, "disk");
 }
 
 .flaticon-setting-rtl:before {
-  content: map-get($flaticon_setting-map, "rtl");
+  content: map.get($flaticon_setting-map, "rtl");
 }
 .flaticon-setting-ltr:before {
-  content: map-get($flaticon_setting-map, "ltr");
+  content: map.get($flaticon_setting-map, "ltr");
 }
 .flaticon-setting-sun:before {
-  content: map-get($flaticon_setting-map, "sun");
+  content: map.get($flaticon_setting-map, "sun");
 }
 .flaticon-setting-moon:before {
-  content: map-get($flaticon_setting-map, "moon");
+  content: map.get($flaticon_setting-map, "moon");
 }

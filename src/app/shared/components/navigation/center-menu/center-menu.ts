@@ -1,10 +1,9 @@
 import { CommonModule } from "@angular/common";
-import { Component, OnInit } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { RouterModule } from "@angular/router";
 
 import { NavService } from "../../../../shared/service/nav.service";
 import { ConfigDB } from "../../../data/config";
-import { Menu as MenuInterface } from "../../../models/menu.interface";
 
 @Component({
   selector: "app-center-menu",
@@ -12,22 +11,14 @@ import { Menu as MenuInterface } from "../../../models/menu.interface";
   templateUrl: "./center-menu.html",
   styleUrls: ["./center-menu.scss"],
 })
-export class CenterMenu implements OnInit {
-  public menuItems: MenuInterface[];
+export class CenterMenu {
+  readonly menuItems = inject(NavService).items;
   public openSide: boolean = false;
   public activeItem = "home";
   public active: boolean = false;
   public activeChildItem: string = "";
   public overlay: boolean = false;
   public wordings = ConfigDB.wordings.general;
-
-  constructor(public navServices: NavService) {}
-
-  ngOnInit() {
-    this.navServices.items.subscribe((menuItems) => {
-      this.menuItems = menuItems;
-    });
-  }
 
   toggleSidebar() {
     this.openSide = !this.openSide;

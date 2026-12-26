@@ -7,7 +7,6 @@ import { About } from "../shared/components/pages/about/about";
 import { Copyright } from "../shared/components/pages/copyright/copyright";
 import { Header } from "../shared/components/pages/header/header";
 import { Info } from "../shared/components/pages/info/info";
-import { MusicSidebar } from "../shared/components/pages/music/music-sidebar/music-sidebar";
 import { Nav } from "../shared/components/pages/nav/nav";
 import { Social } from "../shared/components/pages/social/social";
 import { Song } from "../shared/components/pages/song/song";
@@ -29,7 +28,6 @@ import { EmacService } from "../shared/service/emac.service";
     About,
     Song,
     Social,
-    MusicSidebar,
   ],
   templateUrl: "./emac.html",
   styleUrls: ["./emac.scss"],

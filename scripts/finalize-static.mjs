@@ -7,8 +7,10 @@ import {
 } from "node:fs";
 import { resolve, join, relative, sep } from "node:path";
 
+import site from "../src/app/shared/data/site.json" with { type: "json" };
+
 const output = resolve("dist/emac/browser");
-const base = "https://st-cyr-emac.org";
+const base = site.origin;
 const pages = [];
 function visit(directory) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {

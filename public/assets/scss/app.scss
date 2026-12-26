@@ -1,9 +1,10 @@
-@import "../../../node_modules/bootstrap/scss/bootstrap.scss";
-@import "ngx-owl-carousel-o/lib/styles/scss/owl.carousel";
-@import "ngx-owl-carousel-o/lib/styles/scss/owl.theme.default";
-@import "font-awesome.scss";
-@import "flaticon.scss";
-// Loads the EMAC theme, responsive rules and dark/RTL variants once.
-@import "inner-page.scss";
-@import "./theme/keyframes";
-@import "ngx-toastr/toastr";
+@use "bootstrap/dist/css/bootstrap.css";
+@use "ngx-owl-carousel-o/lib/styles/scss/core";
+@use "ngx-owl-carousel-o/lib/styles/scss/animate";
+@use "ngx-owl-carousel-o/lib/styles/scss/autoheight";
+@use "ngx-owl-carousel-o/lib/styles/scss/lazyload";
+@use "ngx-owl-carousel-o/lib/styles/prebuilt-themes/owl.theme.default.css";
+@use "font-awesome";
+@use "flaticon";
+@use "inner-page";
+@use "theme/keyframes";

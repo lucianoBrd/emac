@@ -1,48 +1,30 @@
-import { Component, Input, OnDestroy, OnInit } from "@angular/core";
-import { FormControl, ReactiveFormsModule } from "@angular/forms";
-
-import { debounceTime, Observable, Subject, takeUntil } from "rxjs";
-
-import { ConfigDB } from "../../../data/config";
+import { Component, input, OnChanges, OnDestroy, output } from "@angular/core";
 
 @Component({
   selector: "app-filter",
-  imports: [ReactiveFormsModule],
   templateUrl: "./filter.html",
   styleUrls: ["./filter.scss"],
 })
-export class Filter implements OnInit, OnDestroy {
-  public wordings = ConfigDB.wordings.general.search;
-  @Input()
-  public filter: (search: string) => void;
+export class Filter implements OnChanges, OnDestroy {
+  readonly query = input.required<string>();
+  readonly searchChange = output<string>();
+  private timer?: ReturnType<typeof setTimeout>;
 
-  public search = new FormControl();
-  private search$: Observable<string> = this.search.valueChanges;
-
-  private destroy$: Subject<boolean> = new Subject<boolean>();
-
-  ngOnInit() {
-    this.search$
-      .pipe(debounceTime(700), takeUntil(this.destroy$))
-      .subscribe((data: string) => {
-        let search: string = data;
-        if (!search) {
-          search = "";
-        }
-        this.filter(search);
-      });
+  ngOnChanges(): void {
+    clearTimeout(this.timer);
   }
 
-  ngOnDestroy() {
-    this.destroy$.next(true);
-    this.destroy$.unsubscribe();
+  ngOnDestroy(): void {
+    clearTimeout(this.timer);
   }
 
-  filterProjects() {
-    let search: string = this.search.value;
-    if (!search) {
-      search = "";
-    }
-    this.filter(search);
+  protected schedule(value: string): void {
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.submit(value), 250);
+  }
+
+  protected submit(value: string): void {
+    clearTimeout(this.timer);
+    if (value !== this.query()) this.searchChange.emit(value);
   }
 }

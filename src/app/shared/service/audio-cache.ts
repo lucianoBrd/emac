@@ -21,7 +21,7 @@ interface AudioCacheOptions {
 export class AudioCache {
   private options: AudioCacheOptions;
   private limits: typeof AUDIO_CACHE_LIMITS;
-  private pending = new Map<string, Promise<void>>();
+  private pending = new Map<string, Promise<boolean>>();
   private mutation: Promise<unknown> = Promise.resolve();
 
   constructor(options: AudioCacheOptions = {}) {
@@ -124,27 +124,27 @@ export class AudioCache {
     }
   }
 
-  public store(source: string): Promise<void> {
+  public store(source: string): Promise<boolean> {
     const url = this.url(source);
-    if (!url) return Promise.resolve();
+    if (!url) return Promise.resolve(false);
     const pending = this.pending.get(url);
     if (pending) return pending;
     // Cache failures never interrupt normal network playback.
     const task = this.download(url)
-      .catch(() => undefined)
+      .then(Boolean, () => false)
       .finally(() => this.pending.delete(url));
     this.pending.set(url, task);
     return task;
   }
 
-  private async download(url: string): Promise<void> {
+  private async download(url: string): Promise<boolean | undefined> {
     const cached = await this.exclusive(async () => {
       const cache = await this.open();
       if (!cache) return undefined;
       await this.entries(cache);
       return Boolean(await cache.match(url));
     });
-    if (cached === undefined || cached) return;
+    if (cached === undefined || cached) return cached;
     const response = await (this.options.fetcher ?? globalThis.fetch)(url, {
       credentials: "same-origin",
       cache: "no-cache",
@@ -181,12 +181,12 @@ export class AudioCache {
     const expectedSize = response.headers.get("Content-Length");
     if (!size || (expectedSize && size !== Number(expectedSize))) return;
     const blob = new Blob(chunks, { type });
-    await this.exclusive(async () => {
+    return this.exclusive(async () => {
       const cache = await this.open();
       if (!cache) return;
       // Another tab may already have stored this track while it downloaded.
       const entries = await this.entries(cache);
-      if (await cache.match(url)) return;
+      if (await cache.match(url)) return true;
       let total = entries.reduce((sum, entry) => sum + entry.size, 0);
       while (
         entries.length &&
@@ -210,6 +210,7 @@ export class AudioCache {
           },
         }),
       );
+      return true;
     });
   }
 }

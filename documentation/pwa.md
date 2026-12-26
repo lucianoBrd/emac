@@ -40,7 +40,9 @@ lecture en ligne. Les limites se règlent dans `AUDIO_CACHE_LIMITS`, dans
 
 Les navigations utilisent la stratégie `freshness` : en ligne, les pages HTML
 prérendues sont demandées au serveur pour conserver le comportement SEO ; hors
-connexion, l'application utilise son cache. Les erreurs 404 et la maintenance
+connexion, l'application démarre depuis `index.csr.html`, préchargé par le
+service worker. La commande `npm run test:pwa` vérifie que le fichier de secours
+déclaré dans `ngsw.json` figure dans le cache initial. Les erreurs 404 et la maintenance
 sont exclues du repli de navigation. Le navigateur recherche automatiquement les
 mises à jour ; les onglets déjà ouverts peuvent conserver leur version jusqu'à
 leur fermeture et leur réouverture.

@@ -15,9 +15,15 @@
       </div>
       <div class="col-xl-5 offset-xl-1 col-md-6 p-r-0 map">
         <div class="iframe-container">
+          @defer (on viewport) {
           <iframe
+            loading="lazy"
+            title="Localisation de l’EMAC à Guer"
             src="https://maps.google.com/maps?width=600&amp;height=400&amp;hl=en&amp;q=École militaire des aspirants de Coëtquidan, Rue de Saint-Cyr, 56380 Guer&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
           ></iframe>
+          } @placeholder {
+          <div class="w-100 h-100"></div>
+          }
         </div>
       </div>
       <div class="col-xl-5 p-l-0 col-md-6 set-z-index form-footer">
@@ -42,13 +48,15 @@
     </div>
   </div>
   <img
-    src="assets/images/emac/emac.png"
-    alt="emac"
+    src="assets/images/emac/emac-insigne.webp"
+    alt=""
+    loading="lazy"
     class="set-abs top-0 plane2"
   />
   <img
-    src="assets/images/emac/emac.png"
-    alt="emac"
+    src="assets/images/emac/emac-insigne.webp"
+    alt=""
+    loading="lazy"
     class="set-abs bottom-0 plane"
   />
 </footer>

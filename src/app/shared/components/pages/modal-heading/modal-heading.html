@@ -1,0 +1,8 @@
+<img src="assets/images/logo/emac.svg" alt="" width="28" height="58" />
+<div>
+  <div class="section-label" [innerHTML]="label()"></div>
+  <h2 [id]="headingId()">{{heading()}}</h2>
+</div>
+<button type="button" [attr.aria-label]="closeLabel" (click)="dismiss.emit()">
+  <i class="fa fa-times" aria-hidden="true"></i>
+</button>

@@ -56,9 +56,12 @@ test("only requested local audio is stored; concurrent requests share a download
   await Promise.all([audio.store(track("one")), audio.store(track("one"))]);
   assert.equal(downloads(), 1);
   assert.equal(await (await audio.get(track("one"))).text(), "song");
-  await audio.store(track("one"));
+  assert.equal(await audio.store(track("one")), true);
   assert.equal(downloads(), 1);
-  await audio.store("https://example.org/assets/music/external.mp3");
+  assert.equal(
+    await audio.store("https://example.org/assets/music/external.mp3"),
+    false,
+  );
   await audio.store("/assets/video/movie.mp4");
   assert.equal(downloads(), 1);
 });
