@@ -2,20 +2,18 @@
   <div class="row">
     <div class="col-md-10 offset-md-1">
       <div class="play-bg d-flex">
-        <div class="song-text-container h-100">
-          <div class="d-flex h-100">
-            <div class="center-img">
-              <img [src]="album.image" [alt]="album.name" class="img-fluid" />
-            </div>
-            <div class="song-text">
-              <h5 class="text-white song-head">{{album.name}}</h5>
-              @if (album.subName) {
-              <h6 class="text-white song-sub-head">{{album.subName}}</h6>
-              }
-            </div>
+        <div class="d-flex align-items-center">
+          <div class="center-img">
+            <img [src]="album.image" [alt]="album.name" class="img-fluid" />
+          </div>
+          <div class="song-text">
+            <h5 class="text-white song-head">{{album.name}}</h5>
+            @if (album.subName) {
+            <h6 class="text-white song-sub-head">{{album.subName}}</h6>
+            }
           </div>
         </div>
-        <div class="play-setting m-auto">
+        <div class="play-setting">
           <div class="jp-jplayer"></div>
           <div
             id="jp_container_1"
@@ -29,14 +27,14 @@
                   <button
                     type="button"
                     [disabled]="!music.hasRecording(album)"
-                    [class]="(music.album() === album && music.isPlaying() ? 'jp-pause' : 'jp-play') + ' m-r-15'"
+                    [class]="music.album() === album && music.isPlaying() ? 'jp-pause' : 'jp-play'"
                     [attr.aria-label]="music.album() === album && music.isPlaying() ? 'Pause' : 'Lecture'"
                     (click)="handlePlayPause()"
                   ></button>
                 </div>
                 <button
                   type="button"
-                  class="theme-action text-white"
+                  class="theme-action"
                   aria-label="Liste des morceaux"
                   [attr.aria-expanded]="music.sidebarOpen() && music.album() === album"
                   (click)="music.openSidebar(album)"

@@ -68,6 +68,9 @@ async function verifyActions(page, width) {
   assert.deepEqual(initial, await theme.evaluate(dimensions));
   await direction.click();
   await panel.locator("#ltr_btn").waitFor();
+  if (await page.locator("app-music-player").count()) {
+    await verifyMiniPlayer(page, "270deg");
+  }
   assert.deepEqual(await direction.evaluate(dimensions), initial);
   if (await page.locator("app-breadcrumb").count()) {
     await verifyBreadcrumb(page);
@@ -134,6 +137,27 @@ async function verifySearch(page, width) {
   assert(await search.evaluate((el) => el === document.activeElement));
 }
 
+async function verifyPromotionCards(page) {
+  const cards = page.locator("promotions-list app-promotion-card");
+  assert.equal(await cards.count(), promotions.length);
+  const rows = await cards.evaluateAll((items) =>
+    items.map((item) => ({
+      top: item.getBoundingClientRect().top,
+      action: item.querySelector("a").getBoundingClientRect().top,
+      overflow: item.scrollWidth > item.clientWidth,
+    })),
+  );
+  const positions = new Map();
+  for (const { top, action, overflow } of rows) {
+    assert(!overflow, "Promotion card content is too wide");
+    if (!positions.has(top)) positions.set(top, action);
+    assert(
+      Math.abs(positions.get(top) - action) < 1,
+      "Misaligned promotion links",
+    );
+  }
+}
+
 async function verifyTradition(page, width) {
   const entry = page.locator("emac-tradition button.tradition-entry").first();
   const name = (await entry.innerText()).trim();
@@ -161,11 +185,36 @@ async function verifyTradition(page, width) {
   await dialog.waitFor({ state: "hidden" });
 }
 
+async function verifyMiniPlayer(page, direction = "90deg") {
+  const mini = page.locator("app-music-player .music-container");
+  assert(
+    await mini.evaluate((el, angle) => {
+      const player = getComputedStyle(el.querySelector(".play-bg"));
+      const outer = getComputedStyle(el, "::before");
+      const inner = getComputedStyle(el, "::after");
+      return (
+        el.scrollWidth <= el.clientWidth &&
+        parseFloat(outer.width) > parseFloat(inner.width) &&
+        parseFloat(inner.width) > parseFloat(player.width) &&
+        [player, outer, inner].every((style) =>
+          style.backgroundImage.includes(`linear-gradient(${angle}`),
+        )
+      );
+    }, direction),
+    `Expected three visible mini player gradients at ${direction} on ${page.url()}`,
+  );
+}
+
 async function verifyPlayer(page, width) {
   const playlist = page.getByRole("button", { name: "Liste des morceaux" });
   if (!(await playlist.count())) return;
+  await verifyMiniPlayer(page);
   await page.locator(".dark-light-btn button").first().click();
   await page.locator("body.dark").waitFor();
+  await verifyMiniPlayer(page);
+  await page.locator("app-music-player .music-container").screenshot({
+    path: `tmp/ui/mini-player-${width}.png`,
+  });
   await playlist.click();
   const player = page.locator("#side-section");
   await player.waitFor();
@@ -211,6 +260,7 @@ async function verify(width) {
   const mobile = width < 992;
   await verifyMenuStyle(page);
   await verifySearch(page, width);
+  await verifyPromotionCards(page);
   await verifyActions(page, width);
   if (mobile) {
     await menu.locator("[aria-controls=togglebtn]").click();
@@ -235,9 +285,21 @@ async function verify(width) {
   for (const promotion of promotions.filter((p) => p.gallery)) {
     const path = origin + "/promotions/" + promotion.id + "/";
     await page.goto(path);
+    if (promotion.song?.music) await verifyMiniPlayer(page);
+    if (promotion.album) {
+      const cover = await page
+        .locator("app-music-album .img-album")
+        .boundingBox();
+      const name = await page.locator("app-music-album .name").boundingBox();
+      assert(
+        name.y >= cover.y + cover.height,
+        "Album title covers the artwork",
+      );
+    }
     await verifyMenuStyle(page);
     await page.locator(".dark-light-btn button").first().click();
     await page.locator("body.dark").waitFor();
+    if (promotion.song?.music) await verifyMiniPlayer(page);
     await verifyMenuStyle(page);
     await page.locator(".dark-light-btn button").first().click();
     await page.locator("body.light").waitFor();
@@ -258,6 +320,36 @@ async function verify(width) {
     await page.screenshot({
       path: `tmp/ui/gallery-${promotion.id}-${width}.png`,
     });
+    const banner = page.locator(".promotion-return");
+    const back = banner.getByRole("link", { name: "Toutes les promotions" });
+    await banner.evaluate((el) =>
+      el.scrollIntoView({ block: "start", behavior: "instant" }),
+    );
+    await banner.locator("img").evaluate((img) => img.decode());
+    assert.match(await back.getAttribute("href"), /^\/promotions\/?$/);
+    assert(
+      await back.evaluate((el) => {
+        const { backgroundColor, color } = getComputedStyle(el);
+        const rect = el.getBoundingClientRect();
+        return (
+          backgroundColor !== "rgba(0, 0, 0, 0)" &&
+          backgroundColor !== color &&
+          rect.left >= 0 &&
+          rect.right <= innerWidth &&
+          [...document.querySelectorAll(".tap-top")].every((button) => {
+            const top = button.getBoundingClientRect();
+            return (
+              top.left >= rect.right ||
+              top.right <= rect.left ||
+              top.top >= rect.bottom ||
+              top.bottom <= rect.top
+            );
+          })
+        );
+      }),
+      "The return link must be visible and clear of the scroll-to-top button",
+    );
+    await banner.screenshot({ path: `tmp/ui/promotion-return-${width}.png` });
     await page.goto(path + "gallery/");
     await verifyBreadcrumb(page);
     const controls = page.locator("promotions-gallery figure button");

@@ -24,35 +24,27 @@
               [alt]="album.name"
               class="img-fluid set-relative overlay-img img-album"
             />
-            <div>
-              <div class="overlay-box2"></div>
-            </div>
-            <div class="set-abs bottom-0 w-100 text-left set-z-index">
-              <div class="singers">
-                <div class="m-b-10">
-                  <h5 class="name">{{album.name}}</h5>
-                  <h6 class="musician">{{album.subName}}</h6>
-                </div>
-                <div class="text-center">
-                  @let playable = music.hasRecording(album);
-                  <button
-                    type="button"
-                    [disabled]="!playable && !album.platforms.length"
-                    (click)="listen()"
-                    class="btn btn-default primary-btn m-0-auto"
-                  >
-                    @if (playable) {
-                    <i class="fa fa-play m-r-10" aria-hidden="true"></i>
-                    {{wordings.listen}} } @else if (album.platforms.length) {
-                    Plateformes d’écoute } @else { Audio indisponible }
-                  </button>
-                </div>
-              </div>
+            <div class="singers">
+              <h5 class="name">{{album.name}}</h5>
+              @if (album.subName) {
+              <h6 class="musician">{{album.subName}}</h6>
+              } @let playable = music.hasRecording(album);
+              <button
+                type="button"
+                [disabled]="!playable && !album.platforms.length"
+                (click)="listen()"
+                class="btn btn-emac"
+              >
+                @if (playable) {
+                <i class="fa fa-play m-r-10" aria-hidden="true"></i>
+                {{wordings.listen}} } @else if (album.platforms.length) {
+                Plateformes d’écoute } @else { Audio indisponible }
+              </button>
             </div>
             <div class="set-abs cds">
               <img
                 src="assets/images/general/cd.svg"
-                alt="cd"
+                alt=""
                 class="cd-animation"
               />
             </div>

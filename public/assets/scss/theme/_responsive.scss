@@ -189,9 +189,6 @@
           .names {
             margin-bottom: 15px;
           }
-          .schedule-description {
-            font-size: 140%;
-          }
         }
       }
     }
@@ -1642,12 +1639,6 @@
       }
     }
     &.artist {
-      .album-artist {
-        .cds {
-          top: 85%;
-          transform: translate(-50%, -35%);
-        }
-      }
       .artist-text {
         p {
           &.text-para {

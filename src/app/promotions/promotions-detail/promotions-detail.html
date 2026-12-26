@@ -20,18 +20,30 @@
 <app-song [song]="promotion.song"></app-song>
 } @if (promotion.album) {
 <app-music-album [album]="promotion.album"></app-music-album>
-}
-<nav class="container text-center py-4" aria-label="Promotions de l’EMAC">
-  <p class="mb-2">
-    Promotion n°{{promotion.number}} · {{promotion.startDate |
-    date:'y'}}–{{promotion.endDate | date:'y'}}
-  </p>
-  <a routerLink="/promotions" class="btn btn-default"
-    >Toutes les promotions de l’EMAC</a
-  >
-</nav>
-@if (promotion.footer) {
+} @if (promotion.footer) {
 <app-footer [footer]="promotion.footer"></app-footer>
-} }
+} @let number = numberLabel + promotion.number;
+<nav class="promotion-return" aria-label="Promotions de l’EMAC">
+  <div class="container">
+    <div class="identity">
+      <img [src]="promotion.logo" alt="" loading="lazy" />
+      <div dir="ltr">
+        <span class="years">
+          @if (promotion.title !== number) { {{number}} · }
+          <span class="text-nowrap"
+            >{{promotion.startDate | date:'y'}}–{{promotion.endDate |
+            date:'y'}}</span
+          >
+        </span>
+        <strong>{{promotion.title}}</strong>
+      </div>
+    </div>
+    <a routerLink="/promotions" class="btn">
+      <i class="fa fa-arrow-left" aria-hidden="true"></i>
+      Toutes les promotions
+    </a>
+  </div>
+</nav>
+}
 <app-copyright copyrightClass="dark position-relative"></app-copyright>
 <app-tap-to-top></app-tap-to-top>

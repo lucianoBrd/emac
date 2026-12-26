@@ -1,5 +1,26 @@
-.gallery-item img {
-  max-height: 35vh;
-  width: auto !important;
-  max-width: 100%;
+@use "../../../../public/assets/scss/theme/variable" as *;
+
+.gallery-item {
+  aspect-ratio: 3 / 2;
+  border-radius: 12px;
+  overflow: hidden;
+  background: $bg-light;
+
+  img {
+    height: 100%;
+    min-width: 0;
+    object-fit: contain;
+  }
+}
+
+.isotopeSelector .overlay:focus-within {
+  overflow: visible;
+}
+
+button {
+  border-radius: 12px;
+}
+
+:host-context(body.dark) .gallery-item {
+  background: $dark;
 }

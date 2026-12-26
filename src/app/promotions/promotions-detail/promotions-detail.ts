@@ -16,6 +16,7 @@ import { Nav } from "../../shared/components/pages/nav/nav";
 import { Social } from "../../shared/components/pages/social/social";
 import { Song } from "../../shared/components/pages/song/song";
 import { TapToTop } from "../../shared/components/tap-to-top/tap-to-top";
+import { ConfigDB } from "../../shared/data/config";
 import { PromotionService } from "../../shared/service/promotion.service";
 
 @Component({
@@ -36,8 +37,10 @@ import { PromotionService } from "../../shared/service/promotion.service";
     MusicAlbum,
   ],
   templateUrl: "./promotions-detail.html",
+  styleUrl: "./promotions-detail.scss",
 })
 export class PromotionsDetail {
+  protected readonly numberLabel = ConfigDB.wordings.promotion.number;
   private readonly promotionService = inject(PromotionService);
   protected readonly currentPromotion = toSignal(
     inject(ActivatedRoute).paramMap.pipe(

@@ -1,5 +1,17 @@
 @use "variable" as *;
 
+body.dark {
+  .btn.btn-emac {
+    background: $light;
+    color: $dark;
+
+    &:hover,
+    &:focus-visible {
+      background: $white;
+    }
+  }
+}
+
 /**** Dark LAYOUT SECTION **/
 $light-color: #191f3c;
 // $dark-color: #1a213d;
@@ -915,11 +927,24 @@ body {
     }
 
     .schedule {
+      .title h2,
+      .title .sub-title p {
+        color: $white-4;
+      }
       .cal-time {
         background-color: $dark-color;
+        .time .monday-text {
+          color: $secondary;
+        }
         &.events {
           background-color: $dark-color;
           .schedule-event {
+            .names {
+              color: $secondary;
+            }
+            .schedule-description {
+              color: $white-5;
+            }
             .schedule-img {
               filter: brightness(0) invert(1);
             }

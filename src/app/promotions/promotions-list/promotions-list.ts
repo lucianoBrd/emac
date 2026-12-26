@@ -1,7 +1,6 @@
-import { DatePipe } from "@angular/common";
 import { Component, computed, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
-import { ActivatedRoute, Router, RouterLink } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 
 import { map } from "rxjs";
 
@@ -9,15 +8,15 @@ import { Breadcrumb } from "../../shared/components/pages/breadcrumb/breadcrumb"
 import { Copyright } from "../../shared/components/pages/copyright/copyright";
 import { Filter } from "../../shared/components/pages/filter/filter";
 import { Nav } from "../../shared/components/pages/nav/nav";
+import { PromotionCard } from "../../shared/components/pages/promotion-card/promotion-card";
 import { TapToTop } from "../../shared/components/tap-to-top/tap-to-top";
 import { ConfigDB } from "../../shared/data/config";
 import { promotionSummaries } from "../../shared/data/site-index";
-import { CurrentPromotionService } from "../../shared/service/current-promotion.service";
 import { FilterService } from "../../shared/service/filter.service";
 
 @Component({
   selector: "promotions-list",
-  imports: [DatePipe, RouterLink, Filter, Breadcrumb, Nav, Copyright, TapToTop],
+  imports: [PromotionCard, Filter, Breadcrumb, Nav, Copyright, TapToTop],
   templateUrl: "./promotions-list.html",
 })
 export class PromotionsList {
@@ -25,7 +24,6 @@ export class PromotionsList {
 
   public wordings = {
     promotion: ConfigDB.wordings.promotion,
-    general: ConfigDB.wordings.general,
   };
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
@@ -36,7 +34,6 @@ export class PromotionsList {
   protected readonly promotions = computed(() =>
     this.filterService.transform(promotionSummaries, this.query()),
   );
-  protected readonly currentPromotionId = inject(CurrentPromotionService).id;
   protected readonly numberOfPromotion = promotionSummaries.length;
 
   protected filter(search: string): void {

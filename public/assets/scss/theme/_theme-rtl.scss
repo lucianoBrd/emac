@@ -3,6 +3,9 @@
 .rtl {
   direction: rtl;
   text-align: right;
+  .music-container {
+    --player-direction: 270deg;
+  }
   ngb-modal-window {
     .close {
       float: left;

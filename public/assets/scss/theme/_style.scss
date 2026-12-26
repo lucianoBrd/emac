@@ -669,6 +669,30 @@ section {
     }
   }
 }
+.btn.btn-emac {
+  padding: 0.75rem 1.65rem;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  background-color: #365f87;
+  color: $white;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $dark;
+    color: $white;
+  }
+}
+
+.pricing-slider .owl-stage {
+  display: flex;
+}
+
+.event.pricing .title.title3 .sub-title p {
+  margin: 0;
+  line-height: 1.5;
+}
+
 .btn-default {
   padding: 14px 35px;
   font-size: calc(13px + (16 - 13) * ((100vw - 300px) / (1920 - 300)));
@@ -3986,6 +4010,10 @@ contact css end
 30. schedule css start
 *************************/
 .schedule {
+  .title h2,
+  .title .sub-title p {
+    color: $dark;
+  }
   .event-container {
     padding-right: 60px;
     max-height: 750px;
@@ -4008,6 +4036,7 @@ contact css end
       display: flex;
       align-items: center;
       .monday-text {
+        color: $dark;
         font-weight: 600;
       }
     }
@@ -4042,6 +4071,9 @@ contact css end
       }
       .schedule-event {
         .names {
+          color: $dark;
+          border-inline-start: 3px solid $secondary;
+          padding-inline-start: 0.75rem;
           font-weight: 600;
           margin-bottom: 20px;
           text-transform: uppercase;
@@ -4051,10 +4083,11 @@ contact css end
           margin-bottom: 25px;
         }
         .schedule-description {
-          color: $gray8;
-          font-size: 150%;
+          color: $dark;
+          font-size: 125%;
+          line-height: 1.65;
           letter-spacing: 0;
-          margin-bottom: -4px;
+          margin: 0;
         }
       }
       .timing {
@@ -4662,145 +4695,149 @@ event css start
     }
   }
   .music-container {
-    margin-bottom: 50px;
-    .play-bg {
-      border-radius: 32px;
-      background-image: linear-gradient(90deg, $dark 0%, $light 100%);
-      height: 67px;
-      margin: 0 auto;
-      width: 276px;
-      position: relative;
-      z-index: 1;
-      .song-text-container {
-        border-radius: 32px;
-        background-image: linear-gradient(90deg, $dark 0%, $light 100%);
-        display: inline-block;
+    $control-size: 40px;
 
-        .center-img {
-          display: flex;
-          align-items: center;
-          height: 100%;
-          padding-left: 10px;
-          margin-right: 15px;
-          img {
-            max-height: 50px;
-            max-width: 50px;
-            height: 100%;
-          }
-        }
-        .song-text {
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          margin-right: 25px;
-          .song-head,
-          .song-sub-head {
-            font-family: "PT Sans", sans-serif;
-          }
-          .song-head {
-            font-size: calc(14px + (16 - 14) * (100vw - 330px) / (1920 - 330));
-            margin-bottom: 2px;
-          }
-          .song-sub-head {
-            font-size: 13px;
-            text-transform: none;
-            opacity: 0.3;
-          }
-        }
+    margin-bottom: 2rem;
+    position: relative;
+    isolation: isolate;
+
+    // Keep the two translucent bands within the available space on mobile.
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      margin-inline: auto;
+      width: min(100%, 62rem);
+      border-radius: 36px;
+      background: linear-gradient(
+        var(--player-direction, 90deg),
+        $dark,
+        $light
+      );
+      opacity: 0.2;
+      z-index: -1;
+    }
+    &::after {
+      width: min(100% - 1.5rem, 43rem);
+    }
+
+    .play-bg {
+      border-radius: 36px;
+      // Keep the text on dark blue and brighten the area under both controls.
+      background: linear-gradient(
+        var(--player-direction, 90deg),
+        $dark,
+        #416788 calc(100% - 2 * $control-size - 1rem),
+        $light calc(100% - $control-size)
+      );
+      box-shadow: 0 5px 16px rgba($dark, 0.18);
+      min-height: 67px;
+      width: min(100% - 1.5rem, 24rem);
+      margin: 0 auto;
+      padding: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .center-img img {
+      width: clamp(38px, 13vw, 50px);
+      aspect-ratio: 1;
+      padding: 5px;
+      background: $bg-light;
+      border-radius: 50%;
+      object-fit: contain;
+    }
+    .song-text {
+      flex: 1;
+      margin-inline-start: 0.75rem;
+      overflow-wrap: anywhere;
+      .song-head {
+        font-size: clamp(0.875rem, 4.2vw, 1rem);
+        margin: 0;
       }
-      .play-setting {
-        margin-right: 15px;
-        .theme-action {
-          &:hover {
-            color: $white;
-            opacity: 0.7;
-          }
-        }
+      .song-sub-head {
+        margin: 0.2rem 0 0;
+        font-size: 0.8125rem;
+        text-transform: none;
       }
-      &:before,
-      &:after {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 50%;
-        transform: translate(-50%, 0);
-        /* right: 210%; */
-        background-image: linear-gradient(90deg, $dark 0%, $light 100%);
-        height: 100%;
-        width: 180%;
-        z-index: -1;
-        opacity: 0.2;
-        border-radius: 36px;
-      }
-      &:after {
-        width: 260%;
+    }
+    .play-setting button {
+      color: $dark;
+      width: $control-size;
+      height: $control-size;
+      border-radius: 50%;
+      font-size: 1rem;
+      &:hover:not(:disabled) {
+        background: rgba($white, 0.15);
       }
     }
   }
   &.artist {
-    .album-artist,
-    .cd-animation {
-      max-width: 426px;
-    }
     .album-artist {
-      &:hover {
+      max-width: 410px;
+      position: relative;
+      margin-bottom: min(30vw, 150px);
+      width: 100%;
+      box-shadow: 0 10px 32px rgba($dark, 0.4);
+      border-radius: 15px;
+
+      &:is(:hover, :focus-within) {
         .overlay-img {
-          transition: 0.2s;
-          filter: unset;
+          filter: none;
         }
         .cds {
-          filter: unset;
           opacity: 1;
           .cd-animation {
             animation: movebounce 20s linear infinite;
-            transition: all 0.3s ease;
           }
         }
       }
-      position: relative;
-      display: inline-block;
-      margin-bottom: 150px;
-      width: 100%;
       .overlay-img {
+        display: block;
+        width: 100%;
+        border-radius: 15px 15px 0 0;
         z-index: 2;
-        transition: 0.7s;
+        transition: filter 0.4s;
         filter: grayscale(100%);
-        box-shadow: 2.5px 4.33px 76px 0 $black;
       }
       .singers {
-        padding: 45px;
+        position: relative;
+        z-index: 2;
+        padding: 1.25rem;
+        background: $dark;
+        border-top: 3px solid $secondary;
+        border-radius: 0 0 15px 15px;
         .name {
+          margin: 0;
+          color: $white;
           text-transform: uppercase;
         }
         .musician {
-          font-weight: 300;
+          margin: 0.35rem 0 0;
+          color: $light;
+          text-transform: none;
         }
-      }
-      .set-z-index {
-        z-index: 2;
+        .btn-emac {
+          margin-top: 1rem;
+          color: $dark;
+          background: $secondary;
+          &:hover,
+          &:focus-visible {
+            background: $white;
+          }
+        }
       }
       .cds {
-        transition: all 0.3s ease;
-        filter: grayscale(100%);
+        width: 95%;
+        transition: opacity 0.3s;
         z-index: 1;
-        opacity: 0.2;
-        top: 75%;
+        opacity: 0.25;
+        bottom: 0;
         left: 50%;
-        transform: translate(-50%, -25%);
-        .cd-animation {
-          transition: all 0.3s ease;
-          //height: 40vh;
-        }
-        .elipse {
-          display: inline;
-          width: auto;
-          top: 50%;
-          transform: translate(80%, -50%);
-          //height: 6vh;
-        }
+        transform: translate(-50%, 35%);
         img {
-          display: inline;
-          width: auto;
+          width: 100%;
         }
       }
     }
@@ -5771,8 +5808,11 @@ error css end
           left: 50%;
           display: flex;
           transform: translate(-50%, -50%);
-          color: $primary;
-          font-size: 22px;
+          color: $white;
+          background: rgba($dark, 0.9);
+          border: 2px solid $secondary;
+          border-radius: 50%;
+          font-size: 18px;
           width: 50px;
           height: 50px;
           align-items: center;
@@ -5803,7 +5843,7 @@ error css end
       &:hover {
         img,
         video {
-          transform: scale(1.2) rotate(2deg);
+          transform: scale(1.04);
           transition: all 0.4s ease;
         }
         .overlay-background {
@@ -5863,7 +5903,8 @@ error css end
       line-height: 100px;
     }
     .head-sub-text {
-      color: $gray;
+      color: $dark;
+      margin: 0;
     }
   }
 
