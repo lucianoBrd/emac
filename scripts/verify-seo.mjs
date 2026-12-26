@@ -31,6 +31,7 @@ for (const url of urls) {
   assert(path.endsWith("/"), `Missing trailing slash: ${url}`);
   const html = readFileSync(join(output, path, "index.html"), "utf8");
   const head = html.split("</head>")[0];
+  assert(!html.includes("NaNpx"), `Invalid prerendered dimensions: ${url}`);
   assert.equal((head.match(/rel="canonical"/g) ?? []).length, 1, url);
   assert(head.includes(`rel="canonical" href="${url}"`), url);
   assert(head.includes(`property="og:url" content="${url}"`), url);
@@ -63,7 +64,6 @@ for (const url of urls) {
   assert(page.name && page.description, url);
   if (path === "/") {
     assert.equal(page.about["@type"], "EducationalOrganization");
-    assert(!html.includes("NaNpx"), "Invalid prerendered carousel widths");
   } else {
     const crumbs = page.breadcrumb.itemListElement;
     assert.equal(page.breadcrumb["@type"], "BreadcrumbList");

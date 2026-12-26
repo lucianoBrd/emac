@@ -40,6 +40,15 @@ export class MusicService implements OnDestroy {
   private objectUrl: string | undefined;
   private trackReady: Promise<void> = Promise.resolve();
 
+  hasRecording(album: Album): boolean {
+    return album.titles.some((track) => !!track.file);
+  }
+
+  openSidebar(album: Album): void {
+    this.selectAlbum(album);
+    this.sidebarOpen.set(true);
+  }
+
   toggleSidebar(): void {
     this.sidebarOpen.update((open) => !open);
   }

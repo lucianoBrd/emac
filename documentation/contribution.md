@@ -46,11 +46,15 @@ npm run test:cms
 npm run build
 npm run test:seo
 npm run test:pwa
+npm run test:ui
 ```
 
 Les tests Angular utilisent Chrome en mode sans interface graphique.
-Les tests SEO et PWA contrôlent les fichiers de `dist/emac/browser` : la
-compilation doit donc réussir avant leur exécution.
+Les tests SEO, PWA et d’interface nécessitent une compilation réussie dans
+`dist/emac/browser`. Playwright utilise Chrome installé sur la machine
+(`CHROME_BIN` permet de préciser son emplacement). Le test d’interface vérifie
+le menu, la fenêtre de confidentialité et les galeries après optimisation CSS,
+à 390 et 1 440 pixels de large. Les captures sont enregistrées dans `tmp/ui/`.
 
 ## Vérifications sur les pull requests
 
@@ -60,7 +64,7 @@ trois contrôles distincts avec Node.js 24 et les dépendances de `package-lock.
 - `format:check` : format Prettier, hors fichiers ignorés par Git.
 - `lint` : analyse ESLint.
 - `Tests` : validation du contenu, cache audio, tests Angular, automatisation CMS,
-  compilation, SEO et PWA.
+  compilation, SEO, PWA et rendu de production.
 
 Une nouvelle modification de la PR annule les vérifications précédentes encore
 en cours. Le déploiement est décrit dans le [guide de publication](deploiement.md).

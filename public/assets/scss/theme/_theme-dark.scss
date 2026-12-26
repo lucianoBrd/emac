@@ -1011,11 +1011,13 @@ body {
         ul {
           &.main-menu {
             > li {
-              > a {
+              > a,
+              > button {
                 color: $white-1;
               }
               &:hover {
-                > a {
+                > a,
+                > button {
                   color: $white-1;
                 }
               }

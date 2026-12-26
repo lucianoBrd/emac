@@ -34,13 +34,17 @@
                   <h6 class="musician">{{album.subName}}</h6>
                 </div>
                 <div class="text-center">
+                  @let playable = music.hasRecording(album);
                   <button
                     type="button"
-                    (click)="sideBar()"
+                    [disabled]="!playable && !album.platforms.length"
+                    (click)="listen()"
                     class="btn btn-default primary-btn m-0-auto"
                   >
+                    @if (playable) {
                     <i class="fa fa-play m-r-10" aria-hidden="true"></i>
-                    {{wordings.listen}}
+                    {{wordings.listen}} } @else if (album.platforms.length) {
+                    Plateformes d’écoute } @else { Audio indisponible }
                   </button>
                 </div>
               </div>

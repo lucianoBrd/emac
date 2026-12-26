@@ -9,7 +9,9 @@ Ce site permet l'affichage d'informations concernant :
 - les promotions de l'EMAC
 
 Sur la page **Promotions**, rechercher un nom avec ou sans accents, un numéro
-ou une période comme `2025/2026`. Le lien de la page conserve la recherche,
+ou une période comme `2025/2026`. Si un numéro correspond aussi à une année,
+saisir `n° 2025` pour cibler le numéro et `2025` pour l’année.
+Le lien de la page conserve la recherche,
 par exemple [la recherche « general »](https://st-cyr-emac.org/promotions/?q=general).
 
 ## Gestion des promotions avec Pages CMS

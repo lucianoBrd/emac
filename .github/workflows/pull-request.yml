@@ -60,3 +60,5 @@ jobs:
         run: npm run test:seo
       - name: Verify PWA
         run: npm run test:pwa
+      - name: Verify production UI in Chrome
+        run: npm run test:ui

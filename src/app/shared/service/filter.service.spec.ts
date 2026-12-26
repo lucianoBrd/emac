@@ -38,6 +38,20 @@ describe("FilterService", () => {
     expect(find("2025")).toEqual([1, 11]);
   });
 
+  it("distinguishes long promotion numbers from matching years", () => {
+    const records = [
+      items[0],
+      { ...items[1], number: 2025 },
+      { ...items[1], number: 12345 },
+    ];
+    expect(service.transform(records, "2025")).toEqual(records);
+    expect(service.transform(records, "n° 2025")).toEqual([records[1]]);
+    expect(service.transform(records, "12345")).toEqual([records[2]]);
+    expect(
+      service.transform([{ ...items[0], number: 1000 }], "1000"),
+    ).toHaveSize(1);
+  });
+
   it("ignores internal fields and preserves the full list when cleared", () => {
     expect(find("false")).toEqual([]);
     expect(find("null")).toEqual([]);

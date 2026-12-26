@@ -15,9 +15,9 @@ export class MusicAlbum {
   protected readonly music = inject(MusicService);
   protected readonly wordings = ConfigDB.wordings.music.album;
 
-  sideBar(): void {
-    this.music.selectAlbum(this.album);
-    if (!this.music.isPlaying()) this.music.handlePlayPause();
-    this.music.toggleSidebar();
+  listen(): void {
+    this.music.openSidebar(this.album);
+    if (this.music.currentTrack() && !this.music.isPlaying())
+      this.music.handlePlayPause();
   }
 }

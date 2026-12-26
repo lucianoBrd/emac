@@ -3821,7 +3821,7 @@ agency css end
         li {
           padding: 0 5px;
           text-transform: uppercase;
-          a {
+          button {
             display: inline-block;
             background: linear-gradient(to top, $light, $dark);
             height: 28px;
@@ -4588,7 +4588,7 @@ event css start
       .social-list {
         ul {
           li {
-            a {
+            button {
               i {
                 background-color: unset;
                 height: 28px;
@@ -6861,13 +6861,15 @@ header {
       justify-content: space-between;
       ul.main-menu {
         > li {
-          > a {
+          > a,
+          > button {
             color: $black;
             padding-top: 30px;
             padding-bottom: 30px;
           }
           &:hover {
-            > a {
+            > a,
+            > button {
               color: #676767;
             }
           }

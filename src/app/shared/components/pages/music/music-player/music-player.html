@@ -27,6 +27,8 @@
               <div class="jp-gui jp-interface p-0 d-flex">
                 <div class="jp-controls">
                   <button
+                    type="button"
+                    [disabled]="!music.hasRecording(album)"
                     [class]="(music.album() === album && music.isPlaying() ? 'jp-pause' : 'jp-play') + ' m-r-15'"
                     [attr.aria-label]="music.album() === album && music.isPlaying() ? 'Pause' : 'Lecture'"
                     (click)="handlePlayPause()"
@@ -37,7 +39,7 @@
                   class="border-0 p-0 bg-transparent text-white"
                   aria-label="Liste des morceaux"
                   [attr.aria-expanded]="music.sidebarOpen() && music.album() === album"
-                  (click)="sideBar()"
+                  (click)="music.openSidebar(album)"
                 >
                   <i class="fa fa-ellipsis-v" aria-hidden="true"></i>
                 </button>

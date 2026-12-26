@@ -48,7 +48,7 @@ describe("PromotionsList", () => {
         router.events.pipe(filter((event) => event instanceof NavigationEnd)),
       );
     const submitted = navigated();
-    input.value = String(promotionSummaries[0].number);
+    input.value = "n° " + promotionSummaries[0].number;
     input.form!.requestSubmit();
     await submitted;
     harness.detectChanges();

@@ -1,4 +1,4 @@
-@if (title) {
+@let page = trail(); @if (page.title) {
 <!-- breadcrumb section start -->
 <section class="breadcrumb-section-main inner-2 breadcrumb-section-sm">
   <div class="container">
@@ -6,29 +6,29 @@
       <div class="col-12">
         <div class="breadcrumb-contain">
           <div>
-            <h1 class="breadcrumb-txt h2">{{ title }}</h1>
+            <h1 class="breadcrumb-txt h2">{{ page.title }}</h1>
           </div>
           <div>
             <ul>
               <li>
                 <a [routerLink]="['/']"> {{appName}} </a>
               </li>
-              @if (parentBreadcrumb) { @if (parentPath) {
+              @if (page.parent) { @if (page.path) {
               <li>
-                <a [routerLink]="[parentPath]">
-                  <i class="fa fa-angle-double-right"></i> {{parentBreadcrumb}}
+                <a [routerLink]="[page.path]">
+                  <i class="fa fa-angle-double-right"></i> {{page.parent}}
                 </a>
               </li>
               } @else {
               <li>
                 <span class="text-white">
-                  <i class="fa fa-angle-double-right"></i> {{parentBreadcrumb}}
+                  <i class="fa fa-angle-double-right"></i> {{page.parent}}
                 </span>
               </li>
               } }
               <li>
                 <span class="text-white">
-                  <i class="fa fa-angle-double-right"></i>{{ childBreadcrumb }}
+                  <i class="fa fa-angle-double-right"></i>{{ page.child }}
                 </span>
               </li>
             </ul>

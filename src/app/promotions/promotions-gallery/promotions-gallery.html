@@ -12,17 +12,18 @@
           itemprop="associatedMedia"
         >
           <div class="overlay d-flex flex-column justify-content-between">
-            <a
-              href="javascript:void(0)"
+            <button
+              type="button"
+              class="bg-transparent border-0 p-0"
+              [attr.aria-label]="'Ouvrir ' + (g.type === galleryType.image ? 'la photo ' : 'la vidéo ') + (g.description || ($index + 1))"
               (click)="lightbox.open($index)"
-              itemprop="contentUrl"
             >
-              <div class="d-flex justify-content-center gallery-item">
+              <span class="d-flex justify-content-center gallery-item">
                 @if (g.type === galleryType.video || g.type ===
                 galleryType.youtube) {
-                <div class="overlay-icon">
+                <span class="overlay-icon">
                   <i class="fa fa-play" aria-hidden="true"></i>
-                </div>
+                </span>
                 }
                 <img
                   loading="lazy"
@@ -31,8 +32,8 @@
                   [alt]="g.description || ''"
                   class="img-fluid"
                 />
-              </div>
-            </a>
+              </span>
+            </button>
             <div class="portfolio-text m-auto text-center">
               @if (g.description) {
               <p class="head-sub-text">{{g.description}}</p>

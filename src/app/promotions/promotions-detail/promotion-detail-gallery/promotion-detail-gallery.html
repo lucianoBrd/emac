@@ -11,6 +11,7 @@
         </div>
       </div>
       <div class="col-12">
+        @defer (on immediate) {
         <owl-carousel-o [options]="galleryCarouselOptions">
           @for (g of gallery.gallery.slice(0, 5); track $index) {
           <ng-template carouselSlide class="item">
@@ -32,14 +33,19 @@
                 <div class="social-list">
                   <ul>
                     <li>
-                      <a (click)="openVerticallyCentered(content)">
-                        <div class="center-content">
+                      <button
+                        type="button"
+                        class="border-0 p-0"
+                        [attr.aria-label]="'Lire la vidéo ' + (g.description || ($index + 1))"
+                        (click)="openVideo(content, g)"
+                      >
+                        <span class="center-content">
                           <i
                             class="fa fa-play center-content"
                             aria-hidden="true"
                           ></i>
-                        </div>
-                      </a>
+                        </span>
+                      </button>
                       <ng-template #content let-modal>
                         <div class="modal-body video-modal">
                           <button
@@ -50,12 +56,25 @@
                           >
                             <span aria-hidden="true">&times;</span>
                           </button>
+                          @if (g.type === galleryType.youtube) {
                           <iframe
                             class="mfp-iframe"
                             frameborder="0"
                             allowfullscreen=""
-                            [src]="updateVideoUrl(g.image + '?autoplay=1')"
+                            allow="autoplay"
+                            [title]="g.description || 'Vidéo YouTube'"
+                            [src]="youtubeSrc"
                           ></iframe>
+                          } @else {
+                          <video
+                            class="w-100"
+                            controls
+                            autoplay
+                            playsinline
+                            [src]="g.image"
+                            [attr.aria-label]="g.description || 'Vidéo de la promotion'"
+                          ></video>
+                          }
                         </div>
                       </ng-template>
                     </li>
@@ -67,6 +86,18 @@
           </ng-template>
           }
         </owl-carousel-o>
+        } @placeholder {
+        <div class="gallery-preview">
+          @for (g of gallery.gallery.slice(0, 3); track $index) {
+          <img
+            loading="lazy"
+            decoding="async"
+            [src]="g.thumb || g.image"
+            [alt]="g.description || ''"
+          />
+          }
+        </div>
+        }
       </div>
     </div>
     <div class="text-center mt-4">

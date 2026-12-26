@@ -17,9 +17,19 @@ export class FilterService {
   transform(items: PromotionSummary[], search: string): PromotionSummary[] {
     const query = normalize(search);
     if (!query) return items;
-    const number = query.match(/^(?:promotion\s*)?(?:n[°ºo]\s*)?(\d{1,3})$/);
-    if (number)
+    const number = query.match(/^(?:promotion\s*)?(?:n[°ºo]\s*)?(\d+)$/);
+    if (number) {
+      // A bare year takes precedence. "n° 2025" always targets the number.
+      if (/^\d{4}$/.test(query)) {
+        const year = Number(query);
+        const matches = items.filter(
+          ({ startDate, endDate }) =>
+            startDate.getFullYear() === year || endDate.getFullYear() === year,
+        );
+        if (matches.length) return matches;
+      }
       return items.filter((item) => item.number === Number(number[1]));
+    }
 
     const years = query.match(/^(\d{4}) (\d{4})$/);
     if (years)

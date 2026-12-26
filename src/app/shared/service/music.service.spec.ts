@@ -2,6 +2,8 @@ import { TestBed } from "@angular/core/testing";
 
 import { AudioCache } from "./audio-cache";
 import { MusicService } from "./music.service";
+import { MusicAlbum } from "../components/pages/music/music-album/music-album";
+import { MusicPlayer } from "../components/pages/music/music-player/music-player";
 import { Album } from "../models/shared/album.interface";
 
 describe("MusicService", () => {
@@ -54,6 +56,51 @@ describe("MusicService", () => {
     music.handleNext();
     expect(music.playbackError()).toBeNull();
     expect(music.isPlaying()).toBeTrue();
+  });
+
+  it("keeps the sidebar open when switching albums from either control", () => {
+    const player = TestBed.createComponent(MusicPlayer);
+    const card = TestBed.createComponent(MusicAlbum);
+    const second = { ...album, id: "second", titles: [album.titles[2]] };
+    player.componentRef.setInput("album", album);
+    card.componentRef.setInput("album", second);
+    player.detectChanges();
+    card.detectChanges();
+    const list = player.nativeElement.querySelector("button[aria-expanded]");
+    list.click();
+    expect(music.sidebarOpen()).toBeTrue();
+    card.nativeElement.querySelector("button").click();
+    expect(music.album()).toBe(second);
+    expect(music.isPlaying()).toBeTrue();
+    expect(music.sidebarOpen()).toBeTrue();
+    list.click();
+    expect(music.album()).toBe(album);
+    expect(music.sidebarOpen()).toBeTrue();
+    expect(music.isPlaying()).toBeFalse();
+  });
+
+  it("disables playback without recordings but keeps external platforms accessible", () => {
+    const player = TestBed.createComponent(MusicPlayer);
+    const card = TestBed.createComponent(MusicAlbum);
+    const silent = { ...album, titles: [album.titles[1]] };
+    player.componentRef.setInput("album", silent);
+    card.componentRef.setInput("album", silent);
+    player.detectChanges();
+    card.detectChanges();
+    expect(player.nativeElement.querySelector(".jp-play").disabled).toBeTrue();
+    const button = card.nativeElement.querySelector("button");
+    expect(button.disabled).toBeTrue();
+    card.componentRef.setInput("album", {
+      ...silent,
+      platforms: [
+        { title: "Spotify", icon: "spotify", link: "https://open.spotify.com" },
+      ],
+    });
+    card.detectChanges();
+    expect(button.disabled).toBeFalse();
+    button.click();
+    expect(music.sidebarOpen()).toBeTrue();
+    expect(window.Audio).not.toHaveBeenCalled();
   });
 
   it("does not start playback for an album without playable tracks", () => {
