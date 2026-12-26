@@ -902,7 +902,7 @@
         ul {
           li {
             margin-right: 10px;
-            a {
+            button {
               i {
                 height: 25px;
                 width: 25px;
@@ -1061,7 +1061,8 @@
         }
         ul.main-menu {
           > li {
-            > a {
+            > a,
+            > button {
               padding-top: 15px;
               padding-bottom: 15px;
             }
@@ -1070,7 +1071,8 @@
       }
     }
   }
-  header nav ul li > a:hover {
+  header nav ul li > a:hover,
+  header nav ul li > button:hover {
     color: $black;
   }
   header.ecommerce .navbar {
@@ -1127,7 +1129,8 @@
             &:hover,
             &:focus,
             &:active {
-              a {
+              a,
+              button {
                 transform: translateX(0);
               }
             }
@@ -1155,7 +1158,8 @@
           padding: 0 !important;
           li {
             padding-left: 15px !important;
-            a {
+            a,
+            button {
               color: #656565 !important;
               font-weight: 400 !important;
               white-space: normal;
@@ -3127,15 +3131,9 @@
           text-align: center;
         }
         ul {
+          --breadcrumb-gap: 10px;
+          justify-content: center;
           text-align: center;
-          li {
-            margin-right: 10px;
-            a {
-              i {
-                margin-right: 10px;
-              }
-            }
-          }
         }
       }
     }
@@ -3146,17 +3144,6 @@
           width: 100%;
           &:last-child {
             width: 100%;
-          }
-        }
-        ul {
-          text-align: center;
-          li {
-            margin-right: 10px;
-            a {
-              i {
-                margin-right: 10px;
-              }
-            }
           }
         }
         .breadcrumb-txt {
@@ -3476,7 +3463,7 @@
     ul {
       li {
         padding: 5px 0px;
-        a {
+        button {
           font-size: 10px;
         }
       }
@@ -4772,20 +4759,6 @@
   .portfolio-metro {
     h1 {
       font-size: 20px;
-    }
-  }
-
-  .breadcrumb-section-main {
-    &.inner-2 {
-      .breadcrumb-contain {
-        ul {
-          li {
-            &:last-child {
-              display: block;
-            }
-          }
-        }
-      }
     }
   }
 }

@@ -17,6 +17,150 @@ const browser = await chromium.launch(
     : { channel: "chrome" },
 );
 
+async function verifyMenuStyle(page) {
+  const menu = page.locator("app-menu .main-menu");
+  await menu.evaluate((el) =>
+    Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)),
+  );
+  const style = (el) => {
+    const { color, fontSize, padding } = getComputedStyle(el);
+    return { color, fontSize, padding };
+  };
+  assert.deepEqual(
+    await menu.locator(":scope > li > button.dropdown").evaluate(style),
+    await menu.locator(":scope > li > a").evaluate(style),
+    `Menu style mismatch on ${page.url()}`,
+  );
+}
+
+async function verifyBreadcrumb(page) {
+  const trail = page.locator("app-breadcrumb ul");
+  const style = (el) => {
+    const { color, fontSize } = getComputedStyle(el);
+    return { color, fontSize };
+  };
+  const current = trail.locator('[aria-current="page"]');
+  assert.deepEqual(
+    await current.evaluate(style),
+    await trail.locator("a").first().evaluate(style),
+  );
+  assert(
+    await current.evaluate((el) => {
+      const gap = getComputedStyle(el.parentElement).columnGap;
+      return parseFloat(gap) > 0;
+    }),
+    "Missing space between the breadcrumb separator and the page name",
+  );
+}
+
+async function verifyActions(page, width) {
+  const panel = page.locator(".theme-pannel-main");
+  const direction = panel.locator("button").first();
+  const theme = panel.locator(".dark-light-btn button").first();
+  const dimensions = (el) => {
+    const { padding, borderWidth, fontSize, height } = getComputedStyle(el);
+    return { padding, borderWidth, fontSize, height };
+  };
+  const initial = await direction.evaluate(dimensions);
+  assert.equal(initial.padding, "0px");
+  assert.equal(initial.borderWidth, "0px");
+  if (width <= 575) assert.equal(initial.fontSize, "10px");
+  assert.deepEqual(initial, await theme.evaluate(dimensions));
+  await direction.click();
+  await panel.locator("#ltr_btn").waitFor();
+  assert.deepEqual(await direction.evaluate(dimensions), initial);
+  if (await page.locator("app-breadcrumb").count()) {
+    await verifyBreadcrumb(page);
+  }
+  if (width < 992) {
+    assert.equal(
+      await page
+        .locator("app-menu button.dropdown")
+        .evaluate((el) => getComputedStyle(el).textAlign),
+      "right",
+    );
+  }
+  await direction.click();
+  await panel.locator("#rtl_btn").waitFor();
+
+  await theme.click();
+  await page.locator("body.dark").waitFor();
+  await verifyMenuStyle(page);
+  if (await page.locator("app-breadcrumb").count()) {
+    await verifyBreadcrumb(page);
+  }
+  const footer = page.locator("app-copyright");
+  await footer.evaluate((el) =>
+    Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)),
+  );
+  const typography = (el) => {
+    const { fontSize, color } = getComputedStyle(el);
+    return { fontSize, color };
+  };
+  assert.deepEqual(
+    await footer.locator("button").first().evaluate(typography),
+    await footer.locator('a[href="/sitemap.xml"]').evaluate(typography),
+  );
+  await theme.click();
+  await page.locator("body.light").waitFor();
+}
+
+async function verifySearch(page, width) {
+  const search = page.locator("#promotion-search");
+  const clear = page.getByRole("button", { name: "Effacer la recherche" });
+  await search.fill("general");
+  await clear.waitFor();
+  const field = await search.boundingBox();
+  const panel = await page.locator(".theme-pannel-main").boundingBox();
+  assert(field.x + field.width < panel.x, "Search overlaps the settings panel");
+  assert(
+    await search.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return style.outlineStyle === "solid" && style.boxShadow === "none";
+    }),
+    "Expected a single focus outline on the search field",
+  );
+  const reset = await clear.boundingBox();
+  assert(Math.abs(reset.x + reset.width / 2 - field.x - field.width / 2) < 1);
+  await page.locator("app-filter section").screenshot({
+    path: `tmp/ui/search-${width}.png`,
+  });
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  assert(await clear.evaluate((el) => el.matches(":focus-visible")));
+  await page.keyboard.press("Enter");
+  await clear.waitFor({ state: "hidden" });
+  assert.equal(await search.inputValue(), "");
+  assert(await search.evaluate((el) => el === document.activeElement));
+}
+
+async function verifyPlayer(page, width) {
+  const playlist = page.getByRole("button", { name: "Liste des morceaux" });
+  if (!(await playlist.count())) return;
+  await page.locator(".dark-light-btn button").first().click();
+  await page.locator("body.dark").waitFor();
+  await playlist.click();
+  const player = page.locator("#side-section");
+  await player.waitFor();
+  const background = (el) => getComputedStyle(el).backgroundColor;
+  assert.equal(
+    await player.evaluate(background),
+    await page.locator("body").evaluate(background),
+  );
+  const slider = player.getByRole("slider");
+  assert.equal(
+    await slider.evaluate((el) => getComputedStyle(el).appearance),
+    "none",
+  );
+  assert((await slider.boundingBox()).height >= 24);
+  const bar = player.locator(".jp-seek-bar");
+  assert.equal(await bar.evaluate((el) => el.offsetHeight), 6);
+  assert.equal(await bar.evaluate(background), "rgb(218, 188, 75)");
+  await player.screenshot({ path: `tmp/ui/player-${width}.png` });
+  await page.keyboard.press("Escape");
+  await player.waitFor({ state: "hidden" });
+}
+
 async function verify(width) {
   const page = await browser.newPage({
     viewport: { width, height: 850 },
@@ -38,15 +182,11 @@ async function verify(width) {
   await page.goto(origin + "/promotions/");
   const menu = page.locator("app-menu");
   const mobile = width < 992;
+  await verifyMenuStyle(page);
+  await verifySearch(page, width);
+  await verifyActions(page, width);
   if (mobile) {
     await menu.locator("[aria-controls=togglebtn]").click();
-  } else {
-    const color = (el) => getComputedStyle(el).color;
-    assert.equal(
-      await menu.locator("button.dropdown").evaluate(color),
-      await menu.locator(".main-menu > li > a").evaluate(color),
-      "The menu button should have the same contrast as the home link",
-    );
   }
   await menu.locator("button.dropdown").click();
   if (mobile) await menu.locator("button.menu-head").first().click();
@@ -68,6 +208,12 @@ async function verify(width) {
   for (const promotion of promotions.filter((p) => p.gallery)) {
     const path = origin + "/promotions/" + promotion.id + "/";
     await page.goto(path);
+    await verifyMenuStyle(page);
+    await page.locator(".dark-light-btn button").first().click();
+    await page.locator("body.dark").waitFor();
+    await verifyMenuStyle(page);
+    await page.locator(".dark-light-btn button").first().click();
+    await page.locator("body.light").waitFor();
     const carousel = page.locator(
       "promotion-detail-gallery .owl-carousel.owl-loaded",
     );
@@ -86,6 +232,7 @@ async function verify(width) {
       path: `tmp/ui/gallery-${promotion.id}-${width}.png`,
     });
     await page.goto(path + "gallery/");
+    await verifyBreadcrumb(page);
     const controls = page.locator("promotions-gallery figure button");
     assert.equal(await controls.count(), promotion.gallery.gallery.length);
     assert.equal(
@@ -97,13 +244,26 @@ async function verify(width) {
       await controls.count(),
     );
   }
+  await page.goto(origin + "/");
+  await verifyMenuStyle(page);
+  await verifyActions(page, width);
+  const info = page.locator("emac-tradition button i.fa-info").first();
+  const size = width >= 768 && width < 992 ? 25 : 30;
+  assert.equal(await info.evaluate((el) => el.offsetWidth), size);
+  assert.equal(
+    await info.evaluate((el) => getComputedStyle(el).borderRadius),
+    "100%",
+  );
+  await verifyPlayer(page, width);
   assert.deepEqual(errors, []);
   await page.close();
-  console.log(`UI verified at ${width}px: menu, modal and galleries.`);
+  console.log(
+    `UI verified at ${width}px: search, settings, menu, breadcrumb, modal, galleries, traditions and player.`,
+  );
 }
 
 try {
-  for (const width of [390, 1440]) await verify(width);
+  for (const width of [390, 576, 820, 1440]) await verify(width);
 } finally {
   await browser.close();
 }

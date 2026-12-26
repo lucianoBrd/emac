@@ -9,27 +9,23 @@
             <h1 class="breadcrumb-txt h2">{{ page.title }}</h1>
           </div>
           <div>
-            <ul>
+            <ul aria-label="Fil d’Ariane">
               <li>
                 <a [routerLink]="['/']"> {{appName}} </a>
               </li>
-              @if (page.parent) { @if (page.path) {
+              @if (page.parent) {
               <li>
-                <a [routerLink]="[page.path]">
-                  <i class="fa fa-angle-double-right"></i> {{page.parent}}
-                </a>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                @if (page.path) {
+                <a [routerLink]="[page.path]">{{page.parent}}</a>
+                } @else {
+                <span>{{page.parent}}</span>
+                }
               </li>
-              } @else {
+              }
               <li>
-                <span class="text-white">
-                  <i class="fa fa-angle-double-right"></i> {{page.parent}}
-                </span>
-              </li>
-              } }
-              <li>
-                <span class="text-white">
-                  <i class="fa fa-angle-double-right"></i>{{ page.child }}
-                </span>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <span aria-current="page">{{ page.child }}</span>
               </li>
             </ul>
           </div>

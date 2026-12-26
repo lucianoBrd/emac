@@ -17,7 +17,7 @@ describe("MusicSidebar", () => {
       sidebarOpen: signal(false),
       currentTrack: () => track,
       isPlaying: () => false,
-      progress: () => 10,
+      progress: signal(10),
       handleSeek: jasmine.createSpy("seek"),
       handleTrackSelectByTitle: jasmine.createSpy("select"),
     };
@@ -51,9 +51,14 @@ describe("MusicSidebar", () => {
   });
 
   it("uses a native slider and buttons for playable tracks", () => {
-    const { root, music, opener } = setup();
+    const { fixture, root, music, opener } = setup();
     try {
       const seek = root.querySelector<HTMLInputElement>('input[type="range"]')!;
+      const bar = root.querySelector<HTMLElement>(".jp-seek-bar")!;
+      expect(bar.style.width).toBe("10%");
+      music.progress.set(42.5);
+      fixture.detectChanges();
+      expect(bar.style.width).toBe("42.5%");
       seek.value = "42";
       seek.dispatchEvent(new Event("input"));
       expect(music.handleSeek).toHaveBeenCalledOnceWith(42);

@@ -29,7 +29,7 @@ export class Breadcrumb {
       : title;
     return {
       title: pageTitle,
-      child: promotion ? pageTitle : breadcrumb,
+      child: breadcrumb ?? title,
       parent: id
         ? parentBreadcrumb?.replace(":" + pathParameter, promotion?.title ?? id)
         : parentBreadcrumb,

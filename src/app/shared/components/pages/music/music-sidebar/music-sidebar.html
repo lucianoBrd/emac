@@ -55,18 +55,24 @@
               <div class="jp-current-time">{{track.name}}</div>
             </div>
             }
-            <input
-              #seek
-              class="track-position"
-              type="range"
-              min="0"
-              max="100"
-              step="1"
-              aria-label="Position dans le morceau en pourcentage"
-              [disabled]="!music.currentTrack()"
-              [value]="music.progress()"
-              (input)="music.handleSeek(seek.valueAsNumber)"
-            />
+            <div class="jp-progress">
+              <span
+                class="jp-seek-bar"
+                [style.width.%]="music.progress()"
+              ></span>
+              <input
+                #seek
+                class="track-position"
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                aria-label="Position dans le morceau en pourcentage"
+                [disabled]="!music.currentTrack()"
+                [value]="music.progress()"
+                (input)="music.handleSeek(seek.valueAsNumber)"
+              />
+            </div>
             <div class="jp-controls">
               <div class="button-container">
                 <button

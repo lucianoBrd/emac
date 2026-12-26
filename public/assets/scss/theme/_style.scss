@@ -43,6 +43,7 @@ h4,
 h5,
 h6,
 li,
+.theme-action,
 a {
   font-family: "Poppins", sans-serif;
   font-weight: 500;
@@ -108,8 +109,16 @@ p {
   line-height: 1.8;
 }
 
+.theme-action,
 a {
   font-size: calc(13px + (14 - 13) * ((100vw - 300px) / (1920 - 300)));
+}
+.theme-action {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+a {
   color: $secondary;
   text-decoration: none;
   &:hover {
@@ -1776,7 +1785,8 @@ body {
     ul {
       li {
         padding-right: 30px;
-        a {
+        a,
+        .theme-action {
           transition: 0.5s;
           color: $white;
           &.op-text {
@@ -3025,7 +3035,7 @@ video section end
       }
       .play-setting {
         margin-right: 15px;
-        a {
+        .theme-action {
           &:hover {
             color: $white;
             opacity: 0.7;
@@ -3666,7 +3676,6 @@ music css end
 
   a {
     font-size: calc(13px + (14 - 13) * ((100vw - 300px) / (1920 - 300)));
-    color: $secondary;
     &:hover {
       text-decoration: none;
       cursor: pointer;
@@ -3674,6 +3683,10 @@ music css end
     &:focus {
       outline: none;
     }
+  }
+  a,
+  :where(.main-menu > li) > button {
+    color: $secondary;
   }
   .center-text {
     > div {
@@ -4567,7 +4580,7 @@ event css start
       .social {
         ul {
           li {
-            a {
+            button {
               i {
                 transition: all 0.4s;
                 &:hover {
@@ -4697,7 +4710,7 @@ event css start
       }
       .play-setting {
         margin-right: 15px;
-        a {
+        .theme-action {
           &:hover {
             color: $white;
             opacity: 0.7;
@@ -5002,7 +5015,7 @@ event css start
           &:last-child {
             margin-right: 0;
           }
-          a {
+          button {
             i {
               display: flex;
               height: 30px;
@@ -5357,21 +5370,25 @@ breadcrumb type css start
     > div {
       width: 30%;
       ul {
+        --breadcrumb-gap: 15px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 6px var(--breadcrumb-gap);
         li {
+          display: flex;
+          align-items: center;
+          gap: var(--breadcrumb-gap);
+          color: $secondary;
           line-height: normal;
-          display: inline;
-          margin-right: 15px;
-          position: relative;
-          a {
-            i {
-              margin-right: 15px;
-            }
-            &:hover {
-              color: $black;
-            }
+          overflow-wrap: anywhere;
+          a,
+          span {
+            color: inherit;
+            font-size: inherit;
           }
-          &:last-child {
-            margin-right: 0;
+          a:hover {
+            color: $black;
           }
         }
       }
@@ -5400,11 +5417,7 @@ breadcrumb type css start
     .breadcrumb-contain {
       ul {
         li {
-          a {
-            font-size: calc(
-              14px + (20 - 14) * ((100vw - 300px) / (1920 - 300))
-            );
-          }
+          font-size: calc(14px + (20 - 14) * ((100vw - 300px) / (1920 - 300)));
         }
       }
       .breadcrumb-txt {
@@ -5457,11 +5470,7 @@ breadcrumb type css start
       }
       ul {
         li {
-          a {
-            font-size: calc(
-              14px + (16 - 14) * ((100vw - 300px) / (1920 - 300))
-            );
-          }
+          font-size: calc(14px + (16 - 14) * ((100vw - 300px) / (1920 - 300)));
         }
       }
     }
@@ -6709,12 +6718,13 @@ error css end
         }
         .girls {
           border-radius: 100%;
+          width: 172px;
+          aspect-ratio: 1;
+          object-fit: contain;
           padding: 20px;
           background-color: $white;
           transform: translate(0, -50%);
           box-shadow: 0 6px 30px 1px rgba(37, 67, 138, 0.18);
-          max-height: 172px;
-          max-width: 172px;
         }
         .author-text {
           z-index: 3;
@@ -6849,7 +6859,8 @@ header {
   width: 100%;
   &.nav-lg {
     padding: 2rem 1rem;
-    nav ul li a {
+    nav ul li a,
+    nav ul li button {
       font-size: 15px;
     }
   }
@@ -7091,7 +7102,8 @@ header {
           text-align: left;
           transition: all 0.4s ease-in-out;
           position: relative;
-          a {
+          a,
+          button {
             margin: 0;
             border: 0;
             text-transform: capitalize;
@@ -7111,7 +7123,8 @@ header {
           &:hover,
           &:focus,
           &:active {
-            > a {
+            > a,
+            > button {
               color: $gray15;
               transform: translateX(2%);
             }
@@ -7160,7 +7173,8 @@ header {
     nav {
       ul {
         li {
-          a:hover {
+          a:hover,
+          button:hover {
             color: #262626;
           }
         }
@@ -7882,26 +7896,17 @@ header {
     .side-player {
       min-height: 100%;
     }
-    .jp-progress {
-      left: 166px;
-      width: 100%;
-    }
   }
   .jp-progress {
-    top: 32px;
+    position: relative;
     height: 6px;
+    background-color: rgba(128, 128, 128, 0.23);
     .jp-seek-bar {
-      width: 0%;
       background-color: $secondary;
-      position: relative;
       display: block;
-      height: 6px;
+      height: 100%;
     }
   }
-}
-.jp-progress {
-  overflow: hidden;
-  background-color: rgba(128, 128, 128, 0.23);
 }
 
 .ng5-slider {
@@ -8139,11 +8144,9 @@ $ease--out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
         color: #949494;
         font-weight: 700;
       }
-      a {
-        padding: 0;
-      }
       display: flex;
       padding: 10px 12px;
+      justify-content: center;
       border-bottom: 1px solid #dadada;
       &:last-child {
         border-bottom: 0;

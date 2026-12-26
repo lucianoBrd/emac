@@ -36,5 +36,8 @@ describe("Breadcrumb", () => {
     expect(root.querySelector("li:nth-child(2) a")!.getAttribute("href")).toBe(
       `/promotions/${second.id}`,
     );
+    expect(
+      root.querySelector('[aria-current="page"]')!.textContent!.trim(),
+    ).toBe("Galerie");
   });
 });
